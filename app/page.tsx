@@ -4,6 +4,8 @@ import { FormEvent, useEffect, useMemo, useState } from "react";
 import { parseCollectedLeads, type CollectedLead } from "../lib/facebook-collect";
 import { extractIntakeDraft, extractSharedIntake, extractSharedPayload, facebookListingUrl, type IntakeDraft } from "../lib/intake";
 import { Collector } from "./components/collector";
+import { CompareBar } from "./components/compare-bar";
+import { useComparePicks } from "./components/compare-store";
 import { HowItWorks, LoadingStage } from "./components/home-extras";
 import { IntakeForm } from "./components/intake-form";
 import { LeadsInbox } from "./components/leads-inbox";
@@ -39,6 +41,8 @@ export default function Home() {
   const [showNear, setShowNear] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [leads, setLeads] = useState<CollectedLead[]>([]);
+  // Not part of the report: a new search takes the report away and keeps the picks.
+  const [picks, updatePicks] = useComparePicks();
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -230,7 +234,7 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen">
+    <main className="flex min-h-screen flex-col print:block">
       <TopBar hasReport={!!report} onReset={reset} />
 
       {!report && (
@@ -291,8 +295,12 @@ export default function Home() {
           setShowNear={setShowNear}
           leads={leads}
           reset={reset}
+          picks={picks}
+          updatePicks={updatePicks}
         />
       )}
+
+      <CompareBar picks={picks} update={updatePicks} />
     </main>
   );
 }

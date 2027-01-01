@@ -307,6 +307,60 @@ test("the compare table links only https shops, shows a few of many, and escapes
   assert.doesNotMatch(html, /<script>|href="(?!https:)/);
 });
 
+/** The report screen as HTML, with what each of its checkboxes says. */
+async function reportScreen({ reportId, picks = [], exact = [], near = [] }) {
+  const [{ createElement }, { renderToStaticMarkup }, { ReportView }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/report-view.tsx")]);
+  const report = { query: "iPad", targetPrice: null, listingUrl: null, verdict: "insufficient", median: null, low: null, high: null, exact, near, sources: [], checkedAt: "2027-01-01T05:00:00.000Z" };
+  const html = renderToStaticMarkup(createElement(ReportView, { report, reportId, sourceStats: { checked: 0, reached: 0, blocked: 0, unreadable: 0 }, copied: false, showNear: true, leads: [], picks }));
+  const boxes = [...html.matchAll(/<input[^>]*type="checkbox"[^>]*>/g)].map(([tag]) => ({ label: tag.match(/aria-label="([^"]*)"/)?.[1], note: tag.match(/aria-describedby="([^"]*)"/)?.[1], checked: /\schecked/.test(tag), disabled: /\sdisabled=""/.test(tag) }));
+  return { html, boxes };
+}
+
+const offer = (price, extra = {}) => ({ seller: "Shop A", title: `iPad ${price}`, price, url: `https://shop.example/${price}`, match: "exact", stock: "in_stock", confidence: 96, checkedAt: "2027-01-01T05:00:00.000Z", ...extra });
+const picked = (price, reportId = "aaaaaaaaaaaa", extra = {}) => ({ reportId, url: `https://shop.example/${price}`, price, title: `iPad ${price}`, seller: "Shop A", ...extra });
+
+test("each listing has a checkbox with its title, outside of the shop link", async () => {
+  const { html, boxes } = await reportScreen({ reportId: "aaaaaaaaaaaa", picks: [picked(1), picked(9, "bbbbbbbbbbbb")], exact: [offer(1), offer(2)], near: [offer(9, { match: "near" })] });
+  assert.deepEqual(boxes.map(({ checked, disabled }) => [checked, disabled]), [[true, false], [false, false], [false, false]]);
+  assert.match(boxes[2].label, /iPad 9, Shop A/);
+  const links = [...html.matchAll(/<a [^>]*href="https:\/\/shop\.example[^>]*>.*?<\/a>/g)].map(([link]) => link);
+  assert.equal(links.length, 3);
+  for (const link of links) assert.doesNotMatch(link, /<input|<label/);
+  for (const [label] of html.matchAll(/<label.*?<\/label>/g)) assert.doesNotMatch(label, /<a /);
+});
+
+test("one of two listings with the same url is ticked by its price", async () => {
+  const url = "https://shop.example/same";
+  const { boxes } = await reportScreen({ reportId: "aaaaaaaaaaaa", picks: [picked(2, undefined, { url })], exact: [offer(1, { url }), offer(2, { url })] });
+  assert.deepEqual(boxes.map(({ checked }) => checked), [false, true]);
+});
+
+test("with 4 picks only the ticked listings can change", async () => {
+  const { boxes } = await reportScreen({ reportId: "aaaaaaaaaaaa", picks: [picked(1), ...[5, 6, 7].map((price) => picked(price, "bbbbbbbbbbbb"))], exact: [offer(1), offer(2)], near: [offer(3)] });
+  assert.deepEqual(boxes.map(({ checked, disabled }) => [checked, disabled]), [[true, false], [false, true], [false, true]]);
+});
+
+test("a report that was not saved has its checkboxes off and says why once", async () => {
+  const { html, boxes } = await reportScreen({ reportId: "", exact: [offer(1)], near: [offer(2)] });
+  assert.ok(boxes.length === 2 && boxes.every(({ disabled, note }) => disabled && html.includes(`id="${note}"`)));
+  assert.equal(html.match(/хадгалагдаагүй тул/g).length, 1);
+});
+
+test("the compare bar shows the picks, and compares from 2", async () => {
+  const [{ createElement }, { renderToStaticMarkup }, { CompareBar }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-bar.tsx")]);
+  const bar = (picks) => renderToStaticMarkup(createElement(CompareBar, { picks }));
+  const compareButton = (html) => html.match(/<button(?:(?!<button).)*Харьцуулах<\/span><\/button>/)[0];
+  assert.doesNotMatch(bar([]), /<button|<section/);
+  const one = bar([picked(1, undefined, { title: "<script>alert(1)</script>" })]);
+  assert.match(compareButton(one), /\sdisabled=""/);
+  assert.match(one, /role="status">1 бараа сонгосон\. [^<]*дахиад 1 бараа/);
+  assert.doesNotMatch(one, /<script>/);
+  const two = bar([picked(1), picked(2)]);
+  assert.doesNotMatch(compareButton(two), /\sdisabled=""/);
+  assert.equal(two.match(/aria-label="Хасах: iPad \d, Shop A"/g).length, 2);
+  assert.match(bar([1, 2, 3, 4].map((price) => picked(price))), /Дээд тал нь 4 бараа/);
+});
+
 test("ships persistence, PWA sharing, and a bounded source registry", async () => {
   const [hosting, initialMigration, limitMigration, route, intakeRoute, shared, manifestText] = await Promise.all([
     readFile(new URL("../.openai/hosting.json", import.meta.url), "utf8"),
