@@ -115,8 +115,22 @@ const TAKES_NUMBER = new RegExp(`^(?:${NUMBERED_NAME}|[a-zа-яөүё])$`);
 const MODEL_WORD = `${NUMBERED_NAME}|(?:samsung|galaxy)\\s[a-z]|x[rs]?(?:\\smax)?|chip|generation|ultra|plus|lite|fe|se|(?:pro\\+?|m\\d)[\\s/-]max|pro|macbook|matepad|thinkpad|ideapad|aspire|nitro|victus|omen|pavilion|vivobook|zenbook|katana|legion|loq|yoga|chromebook|matebook|elitebook|probook|latitude|inspiron|surface|inch|инч|багтаамж|i[3579](?:-[a-z\\d]{3,7})?|\\d{4,5}[a-z]{1,2}`;
 const LETTER = "[a-zа-яөүё0-9]";
 const GAP = new RegExp(`^(?:[\\s+/,|-]|\\((?:${MEMORY_WORD})\\)|(?:${MEMORY_WORD}|memory|${COLOUR})(?!${LETTER})){0,12}$`);
-/** Before a size a known word, and numbers after it: "Galaxy A55", "iPad Air 10.9". Not "flash 3.0", "microSD V30". */
-const KNOWN_BEFORE = new RegExp(`(?:^|(?<!${LETTER}|[.-])(?:${MEMORY_WORD}|${COLOUR}|${PRODUCT_WORD}|${MODEL_WORD})(?!${LETTER}))(?:[\\s:+,/|()"-]{0,6}(?<!${LETTER})[a-z.+-]{0,8}\\d[a-z\\d.+-]{0,15}){0,5}[\\s:+,/|()"-]{0,6}$`);
+const KNOWN_WORD_END = new RegExp(`(?<!${LETTER}|[.-])(?:${MEMORY_WORD}|${COLOUR}|${PRODUCT_WORD}|${MODEL_WORD})$`);
+/** A word with a number at the end: "SM-A556B" in one piece, or only the "A55" of "Galaxy-A55". */
+const NUMBER_ENDS = [new RegExp(`(?<!${LETTER})[a-z.+-]{0,8}\\d[a-z\\d.+-]{0,15}$`), new RegExp(`(?<!${LETTER})[a-z.]{0,8}\\d[a-z\\d.]{0,15}$`)];
+
+/**
+ * Before a size a known word, and up to five numbers after it: "Galaxy A55", "iPad Air 10.9". Not "flash 3.0", "microSD V30".
+ * A loop and not one pattern: a row of dashes fits a repeated group in too many ways, and one title could take a second.
+ */
+function knownBefore(text: string, numbers = 5): boolean {
+  const rest = text.replace(/[\s:+,/|()"-]{1,6}$/, "");
+  if (!rest || KNOWN_WORD_END.test(rest)) return true;
+  if (!numbers) return false;
+  const cuts = new Set(NUMBER_ENDS.map((pattern) => rest.search(pattern)));
+  return [...cuts].some((cut) => cut >= 0 && knownBefore(rest.slice(0, cut), numbers - 1));
+}
+
 /** After a size: the end, a separator, a known word, a year, a screen size, a chip or Apple's and Samsung's order codes. An open bracket here holds the next size. */
 const KNOWN_AFTER = new RegExp(`^(?:[\\s(:+-]{0,4}(?:$|(?:${MEMORY_WORD}|${COLOUR}|${PRODUCT_WORD}|20[12]\\d|\\d{1,2}\\.\\d{1,2}|\\d{1,2}\\s?inch|\\d{2,5}\\s?(?:mah|hz|mp)|[im]\\d(?:-[a-z\\d]{3,7})?|m(?=[a-z]{0,3}\\d)[a-z\\d]{4,6}|[a-z]{2}(?=/a)|sm-[a-z]\\d{3}[a-z]?)(?!${LETTER}))|\\s?[,/|;).*+]|\\s?\\([^()]{0,40}$)`);
 
@@ -247,7 +261,7 @@ function readMemory(input: string, role: Role = "any", computer = COMPUTER.test(
     // "DDR5 64GB" is a memory kit; in the title of a computer it can be the storage.
     if (size.ddr && (size.gb > 64 || (computer && size.gb > 32) || GRAPHICS.test(size.before))) Object.assign(size, { label: undefined, sure: false });
     if (size.label) size.sure = !OPTION_BEFORE.test(size.before.slice(-40)) && !OPTION_AFTER.test(size.after.replace(LABEL_AFTER, ""));
-    else size.sure &&= !BUNDLE.test(size.before) && KNOWN_BEFORE.test(size.before.slice(-40)) && (KNOWN_AFTER.test(size.after) || (size.gb >= 128 && GRAPHICS.test(size.after.slice(0, 12))));
+    else size.sure &&= !BUNDLE.test(size.before) && knownBefore(size.before.slice(-40)) && (KNOWN_AFTER.test(size.after) || (size.gb >= 128 && GRAPHICS.test(size.after.slice(0, 12))));
   }
   // The memory of a graphics card, unless the size has its own RAM word.
   sizes = sizes.filter((size) => size.label || size.gb >= 128 || !GRAPHICS.test(size.before));

@@ -312,7 +312,7 @@ test("Cody asks for the two extra fields in the same request", async (t) => {
 test("long outside text is read in a bounded time", () => {
   const size = 100_000;
   const fill = (part) => part.repeat(Math.ceil(size / part.length)).slice(0, size);
-  for (const part of ["<", "<a ", "(", "8", "8 ", "8/", "8GB ", "8GB/", "RAM: ", "RAM: 8GB\n", "Display", "Display - ", " ", "\n", "- ", "ryzen ", "snapdragon 8 ", "core ultra ", "i5-", "m4/", "&nbsp;", '1"', "1.", "ram", "(1x8GB + ", "rtx 4060 ", "Санах ой "]) {
+  for (const part of ["<", "<a ", "(", "8", "8 ", "8/", "8GB ", "8GB/", "RAM: ", "RAM: 8GB\n", "Display", "Display - ", " ", "\n", "- ", "ryzen ", "snapdragon 8 ", "core ultra ", "i5-", "m4/", "&nbsp;", '1"', "1.", "ram", "(1x8GB + ", "rtx 4060 ", "Санах ой ", "----1----1----1----1----1--% 8GB ", "-1+-1-+1% 8GB ", "-1"]) {
     const long = fill(part);
     const started = performance.now();
     readSpecs({ title: long, fields: { ram: long, display: long, storage: long, chipset: long }, description: long });
