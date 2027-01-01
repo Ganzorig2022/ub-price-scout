@@ -66,7 +66,7 @@ test("details of iPads that are easy to mix up", () => {
 });
 
 test("an id that is in no list has no details", () => {
-  for (const id of [undefined, null, 5, {}, "", "iphone-16", "ipad", "constructor", "__proto__", "toString"]) assert.equal(deviceDetails(id), null, String(id));
+  for (const id of [undefined, null, 5, {}, "", "iphone-99", "ipad", "constructor", "__proto__", "toString"]) assert.equal(deviceDetails(id), null, String(id));
 });
 
 test("the state of a system: newest, one behind, old", () => {

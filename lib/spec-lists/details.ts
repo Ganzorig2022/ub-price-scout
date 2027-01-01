@@ -1,4 +1,7 @@
-import { ipadDetails } from "./ipad-details.ts";
+import { galaxySDetails } from "./galaxy-s-details.ts";
+import { ipadDetails, WIDEST_IPAD } from "./ipad-details.ts";
+import { iphoneDetails, WIDEST_PHONE } from "./iphone-details.ts";
+import { macbookDetails, WIDEST_MACBOOK } from "./macbook-details.ts";
 
 /**
  * What the compare page shows of a device next to the saved specs: its drawing, its color and more rows. One shape for
@@ -25,7 +28,7 @@ export type DeviceDetails = {
   family: DeviceFamily;
   /** The real diagonal. */
   inches: number;
-  /** The outer size in inches. */
+  /** The outer size in inches. Of a MacBook it is the open lid. */
   body: { width: number; height: number };
   /** Text for the page. "None" is an answer too ("Дэмжихгүй"), only a fact that is left out means "not known". */
   facts: Partial<Record<FactKey, string>>;
@@ -41,4 +44,11 @@ export function osState({ version, newest }: DeviceOs): "newest" | "behind" | "o
 }
 
 /** The details of a saved model id, or null when no group has it. */
-export const deviceDetails = (modelId: string): DeviceDetails | null => ipadDetails(modelId);
+export const deviceDetails = (modelId: string): DeviceDetails | null =>
+  ipadDetails(modelId) ?? iphoneDetails(modelId) ?? galaxySDetails(modelId) ?? macbookDetails(modelId);
+
+/** The widest device of each group. All phones share one. */
+const WIDEST: Record<DeviceGroup, number> = { macbook: WIDEST_MACBOOK, ipad: WIDEST_IPAD, iphone: WIDEST_PHONE, "galaxy-s": WIDEST_PHONE };
+
+/** How many real inches the width of a column is: the biggest group of the compare sets it, whichever of its models are there. */
+export const columnInches = (devices: readonly DeviceDetails[]) => Math.max(...devices.map(({ group }) => WIDEST[group]));

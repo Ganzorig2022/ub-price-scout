@@ -282,14 +282,14 @@ test("the compare table shows every kind of spec", async () => {
 });
 
 /** A product as the page reads it from a saved compare. */
-async function savedIpad(name, modelId, extra = {}) {
+async function savedDevice(name, modelId, extra = {}) {
   const { readCompare } = await import("../lib/compare-view.ts");
   const raw = { ...compared(name, extra), modelId };
   return readCompare({ compare: { kind: "compare", version: 1, products: [raw, raw] } })[0];
 }
 
 test("an iPad has its drawing, its color and seven more rows, and the product next to it stays plain", async () => {
-  const { html, rows, cells } = await compareTable([await savedIpad("iPad Air 5", "ipad-air-5"), await savedIpad("iPad mini 5", "ipad-mini-5"), compared("Galaxy Tab")]);
+  const { html, rows, cells } = await compareTable([await savedDevice("iPad Air 5", "ipad-air-5"), await savedDevice("iPad mini 5", "ipad-mini-5"), compared("Galaxy Tab")]);
   assert.deepEqual([...rows.keys()], [
     "Үнийн хүрээ", "Дэлгүүрүүд", "Гарсан хугацаа Ялгаатай", "Дэлгэц", "Дэлгэцийн төрөл", "Дэлгэцийн нягтрал Ялгаатай", "Шуурхай санах ой (RAM)", "Багтаамж", "Процессор",
     "Порт Ялгаатай", "Түгжээ тайлах Ялгаатай", "Apple Pencil Ялгаатай", "iPadOS хувилбар Ялгаатай",
@@ -337,14 +337,90 @@ test("a saved compare with iPads gives the same HTML as before", async () => {
 });
 
 test("the drawings have one scale: a 7.9 inch iPad is 64% as wide as a 13 inch one", async () => {
-  const { html } = await compareTable([await savedIpad("Pro", "ipad-pro-13-m5"), await savedIpad("mini", "ipad-mini-5"), await savedIpad("Air", "ipad-air-5")]);
+  const { html } = await compareTable([await savedDevice("Pro", "ipad-pro-13-m5"), await savedDevice("mini", "ipad-mini-5"), await savedDevice("Air", "ipad-air-5")]);
   const widths = [...html.matchAll(/data-slot="ipad-drawing" style="width:([\d.]+)%/g)].map(([, width]) => Math.round(Number(width)));
   // Screens of 7.80, 4.74 and 6.22 inches, each with 0.35 of frame on both sides.
   assert.deepEqual(widths, [100, 64, 81]);
 });
 
+/** What is drawn in each column: the shape, its width in % of the column, its color, and where the size text is. */
+function drawnDevices(html) {
+  const cells = html.match(/data-slot="compare-drawings".*?<\/tr>/s)[0].split("<td").slice(1);
+  return cells.map((cell) => {
+    const [, shape, width] = cell.match(/data-slot="(\w+)-drawing" style="width:([\d.]+)%/) ?? [];
+    if (!shape) return null;
+    const [inside, below] = cell.split('data-slot="drawing-size"');
+    const size = /(?:^|>)([\d.]+)(?:&quot;|")</;
+    return [shape, Math.round(Number(width) * 10) / 10, cell.match(/bg-ipad-(base|air|pro|mini)/)[1], below ? "below" : "inside", (below ?? inside).match(size)[1]];
+  });
+}
+const PLAIN_ROWS = ["Үнийн хүрээ", "Дэлгүүрүүд", "Дэлгэц", "Шуурхай санах ой (RAM)", "Багтаамж", "Процессор"];
+
+test("phones are drawn as phones, and the open iPhone Duo fills its column", async () => {
+  const { html, rows } = await compareTable(await Promise.all(["iphone-duo", "iphone-16", "galaxy-s26-ultra", "galaxy-s24"].map((id) => savedDevice(id, id))));
+  // 164.6, 71.6, 78.1 and 70.6 mm wide.
+  assert.deepEqual(drawnDevices(html), [["phone", 100, "pro", "inside", "7.6"], ["phone", 43.5, "base", "inside", "6.1"], ["phone", 47.4, "pro", "inside", "6.9"], ["phone", 42.9, "base", "inside", "6.2"]]);
+  const names = html.match(/data-slot="compare-names".*?(?=data-slot="compare-scroller")/s)[0];
+  assert.deepEqual([...names.matchAll(/bg-ipad-(\w+)/g)].map(([, family]) => family), ["pro", "base", "pro", "base"]);
+  // Their own rows come later. Until then no row of an iPad may stand there.
+  assert.deepEqual([...rows.keys()], PLAIN_ROWS);
+  // Without the Duo the scale is the same.
+  const { html: two } = await compareTable([await savedDevice("One", "iphone-16"), await savedDevice("Two", "galaxy-s24")]);
+  assert.deepEqual(drawnDevices(two).map(([, width]) => width), [43.5, 42.9]);
+});
+
+test("MacBooks are drawn as laptops, and a 16 inch one fills its column", async () => {
+  const { html, rows } = await compareTable([await savedDevice("Pro", "macbook-pro-16-m5-max"), await savedDevice("Air", "macbook-air-13-m4")]);
+  // 14.01 and 11.97 inches wide.
+  assert.deepEqual(drawnDevices(html), [["laptop", 100, "pro", "inside", "16.2"], ["laptop", 85.4, "air", "inside", "13.6"]]);
+  assert.deepEqual([...rows.keys()], PLAIN_ROWS);
+});
+
+test("a mixed compare has one scale, and a size that does not fit is below its drawing", async () => {
+  const { html, cells } = await compareTable([await savedDevice("Air", "macbook-air-13-m4"), await savedDevice("iPad", "ipad-pro-13-m5"), await savedDevice("iPhone", "iphone-16"), compared("Galaxy Tab")]);
+  assert.deepEqual(drawnDevices(html), [["laptop", 85.4, "air", "inside", "13.6"], ["ipad", 60.7, "pro", "inside", "13"], ["phone", 20.1, "base", "below", "6.1"], null]);
+  // The rows of the iPad say nothing about the others, also not the system: "27" under "iPadOS" would be wrong for an iPhone.
+  const none = "Мэдээлэл алга";
+  assert.deepEqual(cells("iPadOS хувилбар"), [none, "27 Хамгийн шинэ Шалгасан: 2027-01-01", none, none]);
+  for (const label of ["Гарсан хугацаа", "Порт", "Apple Pencil"]) assert.deepEqual(cells(label).map((text) => text === none), [true, false, true, true], label);
+
+  const { html: withIpad } = await compareTable([await savedDevice("iPad", "ipad-mini-5"), await savedDevice("S24", "galaxy-s24"), await savedDevice("Duo", "iphone-duo")]);
+  assert.deepEqual(drawnDevices(withIpad), [["ipad", 64, "mini", "inside", "7.9"], ["phone", 32.7, "base", "below", "6.2"], ["phone", 76.2, "pro", "inside", "7.6"]]);
+  const { html: withMacBook } = await compareTable([await savedDevice("Pro", "macbook-pro-16-m5-max"), await savedDevice("iPad", "ipad-mini-5"), await savedDevice("Duo", "iphone-duo")]);
+  assert.deepEqual(drawnDevices(withMacBook).slice(1), [["ipad", 38.8, "mini", "below", "7.9"], ["phone", 46.3, "pro", "inside", "7.6"]]);
+});
+
+test("the size text has room in every drawing, also in the narrowest column", async () => {
+  const lists = await Promise.all(["ipad", "iphone", "galaxy-s", "macbook"].map((file) => import(`../lib/spec-lists/${file}.ts`)));
+  const ids = lists.flatMap((module) => Object.values(module)).flatMap(({ models = [] }) => models.map(({ id }) => id));
+  // Measured in the browser: the width of the text in em by its number of characters. A column has 119 px at 320 px (2 products), and 128 px from 640 px on (4 products).
+  const em = { 3: 1.72, 4: 2.07, 5: 2.72 };
+  const fonts = { "text-base sm:text-lg": [16, 18], "text-lg sm:text-2xl": [18, 24] };
+  const tight = [];
+  let checked = 0;
+  for (const id of ids) for (const biggest of [id, "ipad-pro-13-m5", "macbook-pro-16-m5-max"]) {
+    const product = await savedDevice(id, id);
+    if (!product.device) continue;
+    const { html } = await compareTable([product, await savedDevice("Biggest", biggest)]);
+    const cell = html.match(/data-slot="compare-drawings".*?<\/tr>/s)[0].split("<td")[1];
+    if (cell.includes("drawing-size")) continue;
+    const [, share] = cell.match(/-drawing" style="width:([\d.]+)%/);
+    // The laptop has its frame in % of itself, the others in % of the column.
+    const [, frame] = cell.match(/padding:([\d.]+)%/);
+    const screen = cell.includes("laptop-drawing") ? share * (1 - frame / 50) : share - 2 * frame;
+    const [, base, sm] = cell.match(/(text-\w+) font-bold tabular-nums (sm:text-\w+)/);
+    const text = em[`${product.device.inches}"`.length];
+    [119, 128].forEach((column, index) => {
+      checked += 1;
+      if ((column * screen) / 100 < text * fonts[`${base} ${sm}`][index] + 5) tight.push(`${id} next to ${biggest} at ${column}`);
+    });
+  }
+  assert.ok(checked > 200, String(checked));
+  assert.deepEqual(tight, []);
+});
+
 test("an old iPad says that it gets no more updates", async () => {
-  const { cells } = await compareTable([await savedIpad("iPad Air 2", "ipad-air-2"), await savedIpad("iPad 1", "ipad-1")]);
+  const { cells } = await compareTable([await savedDevice("iPad Air 2", "ipad-air-2"), await savedDevice("iPad 1", "ipad-1")]);
   assert.deepEqual(cells("iPadOS хувилбар Ялгаатай"), ["15.8", "5.1"].map((os) => `${os} Хуучирсан, шинэчлэлт авахгүй Шалгасан: 2027-01-01`));
   assert.deepEqual(cells("Apple Pencil"), ["Дэмжихгүй", "Дэмжихгүй"]);
 });

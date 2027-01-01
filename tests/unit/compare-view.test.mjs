@@ -26,7 +26,7 @@ test("a good compare is read as it is", () => {
 test("the saved model id gives a device its details, in a link of any age", () => {
   const { group, family, inches, os } = read({ modelId: "ipad-air-11-m4" }).device;
   assert.deepEqual([group, family, inches, os.version], ["ipad", "air", 10.9, "27"]);
-  for (const modelId of [undefined, null, 5, {}, "", "iphone-16", "ipad-99", "constructor"]) assert.equal(read({ modelId }).device, null, String(modelId));
+  for (const modelId of [undefined, null, 5, {}, "", "iphone-99", "ipad-99", "constructor"]) assert.equal(read({ modelId }).device, null, String(modelId));
 });
 
 test("an answer that is not a compare is null", () => {
