@@ -329,9 +329,9 @@ test("long names that look the same when they are cut have their difference belo
 });
 
 /** The report screen as HTML, with what each of its checkboxes says. */
-async function reportScreen({ reportId, picks = [], exact = [], near = [] }) {
+async function reportScreen({ reportId, picks = [], exact = [], near = [], ...rest }) {
   const [{ createElement }, { renderToStaticMarkup }, { ReportView }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/report-view.tsx")]);
-  const report = { query: "iPad", targetPrice: null, listingUrl: null, verdict: "insufficient", median: null, low: null, high: null, exact, near, sources: [], checkedAt: "2027-01-01T05:00:00.000Z" };
+  const report = { query: "iPad", targetPrice: null, listingUrl: null, verdict: "insufficient", median: null, low: null, high: null, exact, near, sources: [], checkedAt: "2027-01-01T05:00:00.000Z", ...rest };
   const html = renderToStaticMarkup(createElement(ReportView, { report, reportId, sourceStats: { checked: 0, reached: 0, blocked: 0, unreadable: 0 }, copied: false, showNear: true, leads: [], picks }));
   const boxes = [...html.matchAll(/<input[^>]*type="checkbox"[^>]*>/g)].map(([tag]) => ({ label: tag.match(/aria-label="([^"]*)"/)?.[1], note: tag.match(/aria-describedby="([^"]*)"/)?.[1], checked: /\schecked/.test(tag), disabled: /\sdisabled=""/.test(tag) }));
   return { html, boxes };
@@ -354,6 +354,25 @@ test("one of two listings with the same url is ticked by its price", async () =>
   const url = "https://shop.example/same";
   const { boxes } = await reportScreen({ reportId: "aaaaaaaaaaaa", picks: [picked(2, undefined, { url })], exact: [offer(1, { url }), offer(2, { url })] });
   assert.deepEqual(boxes.map(({ checked }) => checked), [false, true]);
+});
+
+test("the report says that no price was found only when none was found", async () => {
+  const nothing = /үнийн хүрээ олдсонгүй/;
+  const pricesFound = /Дэлгүүрийн үнэ олдлоо/;
+  const range = { exact: [offer(1), offer(2)], low: 1, median: 2, high: 2 };
+  const noAsk = (await reportScreen(range)).html;
+  assert.match(noAsk, pricesFound);
+  assert.match(noAsk, /Зарын үнийг оруулж хайвал/);
+  assert.doesNotMatch(noAsk, nothing);
+  assert.doesNotMatch(noAsk, /Нэмэлт мэдээлэл хэрэгтэй/);
+  for (const targetPrice of [null, 5]) {
+    const { html } = await reportScreen({ targetPrice });
+    assert.match(html, nothing);
+    assert.doesNotMatch(html, pricesFound);
+  }
+  const judged = (await reportScreen({ ...range, targetPrice: 2, verdict: "fair" })).html;
+  assert.match(judged, /Боломжийн үнэ/);
+  assert.doesNotMatch(judged, pricesFound);
 });
 
 test("with 4 picks only the ticked listings can change", async () => {
