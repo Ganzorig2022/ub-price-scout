@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "../../../db";
 import { scans } from "../../../db/schema";
+import { databaseReason } from "../../../lib/compare-request";
 import { facebookListingUrl } from "../../../lib/intake";
 import { consumeHourlyBudget } from "../../../lib/rate-limit";
 import { summarize } from "../../../lib/report";
@@ -37,7 +38,7 @@ export async function POST(request: Request) {
     await getDb().insert(scans).values({ id, query: payload.query, targetPrice: payload.targetPrice, report: JSON.stringify(report), createdAt: Date.now() });
   } catch (error) {
     // The report still goes back to the caller; the server log keeps the reason.
-    console.error("scan report not persisted", { id, query: payload.query, error: error instanceof Error ? error.message : String(error) });
+    console.error("scan report not persisted", { id, query: payload.query, error: databaseReason(error) });
     persisted = false;
   }
   return Response.json({ id: persisted ? id : null, persisted, report });
@@ -49,8 +50,12 @@ export async function GET(request: Request) {
   try {
     const row = await getDb().select().from(scans).where(eq(scans.id, id)).limit(1);
     if (!row[0]) return Response.json({ error: "Тайлан олдсонгүй." }, { status: 404 });
-    return Response.json({ id: row[0].id, report: JSON.parse(row[0].report) });
-  } catch {
+    const report = JSON.parse(row[0].report);
+    // A saved compare lives in the same table and has its own route.
+    if (report?.kind === "compare") return Response.json({ error: "Тайлан олдсонгүй." }, { status: 404 });
+    return Response.json({ id: row[0].id, report });
+  } catch (error) {
+    console.error("scan report not read", { id, error: databaseReason(error) });
     return Response.json({ error: "Хадгалсан тайлангууд түр хугацаанд нээгдэхгүй байна." }, { status: 503 });
   }
 }
