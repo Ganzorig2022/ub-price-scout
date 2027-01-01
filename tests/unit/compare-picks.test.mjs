@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { MAX_PICKS, compareBody, createPickStore, pickKey, pickNote, readCompareAnswer, readFound, readPicks, removePick, stillWrong, toPick, togglePick } from "../../lib/compare-picks.ts";
+import { MAX_PICKS, NO_ANSWER, NO_SEARCH, SERVICE_FAILED, compareBody, createPickStore, errorText, nothingFoundLines, pickKey, pickNote, readCompareAnswer, readFound, readPicks, removePick, searchStep, stillWrong, toPick, togglePick } from "../../lib/compare-picks.ts";
 
 const [A, B] = ["aaaaaaaaaaaa", "bbbbbbbbbbbb"];
 const listing = (price, extra = {}) => ({ seller: "Shop", title: `iPad ${price}`, price, url: `https://shop.example/${price}`, ...extra });
@@ -121,8 +121,57 @@ test("the results of a search by name: exact ones first, near and sold out ones 
   const near = listing(1, { match: "near", stock: "out_of_stock" });
   const exact = listing(9, { match: "exact", stock: "in_stock" });
   const found = readFound({ id: A, persisted: true, report: { query: "iPad", exact: [exact], near: [near, { title: "no price" }, null] } });
-  assert.deepEqual(found, { reportId: A, query: "iPad", items: [{ title: "iPad 9", seller: "Shop", price: 9, url: exact.url, near: false, soldOut: false }, { title: "iPad 1", seller: "Shop", price: 1, url: near.url, near: true, soldOut: true }] });
+  assert.deepEqual(found, { reportId: A, query: "iPad", shops: 0, silent: 0, items: [{ title: "iPad 9", seller: "Shop", price: 9, url: exact.url, near: false, soldOut: false }, { title: "iPad 1", seller: "Shop", price: 1, url: near.url, near: true, soldOut: true }] });
   assert.equal(readFound({ id: null, persisted: false, report: { query: "iPad", exact: [exact], near: [] } }).reportId, "");
   assert.deepEqual(readFound({ id: A, report: { query: "iPad", exact: [], near: [] } }).items, []);
   for (const payload of [null, "x", {}, { report: null }, { report: { query: "iPad" } }]) assert.equal(readFound(payload), null);
+});
+
+test("an error text says what really went wrong", () => {
+  for (const ok of [true, false]) {
+    assert.equal(errorText(ok, { error: "Хязгаар" }), "Хязгаар");
+    assert.equal(readCompareAnswer(ok, { error: "Хязгаар" }, []).text, "Хязгаар");
+  }
+  // A Wi-Fi login page: status ok and no JSON.
+  assert.equal(errorText(true, null), NO_ANSWER);
+  assert.equal(readCompareAnswer(true, null, []).text, NO_ANSWER);
+  // The server answered: an error page, or JSON of a wrong shape.
+  for (const [ok, payload] of [[false, null], [false, {}], [false, { error: "" }], [false, { error: 7 }], [false, "x"], [true, {}], [true, { id: "../x" }], [true, { report: {} }], [true, "x"]]) {
+    assert.equal(errorText(ok, payload), SERVICE_FAILED, JSON.stringify([ok, payload]));
+    assert.equal(readCompareAnswer(ok, payload, []).text, SERVICE_FAILED, JSON.stringify([ok, payload]));
+  }
+  assert.equal(SERVICE_FAILED, "Үйлчилгээнд алдаа гарлаа. Түр хүлээгээд дахин оролдоно уу.");
+});
+
+const answer = (sources, exact = []) => readFound({ id: A, report: { query: "iPad", exact, near: [], sources } });
+const shops = (...states) => states.map((state) => ({ seller: "Shop", state }));
+
+test("the shops that did not answer are counted", () => {
+  const found = answer(shops("found", "no_match", "blocked", "timed_out", "unreadable"));
+  assert.deepEqual([found.shops, found.silent], [5, 3]);
+  for (const sources of [undefined, null, "x", {}, [null, 7, {}]]) {
+    const broken = answer(sources);
+    assert.deepEqual([broken.shops, broken.silent, broken.items], [0, 0, []], String(sources));
+  }
+});
+
+test("nothing found: the name is blamed only when a shop answered", () => {
+  const asNow = "“iPad” нэрээр бараа олдсонгүй. Загварын нэрийг товчилж дахин хайна уу.";
+  assert.deepEqual(nothingFoundLines(answer(shops("no_match", "found"))), [asNow]);
+  assert.deepEqual(nothingFoundLines(answer([])), [asNow]);
+  assert.deepEqual(nothingFoundLines(answer(shops("no_match", "blocked", "timed_out"))), [asNow, "Мэдээлэл авч чадаагүй дэлгүүр: 2 / 3."]);
+  assert.deepEqual(nothingFoundLines(answer(shops("blocked", "unreadable"))), ["Дэлгүүрүүдээс мэдээлэл авч чадсангүй. Түр хүлээгээд дахин хайна уу."]);
+});
+
+test("only a new good answer replaces the earlier results", () => {
+  const first = answer([], [listing(1)]);
+  const shown = searchStep(searchStep(NO_SEARCH, { found: first }), { showAll: true });
+  assert.deepEqual(shown, { busy: false, error: "", found: first, showAll: true });
+  const short = searchStep(shown, { error: "Богино" });
+  assert.deepEqual(short, { ...shown, error: "Богино" });
+  const loading = searchStep(short, { busy: true });
+  assert.deepEqual(loading, { ...shown, busy: true });
+  assert.deepEqual(searchStep(loading, { error: NO_ANSWER }), { ...shown, error: NO_ANSWER });
+  const empty = answer([]);
+  assert.deepEqual(searchStep(loading, { found: empty }), { busy: false, error: "", found: empty, showAll: false });
 });

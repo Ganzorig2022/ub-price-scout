@@ -8,7 +8,8 @@ export type Pickable = { title: string; seller: string; price: number; url: stri
 
 export type PickError = { text: string; code: string; wrong: string[] };
 
-export type Found = { reportId: string; query: string; items: (Pickable & { near: boolean; soldOut: boolean })[] };
+/** `shops` were asked, `silent` of them did not answer. */
+export type Found = { reportId: string; query: string; shops: number; silent: number; items: (Pickable & { near: boolean; soldOut: boolean })[] };
 
 export const MIN_PICKS = 2;
 export const MAX_PICKS = 4;
@@ -87,15 +88,20 @@ export function createPickStore(openStorage: () => { getItem(key: string): strin
 
 export const NO_ANSWER = "Сервертэй холбогдож чадсангүй. Интернэтээ шалгаад дахин оролдоно уу.";
 
-/** The text of an API error, or a general one when something else answered (a Wi-Fi login page, a proxy). */
-export const errorText = (payload: unknown) => (isRecord(payload) && typeof payload.error === "string" && payload.error ? payload.error : NO_ANSWER);
+export const SERVICE_FAILED = "Үйлчилгээнд алдаа гарлаа. Түр хүлээгээд дахин оролдоно уу.";
+
+/** The text of an API error. Without one: an "ok" answer that is not JSON came from something else (a Wi-Fi login page), every other is the server's failure. */
+export function errorText(ok: boolean, payload: unknown) {
+  if (isRecord(payload) && typeof payload.error === "string" && payload.error) return payload.error;
+  return ok && payload === null ? NO_ANSWER : SERVICE_FAILED;
+}
 
 /** `sent` are the picks of the request: the API names the wrong ones by their place in it. */
 export function readCompareAnswer(ok: boolean, payload: unknown, sent: readonly Pick[]): { id: string } | PickError {
   if (ok && isRecord(payload) && typeof payload.id === "string" && SAVED_ID.test(payload.id)) return { id: payload.id };
   const { code, picks } = isRecord(payload) ? payload : {};
   const places = Array.isArray(picks) ? picks : [];
-  return { text: errorText(payload), code: typeof code === "string" ? code : "", wrong: sent.filter((_, index) => places.includes(index)).map(pickKey) };
+  return { text: errorText(ok, payload), code: typeof code === "string" ? code : "", wrong: sent.filter((_, index) => places.includes(index)).map(pickKey) };
 }
 
 /** The error while it is still true for these picks, else null. */
@@ -108,11 +114,35 @@ export function stillWrong(error: PickError | null, picks: readonly Pick[]) {
   return (error.code === "same_product" ? error.wrong.every(isLeft) : error.wrong.some(isLeft)) ? error : null;
 }
 
+// The shop states of a report that mean "no answer".
+const SILENT = ["blocked", "timed_out", "unreadable"];
+
 /** The answer of `POST /api/scan` as a short list: exact ones first. `reportId` is empty when the report was not saved. */
 export function readFound(payload: unknown): Found | null {
   if (!isRecord(payload) || !isRecord(payload.report)) return null;
-  const { exact, near, query } = payload.report;
+  const { exact, near, query, sources } = payload.report;
   if (!Array.isArray(exact) || !Array.isArray(near)) return null;
   const items = (list: unknown[], isNear: boolean) => list.filter(isPickable).map((item) => ({ title: item.title, seller: item.seller, price: item.price, url: item.url, near: isNear, soldOut: "stock" in item && item.stock === "out_of_stock" }));
-  return { reportId: typeof payload.id === "string" ? payload.id : "", query: typeof query === "string" ? query : "", items: [...items(exact, false), ...items(near, true)] };
+  const states = (Array.isArray(sources) ? sources : []).map((source) => (isRecord(source) ? source.state : undefined)).filter((state) => typeof state === "string");
+  const silent = states.filter((state) => SILENT.includes(state)).length;
+  return { reportId: typeof payload.id === "string" ? payload.id : "", query: typeof query === "string" ? query : "", shops: states.length, silent, items: [...items(exact, false), ...items(near, true)] };
+}
+
+/** What to say when a search found no items. The name is blamed only when a shop answered. */
+export function nothingFoundLines({ query, shops, silent }: Found) {
+  if (shops > 0 && silent === shops) return ["Дэлгүүрүүдээс мэдээлэл авч чадсангүй. Түр хүлээгээд дахин хайна уу."];
+  const asUsual = `“${query}” нэрээр бараа олдсонгүй. Загварын нэрийг товчилж дахин хайна уу.`;
+  return silent ? [asUsual, `Мэдээлэл авч чадаагүй дэлгүүр: ${silent} / ${shops}.`] : [asUsual];
+}
+
+/** The search by name: the last good answer is kept apart from the request that runs or failed. */
+export type NameSearch = { busy: boolean; error: string; found: Found | null; showAll: boolean };
+
+export const NO_SEARCH: NameSearch = { busy: false, error: "", found: null, showAll: false };
+
+export function searchStep(search: NameSearch, step: { busy: true } | { error: string } | { found: Found } | { showAll: boolean }): NameSearch {
+  if ("found" in step) return { busy: false, error: "", found: step.found, showAll: false };
+  if ("error" in step) return { ...search, busy: false, error: step.error };
+  if ("busy" in step) return { ...search, busy: true, error: "" };
+  return { ...search, showAll: step.showAll };
 }
