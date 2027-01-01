@@ -277,7 +277,7 @@ test("match: accessories and parts give null", () => {
 });
 
 test("match: products that are not iPads give null", () => {
-  nulls(["", " ", "iPhone Air", 'Macbook Air 13.6" M2(2022)', "Xiaomi Pad 6", "MiPad 4", "Samsung Galaxy Tab A9", "Mac mini M4", "iPadOS 18", "Acefast K2 Air Speaker", "DJI O4 Air Unit Pro", "iPad Pro Max 11 M4"]);
+  nulls(["", " ", 'Macbook Air 13.6" M2(2022)', "Xiaomi Pad 6", "MiPad 4", "Samsung Galaxy Tab A9", "Mac mini M4", "iPadOS 18", "Acefast K2 Air Speaker", "DJI O4 Air Unit Pro", "iPad Pro Max 11 M4"]);
 });
 
 test("match: a very long text answers fast", () => {

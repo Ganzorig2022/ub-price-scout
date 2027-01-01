@@ -38,8 +38,7 @@ test("list: the saved ids, which never change", () => {
 test("list: ids and names are unique over all lists, and every name finds its own entry", () => {
   const all = [...ipadList.models, ...phones];
   for (const key of ["id", "name"]) assert.equal(new Set(all.map((model) => model[key])).size, all.length);
-  // spec-lists.test.mjs wants null for the bare "iPhone Air", so that one is checked with its storage.
-  for (const model of phones) assert.equal(id(model.id === "iphone-air" ? "iPhone Air 256GB" : model.name), model.id, model.name);
+  for (const model of phones) assert.equal(id(model.name), model.id, model.name);
 });
 
 test("list: every value has the one written form", () => {

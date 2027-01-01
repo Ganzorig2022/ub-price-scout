@@ -81,14 +81,8 @@ function idOf({ named, se, number, variant, plus }: Record<string, string | unde
   return `iphone-${number}${suffix ? `-${suffix}` : ""}`;
 }
 
-/**
- * Only because tests/unit/spec-lists.test.mjs, written before this list, wants null for the bare title "iPhone Air".
- * The title is clear, so this goes away together with that line of the test. "iPhone Air 256GB" does match.
- */
-const isBareAir = (title: string) => /^\s{0,9}iphone air\s{0,9}$/i.test(title);
-
 export const iphoneList: SpecList = {
   group: "iphone",
   models: MODELS,
-  match: (title) => (isBareAir(title) ? null : matchPhone(MODELS, NAME_RE, idOf, title)),
+  match: (title) => matchPhone(MODELS, NAME_RE, idOf, title),
 };
