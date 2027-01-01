@@ -3,13 +3,15 @@ import { ArrowRight, ChevronDown, ExternalLink, Printer, Share2 } from "lucide-r
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { MAX_PICKS, pickKey, toPick, togglePick, type Pick } from "../../lib/compare-picks";
 import type { CollectedLead } from "../../lib/facebook-collect";
+import type { UpdatePicks } from "./compare-store";
 import { ListingRow } from "./listing-row";
 import { SecondHandBand } from "./second-hand-band";
 import { FacebookLeads, SourceList } from "./source-list";
 import { kicker, linkButton, surface } from "./styles";
 import { BrandMark } from "./top-bar";
-import { money, relativeTime, type Report, type SourceStats } from "./types";
+import { money, relativeTime, type Listing, type Report, type SourceStats } from "./types";
 import { VerdictCard } from "./verdict-card";
 
 type ReportViewProps = {
@@ -22,7 +24,11 @@ type ReportViewProps = {
   setShowNear: Dispatch<SetStateAction<boolean>>;
   leads: CollectedLead[];
   reset: () => void;
+  picks: readonly Pick[];
+  updatePicks: UpdatePicks;
 };
+
+const PICK_NOTE = "pick-note";
 
 function StatTile({ label, value, note }: { label: string; value: string; note: string }) {
   return (
@@ -34,7 +40,13 @@ function StatTile({ label, value, note }: { label: string; value: string; note: 
   );
 }
 
-export function ReportView({ report, reportId, sourceStats, copied, shareReport, showNear, setShowNear, leads, reset }: ReportViewProps) {
+export function ReportView({ report, reportId, sourceStats, copied, shareReport, showNear, setShowNear, leads, reset, picks, updatePicks }: ReportViewProps) {
+  const ticked = new Set(picks.map(pickKey));
+  const rowPick = (item: Listing) => {
+    const pick = toPick(reportId, item);
+    const checked = !!pick && ticked.has(pickKey(pick));
+    return { checked, disabled: !pick || (!checked && picks.length >= MAX_PICKS), noteId: PICK_NOTE, onToggle: () => { if (pick) updatePicks((current) => togglePick(current, pick)); } };
+  };
   return (
     <section className="mx-auto w-full max-w-[1100px] px-4 py-6 sm:py-10 print:p-5" id="report">
       <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between sm:gap-8">
@@ -84,10 +96,17 @@ export function ReportView({ report, reportId, sourceStats, copied, shareReport,
             </div>
             <Badge className="h-6 px-2.5 tabular-nums" variant="secondary">{report.exact.length}</Badge>
           </div>
+          {!!(report.exact.length || report.near.length) && (
+            <p className={`mt-1 text-[13px] leading-relaxed print:hidden ${reportId ? "text-muted-foreground" : "text-warm"}`} id={PICK_NOTE}>
+              {reportId
+                ? `2-${MAX_PICKS} барааг тэмдэглээд зэрэгцүүлэн харьцуулаарай.`
+                : "Энэ тайлан хадгалагдаагүй тул эндээс бараа сонгож харьцуулах боломжгүй. Дахин хайж үзнэ үү."}
+            </p>
+          )}
           {report.exact.length ? (
             <Card className={`${surface} mt-3 divide-y divide-border`}>
               {report.exact.map((item, index) => (
-                <ListingRow item={item} key={`${item.url}-${index}`} rank={index + 1} cheapest={index === 0} />
+                <ListingRow item={item} key={`${item.url}-${index}`} rank={index + 1} pick={rowPick(item)} cheapest={index === 0} />
               ))}
             </Card>
           ) : (
@@ -120,7 +139,7 @@ export function ReportView({ report, reportId, sourceStats, copied, shareReport,
               {showNear && (
                 <div className="divide-y divide-border border-t border-border" id="near-match-results">
                   {report.near.map((item, index) => (
-                    <ListingRow item={item} key={`${item.url}-${index}`} rank={index + 1} />
+                    <ListingRow item={item} key={`${item.url}-${index}`} rank={index + 1} pick={rowPick(item)} />
                   ))}
                 </div>
               )}
