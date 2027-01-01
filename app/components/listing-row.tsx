@@ -9,6 +9,16 @@ const rowClass = "grid min-w-0 flex-1 scroll-mb-36 grid-cols-[1.25rem_minmax(0,1
 
 export type RowPick = { checked: boolean; disabled: boolean; noteId: string; onToggle: () => void };
 
+/**
+ * On a phone the parts are cells of one grid: the name and the price are side by side, the title and the stock below them.
+ * Under 360 px the two do not fit side by side, so the price gets a line of its own. The two ranges never overlap:
+ * which of two rules wins is the order that Tailwind writes them in, and `max-sm` comes last.
+ */
+const nameCell = "max-sm:col-start-2 max-sm:row-start-1 max-[359px]:col-span-2";
+const priceCell = "max-[359px]:col-start-2 max-[359px]:row-start-2 min-[360px]:max-sm:col-start-3 min-[360px]:max-sm:row-start-1";
+const titleCell = "max-sm:col-span-3 max-sm:col-start-2 max-[359px]:row-start-3 min-[360px]:max-sm:row-start-2";
+const stockCell = "max-sm:col-span-3 max-sm:col-start-2 max-[359px]:row-start-4 min-[360px]:max-sm:row-start-3";
+
 /** One store offer. `cheapest` marks the first exact match (the list is already sorted by price). The checkbox is beside the link, so a tap on it never opens the shop. */
 export function ListingRow({ item, rank, pick, cheapest = false }: { item: Listing; rank: number; pick: RowPick; cheapest?: boolean }) {
   let safeUrl: string | null = null;
@@ -17,16 +27,16 @@ export function ListingRow({ item, rank, pick, cheapest = false }: { item: Listi
     <>
       <span className="text-xs text-muted-foreground tabular-nums max-sm:row-start-1">{String(rank).padStart(2, "0")}</span>
       <div className="flex min-w-0 flex-col gap-0.5 max-sm:contents">
-        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 max-sm:col-start-2 max-sm:row-start-1">
-          <b className="text-[15px] font-semibold">{item.seller}</b>
+        <span className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${nameCell}`}>
+          <b className="min-w-0 text-[15px] font-semibold break-words">{item.seller}</b>
           {cheapest && <Badge className="bg-primary-soft text-primary">Хамгийн хямд</Badge>}
         </span>
-        <span className="line-clamp-2 text-[13px] break-words text-muted-foreground max-sm:col-span-3 max-sm:col-start-2 max-sm:row-start-2">{item.title}</span>
-        <small className="flex items-center gap-1.5 text-xs text-muted-foreground max-sm:col-span-3 max-sm:col-start-2 max-sm:row-start-3">
+        <span className={`line-clamp-2 text-[13px] break-words text-muted-foreground ${titleCell}`}>{item.title}</span>
+        <small className={`flex items-center gap-1.5 text-xs text-muted-foreground ${stockCell}`}>
           <i className={`${dot} ${STOCK_DOT[item.stock]}`} /> {item.stock === "in_stock" ? "Үлдэгдэлтэй" : item.stock === "out_of_stock" ? "Дууссан" : "Үлдэгдэл тодорхойгүй"} · {item.confidence}% тохирол
         </small>
       </div>
-      <strong className="text-base font-semibold whitespace-nowrap tabular-nums max-sm:col-start-3 max-sm:row-start-1 sm:text-lg">{money(item.price)}</strong>
+      <strong className={`text-base font-semibold whitespace-nowrap tabular-nums sm:text-lg ${priceCell}`}>{money(item.price)}</strong>
       <span className="text-muted-foreground max-sm:col-start-4 max-sm:row-start-1">{safeUrl ? <ExternalLink className="size-4" aria-hidden="true" /> : ""}</span>
     </>
   );

@@ -6,6 +6,9 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { CompareOffer, CompareSpec } from "../../lib/compare";
 import { httpsUrl, isDifferent, nameNotes, offersInOrder, ulaanbaatarTime, unbroken, type ViewProduct } from "../../lib/compare-view";
+import { DETAILS_CHECKED, osState, type IpadDetails } from "../../lib/spec-lists/ipad-details";
+import type { SpecKey } from "../../lib/specs";
+import { IPAD_COLOR, IpadDrawing } from "./ipad-drawing";
 import { dot, surface } from "./styles";
 import { money, relativeTime } from "./types";
 
@@ -15,12 +18,29 @@ const STOCK = {
   unknown: { dot: "bg-state-unknown", text: "Үлдэгдэл тодорхойгүй" },
 } as const;
 
-const SPEC_ROWS = [
+type SpecRow = { key: SpecKey; label: string };
+/** A row that only an iPad has: `text` is its value, `cell` draws it when it is more than the text. */
+type IpadRow = { key: string; label: string; text: (ipad: IpadDetails) => string; cell?: (ipad: IpadDetails) => ReactNode };
+
+const ROWS: readonly (SpecRow | IpadRow)[] = [
+  { key: "released", label: "Гарсан хугацаа", text: ({ released }) => released },
   { key: "screen", label: "Дэлгэц" },
+  { key: "screen-type", label: "Дэлгэцийн төрөл", text: ({ screenType }) => screenType },
+  { key: "resolution", label: "Дэлгэцийн нягтрал", text: ({ pixels: [short, long] }) => `${long} x ${short}` },
   { key: "ram", label: "Шуурхай санах ой (RAM)" },
   { key: "storage", label: "Багтаамж" },
   { key: "chip", label: "Процессор" },
-] as const;
+  { key: "port", label: "Порт", text: ({ port }) => port },
+  { key: "unlock", label: "Түгжээ тайлах", text: ({ unlock }) => unlock },
+  { key: "pencil", label: "Apple Pencil", text: ({ pencil }) => pencil },
+  { key: "os", label: "iPadOS хувилбар", text: ({ os }) => os, cell: ({ os }) => <OsCell os={os} /> },
+];
+
+const OS_STATE = {
+  newest: { badge: "bg-primary-soft text-primary", text: () => "Хамгийн шинэ" },
+  behind: { badge: "bg-caution-soft text-caution", text: (version: number) => `${version} дээр зогссон` },
+  old: { badge: "bg-muted text-muted-foreground", text: () => "Хуучирсан, шинэчлэлт авахгүй" },
+} as const;
 
 const FIRST_OFFERS = 3;
 const small = "text-xs leading-relaxed text-muted-foreground";
@@ -150,6 +170,20 @@ function SpecCell({ spec, strong }: { spec: CompareSpec | null; strong: boolean 
   );
 }
 
+function OsCell({ os }: { os: string }) {
+  const { badge, text } = OS_STATE[osState(os)];
+  return (
+    <>
+      <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <Badge className={`${badge} text-sm font-semibold tabular-nums [print-color-adjust:exact]`}>{os}</Badge>
+        {/* The color alone says nothing to many readers. */}
+        <span className="min-w-0">{text(parseInt(os, 10))}</span>
+      </span>
+      <div className={`mt-1 ${small}`}>Шалгасан: <span className="whitespace-nowrap tabular-nums">{DETAILS_CHECKED}</span></div>
+    </>
+  );
+}
+
 function UsedCell({ used }: { used: ViewProduct["used"] }) {
   if (!used) return <Unknown />;
   return (
@@ -168,6 +202,7 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
   const wide = products.length > 2;
   const columns = columnsStyle(products.length);
   const notes = nameNotes(products);
+  const hasIpad = products.some(({ ipad }) => ipad);
 
   /** The label is a line of its own over the full width, and stays in view when the table goes sideways. */
   const row = (key: string, label: string, cell: (product: ViewProduct) => ReactNode, { different = false, padded = true } = {}) => (
@@ -190,6 +225,17 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
     </tbody>
   );
 
+  const ipadRow = ({ key, label, text, cell }: IpadRow) => {
+    const values = new Set(products.flatMap(({ ipad }) => (ipad ? [text(ipad)] : [])));
+    const different = values.size > 1;
+    return row(key, label, ({ ipad }) => (ipad ? cell?.(ipad) ?? <span className={different ? "font-semibold" : "font-medium"}>{text(ipad)}</span> : <Unknown />), { different });
+  };
+
+  const specRow = ({ key, label }: SpecRow) => {
+    const different = isDifferent(products.map(({ specs }) => specs[key]));
+    return row(key, label, ({ specs }) => <SpecCell spec={specs[key]} strong={different} />, { different });
+  };
+
   return (
     // The card must not clip: with `overflow: hidden` the names would stick to the card and not to the page.
     <Card className={`${surface} overflow-visible`}>
@@ -198,7 +244,7 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
         <div className="overflow-hidden rounded-t-xl border border-border bg-card" data-slot="compare-names" ref={names}>
           <div className="grid" style={{ ...columns, gridTemplateColumns: `repeat(${products.length}, minmax(0, 1fr))` }}>
             {products.map((product, index) => (
-              <div className="min-w-0 border-l border-border px-3 py-2.5 first:border-l-0" key={index}>
+              <div className={`min-w-0 border-l border-border px-3 py-2.5 first:border-l-0 ${product.ipad ? IPAD_COLOR[product.ipad.family] : ""}`} key={index}>
                 <div className="line-clamp-3 text-sm leading-snug font-semibold break-words">{unbroken(product.name)}</div>
                 {/* For names that start the same: this line is never cut. */}
                 {notes[index] && <div className="mt-0.5 text-xs leading-snug font-medium break-words" data-slot="compare-note">{notes[index]}</div>}
@@ -218,6 +264,14 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
         <table className="w-full table-fixed border-separate border-spacing-0 text-sm" style={columns}>
           <caption className="sr-only">Барааны үнэ, дэлгүүр, үзүүлэлтийн харьцуулалт</caption>
           <thead>
+            {/* Inside the table, so that a swipe on a drawing moves the table. Readers get the size from its row. */}
+            {hasIpad && (
+              <tr aria-hidden="true" data-slot="compare-drawings">
+                {products.map(({ ipad }, index) => (
+                  <td className="border-b border-l border-border bg-muted px-3 py-4 align-bottom first:border-l-0" key={index}>{ipad && <IpadDrawing ipad={ipad} />}</td>
+                ))}
+              </tr>
+            )}
             <tr>
               {products.map((product, index) => {
                 const name = [product.name, notes[index]].filter(Boolean).join(", ");
@@ -232,10 +286,7 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
           </thead>
           {row("price", "Үнийн хүрээ", (product) => <PriceCell product={product} />)}
           {row("shops", "Дэлгүүрүүд", (product) => <OffersCell product={product} />, { padded: false })}
-          {SPEC_ROWS.map(({ key, label }) => {
-            const different = isDifferent(products.map(({ specs }) => specs[key]));
-            return row(key, label, ({ specs }) => <SpecCell spec={specs[key]} strong={different} />, { different });
-          })}
+          {ROWS.map((item) => ("text" in item ? hasIpad && ipadRow(item) : specRow(item)))}
           {products.some(({ used }) => used) && row("used", "Хуучин (2-р гар) үнэ", ({ used }) => <UsedCell used={used} />)}
         </table>
       </div>

@@ -35,7 +35,7 @@ function StatTile({ label, value, note }: { label: string; value: string; note: 
     <Card className={`${surface} grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 px-4 py-3 sm:flex sm:flex-col sm:items-start sm:gap-1 sm:py-4`}>
       <span className={kicker}>{label}</span>
       <strong className="row-span-2 text-xl font-semibold tabular-nums sm:text-2xl">{value}</strong>
-      <small className="truncate text-xs text-muted-foreground sm:max-w-full">{note}</small>
+      <small className="text-xs break-words text-muted-foreground sm:max-w-full sm:truncate">{note}</small>
     </Card>
   );
 }

@@ -254,6 +254,7 @@ const compared = (name, extra = {}) => ({
   offers: [{ seller: "Shop A", title: name, price: 2_000_000, url: "https://shop.example/a", stock: "in_stock" }],
   specs: { screen: { state: "missing" }, ram: { state: "missing" }, storage: { state: "missing" }, chip: { state: "missing" } },
   used: null,
+  ipad: null,
   maybeAccessory: false,
   checkedAt: "2026-12-30T17:05:00.000Z",
   ...extra,
@@ -278,6 +279,51 @@ test("the compare table shows every kind of spec", async () => {
   const headers = [...html.matchAll(/ headers="([^"]+)"/g)].map((match) => match[1].split(" "));
   assert.equal(headers.length, 18);
   assert.ok(headers.every((pair) => pair.length === 2 && pair.every((id) => ids.has(id))));
+});
+
+/** A product as the page reads it from a saved compare. */
+async function savedIpad(name, modelId, extra = {}) {
+  const { readCompare } = await import("../lib/compare-view.ts");
+  const raw = { ...compared(name, extra), modelId };
+  return readCompare({ compare: { kind: "compare", version: 1, products: [raw, raw] } })[0];
+}
+
+test("an iPad has its drawing, its color and seven more rows, and the product next to it stays plain", async () => {
+  const { html, rows, cells } = await compareTable([await savedIpad("iPad Air 5", "ipad-air-5"), await savedIpad("iPad mini 5", "ipad-mini-5"), compared("Galaxy Tab")]);
+  assert.deepEqual([...rows.keys()], [
+    "Үнийн хүрээ", "Дэлгүүрүүд", "Гарсан хугацаа Ялгаатай", "Дэлгэц", "Дэлгэцийн төрөл", "Дэлгэцийн нягтрал Ялгаатай", "Шуурхай санах ой (RAM)", "Багтаамж", "Процессор",
+    "Порт Ялгаатай", "Түгжээ тайлах Ялгаатай", "Apple Pencil Ялгаатай", "iPadOS хувилбар Ялгаатай",
+  ]);
+  const none = "Мэдээлэл алга";
+  assert.deepEqual(cells("Гарсан хугацаа Ялгаатай"), ["2022 оны 3-р сар", "2019 оны 3-р сар", none]);
+  assert.deepEqual(cells("Дэлгэцийн төрөл"), ["LCD, laminated", "LCD, laminated", none]);
+  assert.deepEqual(cells("Дэлгэцийн нягтрал Ялгаатай"), ["2360 x 1640", "2048 x 1536", none]);
+  assert.deepEqual(cells("Порт Ялгаатай"), ["USB-C", "Lightning", none]);
+  assert.deepEqual(cells("iPadOS хувилбар Ялгаатай"), ["27 Хамгийн шинэ Шалгасан: 2027-01-01", "26.7 26 дээр зогссон Шалгасан: 2027-01-01", none]);
+
+  // The third column has an empty place above and a name without a color.
+  const drawings = html.match(/data-slot="compare-drawings".*?<\/tr>/s)[0].split("<td").slice(1);
+  assert.deepEqual(drawings.map((cell) => cell.match(/>([\d.]+)(?:&quot;|")</)?.[1]), ["10.9", "7.9", undefined]);
+  const names = html.match(/data-slot="compare-names".*?(?=data-slot="compare-scroller")/s)[0];
+  assert.deepEqual([...names.matchAll(/bg-ipad-(\w+)/g)].map(([, family]) => family), ["air", "mini"]);
+});
+
+test("the drawings have one scale: a 7.9 inch iPad is 64% as wide as a 13 inch one", async () => {
+  const { html } = await compareTable([await savedIpad("Pro", "ipad-pro-13-m5"), await savedIpad("mini", "ipad-mini-5"), await savedIpad("Air", "ipad-air-5")]);
+  const widths = [...html.matchAll(/data-slot="ipad-drawing" style="width:([\d.]+)%/g)].map(([, width]) => Math.round(Number(width)));
+  // Screens of 7.80, 4.74 and 6.22 inches, each with 0.35 of frame on both sides.
+  assert.deepEqual(widths, [100, 64, 81]);
+});
+
+test("an old iPad says that it gets no more updates", async () => {
+  const { cells } = await compareTable([await savedIpad("iPad Air 2", "ipad-air-2"), await savedIpad("iPad 1", "ipad-1")]);
+  assert.deepEqual(cells("iPadOS хувилбар Ялгаатай"), ["15.8", "5.1"].map((os) => `${os} Хуучирсан, шинэчлэлт авахгүй Шалгасан: 2027-01-01`));
+  assert.deepEqual(cells("Apple Pencil"), ["Дэмжихгүй", "Дэмжихгүй"]);
+});
+
+test("a compare without an iPad has no drawings", async () => {
+  const { html } = await compareTable([compared("One"), compared("Two")]);
+  assert.doesNotMatch(html, /compare-drawings|bg-ipad/);
 });
 
 test("the compare table shows prices, sold out, the accessory warning and the used price", async () => {
@@ -427,4 +473,25 @@ test("ships persistence, PWA sharing, and a bounded source registry", async () =
   assert.equal(manifest.share_target.method, "POST");
   assert.equal(manifest.share_target.enctype, "application/x-www-form-urlencoded");
   assert.equal(manifest.share_target.params.url, "url");
+});
+
+test("on a narrow phone the notes under the prices wrap, and the price of a shop is below its name", async () => {
+  const { html } = await reportScreen({ reportId: "aaaaaaaaaaaa", low: 1, median: 2, high: 3, exact: [offer(1)], near: [] });
+  const note = html.match(/<small class="([^"]*)">Зөвхөн яг ижил үзүүлэлтээр/)[1].split(" ");
+  assert.ok(!note.includes("truncate") && note.includes("sm:truncate"));
+  const row = html.match(/<a [^>]*href="https:\/\/shop\.example.*?<\/a>/)[0];
+  const price = row.match(/<strong class="([^"]*)"/)[1].split(" ");
+  assert.ok(price.includes("max-[359px]:row-start-2") && price.includes("max-[359px]:col-start-2"));
+  // Tailwind writes the `max-sm` rules last, so one without a lower limit wins under 360 px too and puts the texts on top of each other.
+  for (const [, classes] of row.matchAll(/class="([^"]*)"/g)) {
+    const places = (range) => classes.split(" ").filter((name) => name.startsWith(`${range}:`)).map((name) => name.slice(range.length + 1).replace(/-\d+$/, ""));
+    assert.deepEqual(places("max-[359px]").filter((place) => places("max-sm").includes(place)), [], classes);
+  }
+  assert.match(row, /max-\[359px\]:row-start-3[^>]*>[^<]*iPad/);
+});
+
+test("the close button of the add panel stays inside the panel", async () => {
+  const [{ createElement }, { renderToStaticMarkup }, { AddPanel }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-add-panel.tsx")]);
+  const html = renderToStaticMarkup(createElement(AddPanel, { id: "panel", search: { name: "", busy: false }, picks: [], inputRef: null }));
+  assert.doesNotMatch(html.match(/<button[^>]*aria-label="Нэрээр нэмэх хэсгийг хаах"[^>]*>/)[0], /[" ]-m[rx]-/);
 });

@@ -20,7 +20,13 @@ const read = (extra) => readCompare(answer([product(extra), product()]))?.[0];
 
 test("a good compare is read as it is", () => {
   const soldOut = product({ price: { state: "sold_out", lastPrice: 5 }, used: null, checkedAt: null, maybeAccessory: true, specs: { ...product().specs, ram: { state: "missing" } } });
-  assert.deepEqual(readCompare(answer([{ ...product(), modelId: "ipad-air-11-m4" }, soldOut])), [product(), soldOut]);
+  assert.deepEqual(readCompare(answer([product(), soldOut])), [product(), soldOut].map((item) => ({ ...item, ipad: null })));
+});
+
+test("the saved model id gives an iPad its details, in a link of any age", () => {
+  const { family, inches, os } = read({ modelId: "ipad-air-11-m4" }).ipad;
+  assert.deepEqual([family, inches, os], ["air", 10.9, "27"]);
+  for (const modelId of [undefined, null, 5, {}, "", "iphone-16", "ipad-99", "constructor"]) assert.equal(read({ modelId }).ipad, null, String(modelId));
 });
 
 test("an answer that is not a compare is null", () => {
