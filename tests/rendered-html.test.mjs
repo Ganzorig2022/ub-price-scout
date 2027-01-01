@@ -300,11 +300,32 @@ test("the compare table links only https shops, shows a few of many, and escapes
   ]);
   const [few, many] = rows.get("Дэлгүүрүүд");
   assert.deepEqual([...few.matchAll(/href="([^"]+)"/g)].map((match) => match[1]), ["https://shop.example/a"]);
-  assert.match(cells("Дэлгүүрүүд")[0], /Good.*Үлдэгдэлтэй.*Plain.*Дууссан.*Script.*Үлдэгдэл тодорхойгүй$/);
+  assert.match(cells("Дэлгүүрүүд")[0], /Good.*Үлдэгдэлтэй.*Script.*Үлдэгдэл тодорхойгүй.*Plain.*Дууссан$/);
   assert.equal(many.match(/<a /g).length, 3);
   assert.match(cells("Дэлгүүрүүд")[1], /Бусад 9 санал : Many$/);
   assert.equal(cells("Дэлгүүрүүд")[2], "Мэдээлэл алга");
   assert.doesNotMatch(html, /<script>|href="(?!https:)/);
+});
+
+test("the compare table shows a shop that can sell before the sold-out ones", async () => {
+  const offer = (seller, price, stock) => ({ seller, title: "t", price, url: "", stock });
+  const { cells } = await compareTable([compared("One", { offers: [offer("Gone 1", 1, "out_of_stock"), offer("Gone 2", 2, "out_of_stock"), offer("Gone 3", 3, "out_of_stock"), offer("Open 4", 4, "unknown"), offer("Open 5", 5, "in_stock")] }), compared("Two")]);
+  assert.match(cells("Дэлгүүрүүд")[0], /^Open 4.*Open 5.*Gone 1.*Бусад 2 санал : One$/);
+});
+
+test("long names that look the same when they are cut have their difference below, also for a reader", async () => {
+  const long = "Lenovo IdeaPad Slim 3 15AMN8, AMD Ryzen 5 40, AMD Radeon 610M, 15.6 inch";
+  const strip = (html) => html.match(/data-slot="compare-names".*?(?=<div[^>]*data-slot="compare-scroller")/s)[0];
+  const headNames = (html) => [...html.matchAll(/ abbr="([^"]*)"[^>]*><span class="sr-only">([^<]*)</g)].map(([, abbr, hidden]) => [abbr, hidden]);
+  const alike = await compareTable([compared(`${long} No OS`), compared(`${long} Win 11`), compared("iPad 9")]);
+  const notes = [...strip(alike.html).matchAll(/<div class="([^"]*)" data-slot="compare-note">([^<]*)</g)];
+  assert.deepEqual(notes.map(([, , note]) => note), ["No OS", "Win 11"]);
+  assert.ok(notes.every(([, classes]) => !/clamp|truncate|overflow/.test(classes)));
+  assert.deepEqual(headNames(alike.html), [[`${long} No OS, No OS`, `${long} No OS, No OS. `], [`${long} Win 11, Win 11`, `${long} Win 11, Win 11. `], ["iPad 9", "iPad 9. "]]);
+  const equal = await compareTable([compared("iPad 9"), compared("iPad 9")]);
+  assert.deepEqual(headNames(equal.html).map(([abbr]) => abbr), ["iPad 9, 1-р бараа", "iPad 9, 2-р бараа"]);
+  const short = await compareTable([compared("iPad 9"), compared("iPad 10")]);
+  assert.doesNotMatch(short.html, /compare-note/);
 });
 
 /** The report screen as HTML, with what each of its checkboxes says. */

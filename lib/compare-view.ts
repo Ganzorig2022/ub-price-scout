@@ -113,3 +113,103 @@ export function isDifferent(specs: readonly (CompareSpec | null)[]) {
   const known = specs.map(possible).filter((values) => values !== null);
   return known.some((one, index) => known.slice(index + 1).some((two) => !one.some((a) => two.some((b) => canBeSame(a, b)))));
 }
+
+/** The offers that can still be bought first, then the sold-out ones, each part by price. */
+export function offersInOrder(offers: readonly CompareOffer[]): CompareOffer[] {
+  const soldOut = ({ stock }: CompareOffer) => Number(stock === "out_of_stock");
+  return [...offers].sort((a, b) => soldOut(a) - soldOut(b) || a.price - b.price);
+}
+
+// ---------------------------------------------------------------- names that look the same
+
+/** "128 GB" stays on one line. */
+export const unbroken = (name: string) => name.replace(/\s+/g, " ").replace(/(\d) (?=[GT]B\b)/g, "$1\u00a0");
+
+/** The narrowest column surely shows 3 lines of a name with 15 letters in each. */
+function shownName(name: string) {
+  const lines = [""];
+  for (const piece of unbroken(name).toLowerCase().split(" ").flatMap((word) => word.match(/.{1,15}/gu) ?? [])) {
+    const longer = `${lines[lines.length - 1]} ${piece}`.trim();
+    if (longer.length > 15) lines.push(piece);
+    else lines[lines.length - 1] = longer;
+  }
+  return lines.slice(0, 3).join(" ");
+}
+
+/** One line of a note in the narrowest column. A note is never cut, so a longer text is not used. */
+const MAX_NOTE = 18;
+const short = (note: string) => (note && note.length <= MAX_NOTE ? note : null);
+
+/** The one sure value of a spec. */
+function sureValue(spec: CompareSpec | null) {
+  if (!spec || spec.state === "missing" || spec.state === "differs" || "range" in spec) return null;
+  return spec.value.includes(" / ") ? null : short(spec.value);
+}
+
+/** "16GB/512GB" and "16 GB, 512 GB" are the same words. */
+const nameWords = (name: string) =>
+  name
+    .replace(/\s+/g, " ")
+    .replace(/(\d) ?([GT]B)\b/gi, "$1\u00a0$2")
+    .split(/[ ,;|]+|\/(?=\d)/)
+    .map((word) => word.replace(/^[^\p{L}\p{N}+]+|[^\p{L}\p{N}+"]+$/gu, ""))
+    .filter(short);
+
+/** The first words that no other name has, or else those that one of them does not have. "" when there are none. */
+function ownWords(name: string, others: string[]) {
+  const lists = others.map((other) => new Set(nameWords(other.toLowerCase())));
+  const words = nameWords(name);
+  const own = words.filter((word) => !lists.some((list) => list.has(word.toLowerCase())));
+  let note = "";
+  for (const word of own.length ? own : words.filter((word) => !lists.every((list) => list.has(word.toLowerCase())))) {
+    if (!short(`${note} ${word}`.trim())) break;
+    note = `${note} ${word}`.trim();
+  }
+  return note;
+}
+
+/** The shop of the ticked offer, when only one shop has its title. */
+function tickedShop({ title, offers }: ViewProduct) {
+  const sellers = new Set(offers.filter((offer) => offer.title === title).map(({ seller }) => seller));
+  return sellers.size === 1 ? short([...sellers][0]) : null;
+}
+
+const money = (value: number) => `${new Intl.NumberFormat("mn-MN").format(value)}₮`;
+
+function priceText({ price }: ViewProduct) {
+  if (!price) return null;
+  if (price.state === "sold_out") return `Дууссан ${money(price.lastPrice)}`;
+  return price.low === price.high ? money(price.low) : `${money(price.low)} - ${money(price.high)}`;
+}
+
+/**
+ * What the page shows below each name: "" when nobody can take it for another one, else the part that differs. First the
+ * specs that are sure, then the words of the name, then the shop, the price, and last the place in the table.
+ */
+export function nameNotes(products: readonly ViewProduct[]): string[] {
+  const shown = products.map(({ name }) => shownName(name));
+  const notes = products.map((): string[] => []);
+  let alike = products.flatMap((_, one) => products.flatMap((__, two) => (one < two && shown[one] === shown[two] ? [[one, two]] : [])));
+
+  const note = (index: number) => notes[index].join(" · ");
+
+  /** Gives a text only to the products that need it, so that the notes stay short. A null is "not known" and tells nothing. */
+  const add = (texts: (string | null)[], differ = (one: number, two: number) => texts[one] !== texts[two]) => {
+    const apart = alike.filter(([one, two]) => texts[one] !== null && texts[two] !== null && differ(one, two));
+    const needed = new Set(apart.flatMap((pair) => (note(pair[0]) === note(pair[1]) ? pair : pair.filter((index) => !note(index)))));
+    for (const index of needed) if (texts[index]) notes[index].push(texts[index]);
+    alike = alike.filter((pair) => !apart.includes(pair) && (pair.some((index) => !note(index)) || note(pair[0]) === note(pair[1])));
+  };
+
+  for (const key of ["storage", "ram", "chip", "screen"] as const) {
+    const values = products.map(({ specs }) => sureValue(specs[key]));
+    add(values.map((value) => value && key === "ram" ? `${value} RAM` : value), (one, two) => isDifferent([products[one].specs[key], products[two].specs[key]]));
+  }
+  // What is known about the other product counts as a word of its name.
+  const known = products.map(({ name, specs }) => [name, ...Object.values(specs).map(sureValue)].join(" "));
+  add(products.map(({ name }, index) => ownWords(name, alike.filter((pair) => pair.includes(index)).map(([one, two]) => known[one === index ? two : one]))));
+  add(products.map(tickedShop));
+  add(products.map(priceText));
+  add(products.map((_, index) => `${index + 1}-р бараа`));
+  return products.map((_, index) => note(index));
+}

@@ -5,7 +5,7 @@ import { ExternalLink, TriangleAlert } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { CompareOffer, CompareSpec } from "../../lib/compare";
-import { httpsUrl, isDifferent, ulaanbaatarTime, type ViewProduct } from "../../lib/compare-view";
+import { httpsUrl, isDifferent, nameNotes, offersInOrder, ulaanbaatarTime, unbroken, type ViewProduct } from "../../lib/compare-view";
 import { dot, surface } from "./styles";
 import { money, relativeTime } from "./types";
 
@@ -30,9 +30,6 @@ const columnsStyle = (count: number): CSSProperties => ({ minWidth: count > 2 ? 
 
 /** Minutes only in the first hour: a link is often opened days later. */
 const checkedText = (iso: string) => (Date.now() - Date.parse(iso) < 3_600_000 ? relativeTime(iso) : ulaanbaatarTime(iso));
-
-/** "128 GB" stays on one line. */
-const unbroken = (name: string) => name.replace(/(\d) (?=[GT]B\b)/g, "$1\u00a0");
 
 const Unknown = ({ children = "Мэдээлэл алга" }: { children?: ReactNode }) => <span className="text-muted-foreground">{children}</span>;
 
@@ -94,7 +91,8 @@ function OfferRow({ offer }: { offer: CompareOffer }) {
 
 function OffersCell({ product }: { product: ViewProduct }) {
   const [open, setOpen] = useState(false);
-  const { offers, name } = product;
+  const { name } = product;
+  const offers = offersInOrder(product.offers);
   const rest = offers.length - FIRST_OFFERS;
   if (!offers.length) return <div className="px-3 py-3"><Unknown /></div>;
   return (
@@ -169,6 +167,7 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
   const names = useRef<HTMLDivElement>(null);
   const wide = products.length > 2;
   const columns = columnsStyle(products.length);
+  const notes = nameNotes(products);
 
   /** The label is a line of its own over the full width, and stays in view when the table goes sideways. */
   const row = (key: string, label: string, cell: (product: ViewProduct) => ReactNode, { different = false, padded = true } = {}) => (
@@ -201,6 +200,8 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
             {products.map((product, index) => (
               <div className="min-w-0 border-l border-border px-3 py-2.5 first:border-l-0" key={index}>
                 <div className="line-clamp-3 text-sm leading-snug font-semibold break-words">{unbroken(product.name)}</div>
+                {/* Names that are cut before they differ: this line is never cut. */}
+                {notes[index] && <div className="mt-0.5 text-xs leading-snug font-medium break-words" data-slot="compare-note">{notes[index]}</div>}
               </div>
             ))}
           </div>
@@ -218,12 +219,15 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
           <caption className="sr-only">Барааны үнэ, дэлгүүр, үзүүлэлтийн харьцуулалт</caption>
           <thead>
             <tr>
-              {products.map((product, index) => (
-                <th className="border-l border-border px-3 py-2.5 text-left align-top font-normal break-words first:border-l-0" abbr={product.name} id={`${id}-${index}`} key={index} scope="col">
-                  <span className="sr-only">{product.name}. </span>
-                  <span className={small}>{product.title}</span>
-                </th>
-              ))}
+              {products.map((product, index) => {
+                const name = [product.name, notes[index]].filter(Boolean).join(", ");
+                return (
+                  <th className="border-l border-border px-3 py-2.5 text-left align-top font-normal break-words first:border-l-0" abbr={name} id={`${id}-${index}`} key={index} scope="col">
+                    <span className="sr-only">{`${name}. `}</span>
+                    <span className={small}>{product.title}</span>
+                  </th>
+                );
+              })}
             </tr>
           </thead>
           {row("price", "Үнийн хүрээ", (product) => <PriceCell product={product} />)}
