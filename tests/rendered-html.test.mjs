@@ -17,6 +17,22 @@ register(`data:text/javascript,${encodeURIComponent(`
   export const resolve = (name, context, next) => name === "cloudflare:workers" ? { url: "data:text/javascript,export const env = globalThis.__testBindings", shortCircuit: true } : next(name, context);
 `)}`);
 
+// A component is TSX with "@/" and extensionless imports, which Node cannot load by itself.
+register(`data:text/javascript,${encodeURIComponent(`
+  import { existsSync, readFileSync } from "node:fs";
+  import { createRequire } from "node:module";
+  const root = ${JSON.stringify(new URL("../", import.meta.url).href)};
+  const ts = createRequire(root)("typescript");
+  export const resolve = (name, context, next) => {
+    const url = name.startsWith("@/") ? new URL(name.slice(2), root) : name.startsWith(".") && context.parentURL?.startsWith("file:") ? new URL(name, context.parentURL) : null;
+    const extension = url && ["", ".ts", ".tsx"].find((ending) => /\\.[a-z]+$/.test(url.pathname + ending) && existsSync(new URL(url.href + ending)));
+    return extension ? next(url.href + extension, context) : next(name, context);
+  };
+  export const load = (url, context, next) => url.endsWith(".tsx")
+    ? { format: "module", shortCircuit: true, source: ts.transpileModule(readFileSync(new URL(url), "utf8"), { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText }
+    : next(url, context);
+`)}`);
+
 /** The part of D1 that the routes use, over a SQLite database in memory with the real migrations. */
 async function localD1() {
   const db = new DatabaseSync(":memory:");
@@ -208,6 +224,87 @@ test("saves a compare of saved reports and opens it by id", async (t) => {
   db.exec("UPDATE scan_limits SET count = 30 WHERE fingerprint = 'compare:client:anonymous'");
   const limited = await send({ picks: [pick(air), pick(mini)] });
   assert.deepEqual([limited.status, limited.headers.get("retry-after")], [429, "3600"]);
+});
+
+test("server-renders the compare page before its data is there", async () => {
+  const response = await request("/compare?id=aaaaaaaaaaaa");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /<html lang="mn"/);
+  assert.match(html, /Үнэ Тандагч/);
+  assert.match(html, /Харьцуулалтыг нээж байна/);
+});
+
+/** The table as HTML, the cells of a row by its label, and the text of any piece of HTML. */
+async function compareTable(products) {
+  const [{ createElement }, { renderToStaticMarkup }, { CompareTable }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-table.tsx")]);
+  const html = renderToStaticMarkup(createElement(CompareTable, { products }));
+  const text = (part) => part.replace(/<[^>]+>/g, " ").replaceAll("&quot;", '"').replace(/\s+/g, " ").trim();
+  const rows = new Map(html.split("<tbody>").slice(1).map((part) => {
+    const [label, values] = part.split("</tr>");
+    return [text(label), values.split("<td").slice(1).map((cell) => `<td${cell}`)];
+  }));
+  return { html, text, rows, cells: (label) => rows.get(label)?.map(text) };
+}
+
+const compared = (name, extra = {}) => ({
+  name,
+  title: `${name} full title`,
+  price: { state: "range", low: 2_000_000, high: 2_500_000 },
+  offers: [{ seller: "Shop A", title: name, price: 2_000_000, url: "https://shop.example/a", stock: "in_stock" }],
+  specs: { screen: { state: "missing" }, ram: { state: "missing" }, storage: { state: "missing" }, chip: { state: "missing" } },
+  used: null,
+  maybeAccessory: false,
+  checkedAt: "2026-12-30T17:05:00.000Z",
+  ...extra,
+});
+
+test("the compare table shows every kind of spec", async () => {
+  const stated = (value) => ({ state: "stated", value, sellers: ["Shop A"] });
+  const { html, rows, cells } = await compareTable([
+    compared("One", { specs: { screen: { state: "list", value: '10.9"', marketed: '11"' }, ram: { state: "list", range: { min: "8 GB", max: "16 GB" } }, storage: stated("128 GB"), chip: stated("M4") } }),
+    compared("Two", { specs: { screen: stated('11"'), ram: { state: "differs", values: [{ value: "8 GB", sellers: ["Shop A", "Shop B"] }, { value: "12 GB", sellers: ["Shop C"] }] }, storage: stated("256 GB"), chip: null } }),
+    compared("Three"),
+  ]);
+  assert.deepEqual([...rows.keys()], ["Үнийн хүрээ", "Дэлгүүрүүд", "Дэлгэц", "Шуурхай санах ой (RAM)", "Багтаамж Ялгаатай", "Процессор"]);
+  assert.deepEqual(cells("Дэлгэц"), ['10.9" 11" гэж зардаг', '11"', "Заагаагүй"]);
+  const ram = cells("Шуурхай санах ой (RAM)");
+  assert.match(ram[0], /^8 GB - 16 GB байж болно/);
+  assert.match(ram[1], /өөр.*8 GB Shop A, Shop B 12 GB Shop C$/);
+  assert.deepEqual(cells("Багтаамж Ялгаатай"), ["128 GB", "256 GB", "Заагаагүй"]);
+  assert.deepEqual(cells("Процессор"), ["M4", "Мэдээлэл алга", "Заагаагүй"]);
+  // A reader gets the product and the label of every value.
+  const ids = new Set([...html.matchAll(/ id="([^"]+)"/g)].map((match) => match[1]));
+  const headers = [...html.matchAll(/ headers="([^"]+)"/g)].map((match) => match[1].split(" "));
+  assert.equal(headers.length, 18);
+  assert.ok(headers.every((pair) => pair.length === 2 && pair.every((id) => ids.has(id))));
+});
+
+test("the compare table shows prices, sold out, the accessory warning and the used price", async () => {
+  const used = { low: 900_000, high: 900_000, checkedAt: "2027-01-01", note: "Зарын үнэ" };
+  const { cells } = await compareTable([compared("One", { used }), compared("Two", { price: { state: "sold_out", lastPrice: 34_000 }, maybeAccessory: true, checkedAt: null }), compared("Three", { price: { state: "range", low: 5_000, high: 5_000 } })]);
+  const [range, soldOut, one] = cells("Үнийн хүрээ");
+  assert.match(range, /^2.000.000₮ - 2.500.000₮ Шалгасан: 2026-12-31 01:05$/);
+  assert.match(soldOut, /^Дагалдах хэрэгсэл байж магадгүй.* Дууссан 34.000₮ Сүүлд зарж байсан үнэ Шалгасан хугацаа тодорхойгүй$/);
+  assert.match(one, /^5.000₮ Шалгасан/);
+  assert.deepEqual(cells("Хуучин (2-р гар) үнэ"), [cells("Хуучин (2-р гар) үнэ")[0], "Мэдээлэл алга", "Мэдээлэл алга"]);
+  assert.match(cells("Хуучин (2-р гар) үнэ")[0], /^900.000₮ Шалгасан: 2027-01-01 Зарын үнэ$/);
+});
+
+test("the compare table links only https shops, shows a few of many, and escapes their text", async () => {
+  const offer = (seller, url, stock = "in_stock") => ({ seller, title: "t", price: 1_000, url, stock });
+  const { html, rows, cells } = await compareTable([
+    compared("<script>alert(1)</script>", { offers: [offer("Good", "https://shop.example/a"), offer("Plain", "http://shop.example/b", "out_of_stock"), offer("Script", "javascript:alert(1)", "unknown")] }),
+    compared("Many", { offers: Array.from({ length: 12 }, (_, index) => offer(`Shop ${index + 1}`, `https://shop.example/${index}`)) }),
+    compared("None", { offers: [] }),
+  ]);
+  const [few, many] = rows.get("Дэлгүүрүүд");
+  assert.deepEqual([...few.matchAll(/href="([^"]+)"/g)].map((match) => match[1]), ["https://shop.example/a"]);
+  assert.match(cells("Дэлгүүрүүд")[0], /Good.*Үлдэгдэлтэй.*Plain.*Дууссан.*Script.*Үлдэгдэл тодорхойгүй$/);
+  assert.equal(many.match(/<a /g).length, 3);
+  assert.match(cells("Дэлгүүрүүд")[1], /Бусад 9 санал : Many$/);
+  assert.equal(cells("Дэлгүүрүүд")[2], "Мэдээлэл алга");
+  assert.doesNotMatch(html, /<script>|href="(?!https:)/);
 });
 
 test("ships persistence, PWA sharing, and a bounded source registry", async () => {
