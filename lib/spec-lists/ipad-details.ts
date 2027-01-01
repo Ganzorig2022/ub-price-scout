@@ -1,37 +1,15 @@
+import type { DeviceDetails, DeviceFamily } from "./details.ts";
+
 /**
- * What the compare page shows of an iPad next to the specs of `ipad.ts`: the drawing, its color and more rows.
- * The page looks it up by the saved model id, so a compare link of any age shows it. Nothing here imports `ipad.ts`:
+ * The iPads of `details.ts`, next to the specs of `ipad.ts`.
+ * The page looks them up by the saved model id, so a compare link of any age shows them. Nothing here imports `ipad.ts`:
  * the title reader does not belong in the page's JavaScript.
  * Source: Wikipedia, "List of iPad models" (https://en.wikipedia.org/wiki/List_of_iPad_models), read on DETAILS_CHECKED.
  */
-export type IpadFamily = "base" | "air" | "pro" | "mini";
-
-export type IpadDetails = {
-  family: IpadFamily;
-  /** The real diagonal. */
-  inches: number;
-  /** Short side first. */
-  pixels: readonly [number, number];
-  // The rest is text for the page. "None" is an answer too ("Дэмжихгүй"), it never means "not known".
-  released: string;
-  screenType: string;
-  port: string;
-  unlock: string;
-  pencil: string;
-  /** The newest iPadOS (or iOS) it can run: "27", "26.7". */
-  os: string;
-};
-
-export const DETAILS_CHECKED = "2027-01-01";
+const DETAILS_CHECKED = "2027-01-01";
 
 /** Apple's newest iPadOS on DETAILS_CHECKED. A new one changes this line and the `os` of every model that gets it. */
 const NEWEST_OS = 27;
-
-/** "behind" is one version back: it stopped there last year. */
-export function osState(os: string): "newest" | "behind" | "old" {
-  const version = parseInt(os, 10);
-  return version >= NEWEST_OS ? "newest" : version === NEWEST_OS - 1 ? "behind" : "old";
-}
 
 const LCD = "LCD";
 /** No air gap between the glass and the picture. */
@@ -56,8 +34,8 @@ const PENCIL_1_C = "1-р үе, USB-C";
 const PENCIL_2_C = "2-р үе, USB-C";
 const PENCIL_PRO_C = "Pro, USB-C";
 
-/** The diagonal with its pixels. */
-type Screen = Pick<IpadDetails, "inches" | "pixels">;
+/** The real diagonal with its pixels, short side first. */
+type Screen = { inches: number; pixels: readonly [number, number] };
 const screen = (inches: number, short: number, long: number): Screen => ({ inches, pixels: [short, long] });
 const S_7_9_OLD = screen(7.9, 768, 1024);
 const S_7_9 = screen(7.9, 1536, 2048);
@@ -73,9 +51,20 @@ const S_11_1 = screen(11.1, 1668, 2420);
 const S_12_9 = screen(12.9, 2048, 2732);
 const S_13 = screen(13, 2064, 2752);
 
+/** Inches of frame on each side of the screen. */
+export const IPAD_FRAME = 0.35;
+
+function outerSize({ inches, pixels: [short, long] }: Screen): DeviceDetails["body"] {
+  const inch = inches / Math.hypot(short, long);
+  return { width: short * inch + 2 * IPAD_FRAME, height: long * inch + 2 * IPAD_FRAME };
+}
+
+/** The outer width of the widest iPad there is. */
+export const WIDEST_IPAD = outerSize(S_13).width;
+
 type Row = [id: string, size: Screen, year: number, month: number, screenType: string, port: string, unlock: string, pencil: string, os: string];
 
-const ROWS: Record<IpadFamily, readonly Row[]> = {
+const ROWS: Record<DeviceFamily, readonly Row[]> = {
   base: [
     ["ipad-a16", S_10_9, 2025, 3, LCD, USB_C, TOUCH_TOP, PENCIL_1_C, "27"],
     ["ipad-10", S_10_9, 2022, 10, LCD, USB_C, TOUCH_TOP, PENCIL_1_C, "27"],
@@ -132,14 +121,22 @@ const ROWS: Record<IpadFamily, readonly Row[]> = {
   ],
 };
 
-const DETAILS: ReadonlyMap<string, IpadDetails> = new Map(
-  (Object.keys(ROWS) as IpadFamily[]).flatMap((family) =>
-    ROWS[family].map(([id, size, year, month, screenType, port, unlock, pencil, os]): [string, IpadDetails] => [
+const DETAILS: ReadonlyMap<string, DeviceDetails> = new Map(
+  (Object.keys(ROWS) as DeviceFamily[]).flatMap((family) =>
+    ROWS[family].map(([id, size, year, month, screenType, port, unlock, pencil, os]): [string, DeviceDetails] => [
       id,
-      { family, ...size, released: `${year} оны ${month}-р сар`, screenType, port, unlock, pencil, os },
+      {
+        group: "ipad",
+        family,
+        inches: size.inches,
+        body: outerSize(size),
+        facts: { released: `${year} оны ${month}-р сар`, "screen-type": screenType, resolution: `${size.pixels[1]} x ${size.pixels[0]}`, port, unlock, pencil },
+        os: { name: "iPadOS", version: os, newest: NEWEST_OS },
+        checked: DETAILS_CHECKED,
+      },
     ]),
   ),
 );
 
 /** The details of a saved model id, or null when it is not an iPad of the list. */
-export const ipadDetails = (modelId: string): IpadDetails | null => DETAILS.get(modelId) ?? null;
+export const ipadDetails = (modelId: string): DeviceDetails | null => DETAILS.get(modelId) ?? null;

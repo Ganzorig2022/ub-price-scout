@@ -1,34 +1,52 @@
 // The compare page draws an iPad from these facts, so a wrong cell is a wrong picture or a wrong buy.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ipadDetails, osState } from "../../lib/spec-lists/ipad-details.ts";
+import { deviceDetails, osState } from "../../lib/spec-lists/details.ts";
 import { ipadList } from "../../lib/spec-lists/ipad.ts";
 
 const models = ipadList.models;
+/** "2360 x 1640" as numbers, short side first. */
+const pixels = ({ facts }) => facts.resolution.split(" x ").map(Number).reverse();
 
 test("every saved iPad has details that agree with the list", () => {
   assert.equal(models.length, 46);
   for (const { id, family, screen, year } of models) {
-    const details = ipadDetails(id);
+    const details = deviceDetails(id);
     assert.ok(details, id);
-    assert.deepEqual([details.family, `${details.inches}"`, parseInt(details.released, 10)], [family, screen, year], id);
+    assert.deepEqual([details.group, details.family, `${details.inches}"`, parseInt(details.facts.released, 10)], ["ipad", family, screen, year], id);
   }
 });
 
 test("the pixels fit the diagonal: Apple uses only four densities", () => {
   for (const { id } of models) {
-    const { pixels: [width, height], inches } = ipadDetails(id);
-    const density = Math.hypot(width, height) / inches;
+    const details = deviceDetails(id);
+    const [width, height] = pixels(details);
+    const density = Math.hypot(width, height) / details.inches;
     assert.ok(width < height, id);
     assert.ok([132, 163, 264, 326].some((known) => Math.abs(density / known - 1) < 0.015), `${id}: ${density}`);
   }
 });
 
+test("one iPad in the shape of all devices", () => {
+  const { body, ...details } = deviceDetails("ipad-air-3");
+  assert.deepEqual(details, {
+    group: "ipad",
+    family: "air",
+    inches: 10.5,
+    facts: { released: "2019 оны 3-р сар", "screen-type": "LCD, laminated", resolution: "2224 x 1668", port: "Lightning", unlock: "Touch ID, Home товч", pencil: "1-р үе" },
+    os: { name: "iPadOS", version: "26.7", newest: 27 },
+    checked: "2027-01-01",
+  });
+  // A 3:4 screen of 6.3 x 8.4 inches with 0.35 of frame on each side.
+  assert.deepEqual([body.width.toFixed(2), body.height.toFixed(2)], ["7.00", "9.10"]);
+});
+
 // Read from https://en.wikipedia.org/wiki/List_of_iPad_models on 2027-01-01.
 test("details of iPads that are easy to mix up", () => {
   const facts = (id) => {
-    const { pixels, released, screenType, port, unlock, pencil, os } = ipadDetails(id);
-    return [released, screenType, pixels.join("x"), port, unlock, pencil, os];
+    const details = deviceDetails(id);
+    const { released, "screen-type": screenType, port, unlock, pencil } = details.facts;
+    return [released, screenType, pixels(details).join("x"), port, unlock, pencil, details.os.version];
   };
   const table = {
     "ipad-1": ["2010 оны 4-р сар", "LCD", "768x1024", "30-pin", "Зөвхөн код", "Дэмжихгүй", "5.1"],
@@ -47,10 +65,13 @@ test("details of iPads that are easy to mix up", () => {
   for (const [id, expected] of Object.entries(table)) assert.deepEqual(facts(id), expected, id);
 });
 
-test("an id that is no iPad has no details", () => {
-  for (const id of ["", "iphone-16", "ipad", "constructor", "__proto__", "toString"]) assert.equal(ipadDetails(id), null, id);
+test("an id that is in no list has no details", () => {
+  for (const id of [undefined, null, 5, {}, "", "iphone-16", "ipad", "constructor", "__proto__", "toString"]) assert.equal(deviceDetails(id), null, String(id));
 });
 
-test("the iPadOS state: newest, one behind, old", () => {
-  assert.deepEqual(["27", "27.3", "26.7", "18.7", "9.3"].map(osState), ["newest", "newest", "behind", "old", "old"]);
+test("the state of a system: newest, one behind, old", () => {
+  const states = (newest, versions) => versions.map((version) => osState({ name: "", version, newest }));
+  assert.deepEqual(states(27, ["27", "27.3", "26.7", "18.7", "9.3"]), ["newest", "newest", "behind", "old", "old"]);
+  // Each system has its own newest version.
+  assert.deepEqual(states(17, ["17", "16", "15"]), ["newest", "behind", "old"]);
 });
