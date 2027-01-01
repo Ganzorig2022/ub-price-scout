@@ -308,6 +308,34 @@ test("an iPad has its drawing, its color and seven more rows, and the product ne
   assert.deepEqual([...names.matchAll(/bg-ipad-(\w+)/g)].map(([, family]) => family), ["air", "mini"]);
 });
 
+/** One tag per line, so that a changed fixture can be read line by line. Nothing else is changed: the table has no asset names, and a check older than an hour shows its date. */
+const tagPerLine = (html) => `${html.replaceAll("><", ">\n<")}\n`;
+
+// Made-up shops and prices. The fixtures hold what the page showed on 2027-01-01: a new look changes them on purpose, other work does not.
+test("a saved compare with iPads gives the same HTML as before", async () => {
+  const { readCompare } = await import("../lib/compare-view.ts");
+  const stated = (value) => ({ state: "stated", value, sellers: ["Shop A"] });
+  const offer = (seller, price, stock = "in_stock") => ({ seller, title: `Offer of ${seller}`, price, url: `https://shop.example/${price}`, stock });
+  const specs = (screen, ram, storage, chip) => ({ screen: { state: "list", ...screen }, ram: { state: "list", ...ram }, storage, chip: { state: "list", value: chip } });
+  const saved = {
+    "compare-four-ipads": [
+      { ...compared("iPad Pro 13 M5 256 GB"), modelId: "ipad-pro-13-m5", specs: specs({ value: '13"' }, { range: { min: "12 GB", max: "16 GB" } }, stated("256 GB"), "M5"), offers: [5, 4, 3, 2, 1].map((number) => offer(`Shop ${number}`, number * 1_000_000, number === 1 ? "out_of_stock" : "in_stock")) },
+      { ...compared("iPad Air 11 M4 128 GB"), modelId: "ipad-air-11-m4", specs: specs({ value: '10.9"', marketed: '11"' }, { value: "12 GB" }, stated("128 GB"), "M4"), used: { low: 1_500_000, high: 1_700_000, checkedAt: "2027-01-01", note: "Made-up note" } },
+      { ...compared("iPad mini 5 64 GB"), modelId: "ipad-mini-5", specs: specs({ value: '7.9"' }, { value: "3 GB" }, { state: "differs", values: [{ value: "64 GB", sellers: ["Shop A"] }, { value: "256 GB", sellers: ["Shop B"] }] }, "A12"), price: { state: "sold_out", lastPrice: 700_000 } },
+      { ...compared("iPad 2 16 GB"), modelId: "ipad-2", specs: specs({ value: '9.7"' }, { value: "512 MB" }, { state: "missing" }, "A5"), maybeAccessory: true, checkedAt: null },
+    ],
+    "compare-two-ipads-and-a-tab": [
+      { ...compared("iPad Air 11 M4 128 GB"), modelId: "ipad-air-11-m4", specs: specs({ value: '10.9"', marketed: '11"' }, { value: "12 GB" }, stated("128 GB"), "M4") },
+      { ...compared("iPad Air 11 M4 256 GB"), modelId: "ipad-air-11-m4", specs: specs({ value: '10.9"', marketed: '11"' }, { value: "12 GB" }, stated("256 GB"), "M4") },
+      { ...compared("Galaxy Tab S10 128 GB"), modelId: null, specs: { screen: stated('11"'), ram: null, storage: stated("128 GB"), chip: null } },
+    ],
+  };
+  for (const [name, products] of Object.entries(saved)) {
+    const { html } = await compareTable(readCompare({ compare: { kind: "compare", version: 1, products } }));
+    assert.equal(tagPerLine(html), await readFile(new URL(`fixtures/${name}.html`, import.meta.url), "utf8"), name);
+  }
+});
+
 test("the drawings have one scale: a 7.9 inch iPad is 64% as wide as a 13 inch one", async () => {
   const { html } = await compareTable([await savedIpad("Pro", "ipad-pro-13-m5"), await savedIpad("mini", "ipad-mini-5"), await savedIpad("Air", "ipad-air-5")]);
   const widths = [...html.matchAll(/data-slot="ipad-drawing" style="width:([\d.]+)%/g)].map(([, width]) => Math.round(Number(width)));
