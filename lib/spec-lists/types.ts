@@ -23,6 +23,8 @@ export type SpecModel = {
   /** Only when the RAM depends on the storage, and only from a page that says so. */
   ramByStorage?: { rules: readonly { storage: readonly string[]; ram: string }[]; source: SpecSource };
   storage?: MemoryRange;
+  /** Every size the model was sold with, smallest first. `storage` is its first and last. */
+  storageSizes?: readonly string[];
 };
 
 /** One product group. `match` gives the one model a title surely means, or null. Accessories never reach it. */

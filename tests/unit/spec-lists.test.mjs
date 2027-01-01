@@ -129,13 +129,15 @@ test("match: chip, size and year", () => {
 
 test("match: Mongolian words around the name", () => {
   check([
-    ["Шинэ iPad Air 5 зарна 64гб", "ipad-air-5"],
+    ["Шинэ iPad Air 5 64гб", "ipad-air-5"],
+    ["Шинэ iPad Air 5 зарна 64гб", null],
     ["Айпад эйр 5 64гб", "ipad-air-5"],
     ["iPad 9 дэх үе 64GB", "ipad-9"],
     ["iPad 10-р үе, 64GB, цэнхэр", "ipad-10"],
     ["iPad Air 11 инч М3 чиптэй 128 ГБ", "ipad-air-11-m3"],
     ["iPad 4 цагаан 16GB", "ipad-4"],
-    ["iPad mini 5 зай 95% 690,000₮", "ipad-mini-5"],
+    ["iPad mini 5 690,000₮", "ipad-mini-5"],
+    ["iPad mini 5 зай 95% 690,000₮", null],
   ]);
 });
 
@@ -239,7 +241,7 @@ test("match: a storage size, price, screen size, count or age is never a generat
   ]);
   check([
     ["iPad Air 5 64GB 1,290,000₮", "ipad-air-5"],
-    ["iPad Air 5 2 сар хэрэглэсэн", "ipad-air-5"],
+    ["iPad Air 5 2 сар хэрэглэсэн", null],
     ["iPad 9 Wi-Fi 6 64GB", "ipad-9"],
     ["iPad Pro 11 M4 5G 256GB", "ipad-pro-11-m4"],
     ["iPad Air 5 iPadOS 18", "ipad-air-5"],
@@ -284,5 +286,106 @@ test("match: a very long text answers fast", () => {
     const start = performance.now();
     assert.equal(matchModel(title), null);
     assert.ok(performance.now() - start < 50, `slow on ${JSON.stringify(unit)}`);
+  }
+});
+
+test("list: every model has the storage sizes it was sold with", () => {
+  const expected = {
+    "128 GB,256 GB,512 GB": ["ipad-a16", "ipad-mini-a20-pro", "ipad-mini-a17-pro"],
+    "64 GB,256 GB": ["ipad-10", "ipad-9", "ipad-air-5", "ipad-air-4", "ipad-air-3", "ipad-mini-6", "ipad-mini-5"],
+    "32 GB,128 GB": ["ipad-8", "ipad-7", "ipad-6", "ipad-5"],
+    "16 GB,32 GB,64 GB,128 GB": ["ipad-4", "ipad-air-2", "ipad-air-1", "ipad-mini-4", "ipad-mini-2"],
+    "16 GB,64 GB,128 GB": ["ipad-mini-3"],
+    "16 GB,32 GB,64 GB": ["ipad-3", "ipad-2", "ipad-1", "ipad-mini-1"],
+    "128 GB,256 GB,512 GB,1 TB": ["ipad-air-11-m4", "ipad-air-13-m4", "ipad-air-11-m3", "ipad-air-13-m3", "ipad-air-11-m2", "ipad-air-13-m2", "ipad-pro-11-2020", "ipad-pro-12-9-2020"],
+    "256 GB,512 GB,1 TB,2 TB": ["ipad-pro-11-m5", "ipad-pro-13-m5", "ipad-pro-11-m4", "ipad-pro-13-m4"],
+    "128 GB,256 GB,512 GB,1 TB,2 TB": ["ipad-pro-11-m2", "ipad-pro-12-9-m2", "ipad-pro-11-m1", "ipad-pro-12-9-m1"],
+    "64 GB,256 GB,512 GB,1 TB": ["ipad-pro-11-2018", "ipad-pro-12-9-2018"],
+    "64 GB,256 GB,512 GB": ["ipad-pro-10-5-2017", "ipad-pro-12-9-2017"],
+    "32 GB,128 GB,256 GB": ["ipad-pro-9-7", "ipad-pro-12-9-2015"],
+  };
+  const byId = Object.fromEntries(Object.entries(expected).flatMap(([sizes, ids]) => ids.map((key) => [key, sizes.split(",")])));
+  assert.equal(Object.keys(byId).length, models.length);
+  for (const model of models) {
+    assert.deepEqual(model.storageSizes, byId[model.id], model.id);
+    assert.deepEqual([model.storage.min, model.storage.max], [model.storageSizes[0], model.storageSizes.at(-1)], model.id);
+  }
+});
+
+test("match: a storage size the model was never sold with gives null", () => {
+  nulls(["Apple iPad 2020 64GB Wi-Fi", "iPad 2018 64GB", "iPad 2017 64GB", "iPad 2019 64gb цагаан", "iPad 2021 128GB", "iPad 2022 128GB"]);
+  check([
+    ["Apple iPad 2020 32GB Wi-Fi", "ipad-8"],
+    ["iPad 2018 32GB", "ipad-6"],
+    ["iPad 2017 128GB", "ipad-5"],
+    ["iPad 2019 32gb цагаан", "ipad-7"],
+    ["iPad 2021 256GB", "ipad-9"],
+    ["iPad 2022 64GB", "ipad-10"],
+  ]);
+});
+
+/** Each row: a title with a word the list does not know, and the same title without it. */
+const withAndWithout = (table) => {
+  for (const [title, known, expected] of table) check([[title, null], [known, expected]]);
+};
+
+test("match: the year of purchase is not the year of the model", () => {
+  withAndWithout([
+    ["iPad 2022 онд авсан", "iPad 2022", "ipad-10"],
+    ["2021 онд авсан iPad 64GB", "2021 iPad 64GB", "ipad-9"],
+    ["iPad Air 2022 онд авсан 64GB", "iPad Air 2022 64GB", "ipad-air-5"],
+    ["iPad mini 64GB 2021 онд авсан", "iPad mini 64GB 2021", "ipad-mini-6"],
+    ["iPad Pro 11 2022 онд авсан 128GB", "iPad Pro 11 2022 128GB", "ipad-pro-11-m2"],
+  ]);
+});
+
+test("match: an unknown family word does not make a basic iPad", () => {
+  // Cyrillic Р, о, А and М that look Latin, and typos.
+  withAndWithout([
+    ["iPad \u0420ro 11 256GB", "iPad 11 256GB", "ipad-a16"],
+    ["iPad Pr\u043e 11 256GB", "iPad 11 256GB", "ipad-a16"],
+    ["iPad \u0410ir 11 256GB", "iPad 11 256GB", "ipad-a16"],
+    ["Айпад аер 11 256GB", "Айпад 11 256GB", "ipad-a16"],
+    ["iPad Por 11 256GB", "iPad 11 256GB", "ipad-a16"],
+    ["iPad \u041cini 2021", "iPad 2021", "ipad-9"],
+    ["iPad \u0410ir 2022", "iPad 2022", "ipad-10"],
+  ]);
+});
+
+test("match: a count, age, price or RAM size is not a generation", () => {
+  withAndWithout([
+    ["iPad mini 4 RAM 64GB", "iPad mini 4 64GB", "ipad-mini-4"],
+    ["iPad 4 RAM 64GB", "iPad 4 64GB", "ipad-4"],
+    ["iPad 8 RAM 128GB", "iPad 8 128GB", "ipad-8"],
+    ["iPad 5 настай хүүхдэд", "iPad 5", "ipad-5"],
+    ["iPad 6 сараар хувааж төлнө", "iPad 6", "ipad-6"],
+    ["iPad 5 сард авсан", "iPad 5", "ipad-5"],
+    ["iPad 7 хоногийн баталгаа", "iPad 7", "ipad-7"],
+    ["iPad 10 хувиар хямдарлаа", "iPad 10", "ipad-10"],
+    ["iPad mini 5 зуун мянга", "iPad mini 5", "ipad-mini-5"],
+    ["iPad 6 зуун мянга", "iPad 6", "ipad-6"],
+    ["iPad 2-р гарын", "iPad 2", "ipad-2"],
+    ["iPad 9 5sar", "iPad 9", "ipad-9"],
+  ]);
+  check([
+    ["iPad mini 4 2GB RAM 64GB", "ipad-mini-4"],
+    // The number right before "RAM" is read as memory, also when the size comes after: null, which is safe.
+    ["iPad mini 4 RAM 2GB", null],
+    ["iPad Air 11 M3 8 RAM 256GB", "ipad-air-11-m3"],
+    ["iPad 9 650,000 төгрөг", "ipad-9"],
+    ["iPad 9 500 мянга", "ipad-9"],
+    ["iPad 9 MK2K3ZA/A A2602", "ipad-9"],
+  ]);
+});
+
+test("match: parts and accessories in other wordings give null", () => {
+  const titles = {
+    "iPad 9": ["дэлгэц", "тач", "home button", "charging port", "flex", "housing", "эх хавтан", "battery 100% original", "зай 100% шинэ", "чехол", "кавер", "уут", "адаптер", "cases", "covers", "chargers", "cables", "stands", "protectors"],
+    "iPad 10": ["тавиур", "гар товчлуур"],
+    "iPad Air 5": ["дэлгэц", "хамгаалагч", "bluetooth гар"],
+  };
+  for (const [known, words] of Object.entries(titles)) {
+    nulls(words.map((word) => `${known} ${word}`));
+    assert.notEqual(id(known), null, known);
   }
 });
