@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { ChevronUp, LoaderCircle, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { MIN_PICKS, NO_ANSWER, compareBody, pickKey, pickNote, readCompareAnswer, removePick, stillWrong, type Pick, type PickError } from "../../lib/compare-picks";
+import { MIN_PICKS, NO_ANSWER, SERVICE_FAILED, compareBody, pickKey, pickNote, readCompareAnswer, removePick, stillWrong, type Pick, type PickError } from "../../lib/compare-picks";
 import { AddPanel, useNameSearch } from "./compare-add-panel";
 import type { UpdatePicks } from "./compare-store";
 import { money } from "./types";
@@ -36,6 +36,7 @@ function useCompare(picks: readonly Pick[]) {
         window.location.assign(`/compare?id=${answer.id}`);
         return null;
       }
+      if (answer.text === SERVICE_FAILED) console.error("POST /api/compare failed with status", response.status);
       failed = answer;
     } catch { failed = { text: NO_ANSWER, code: "", wrong: [] }; }
     locked.current = false;

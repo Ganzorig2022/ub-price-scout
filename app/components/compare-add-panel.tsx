@@ -1,16 +1,14 @@
 "use client";
 
-import { useId, useRef, useState, type FormEvent, type RefObject } from "react";
+import { useId, useReducer, useRef, useState, type FormEvent, type RefObject } from "react";
 import { LoaderCircle, Search, X } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { MAX_PICKS, NO_ANSWER, errorText, pickKey, readFound, toPick, togglePick, type Found, type Pick } from "../../lib/compare-picks";
+import { MAX_PICKS, NO_ANSWER, NO_SEARCH, SERVICE_FAILED, errorText, nothingFoundLines, pickKey, readFound, searchStep, toPick, togglePick, type Found, type Pick } from "../../lib/compare-picks";
 import type { UpdatePicks } from "./compare-store";
 import { fieldLabel } from "./styles";
 import { money } from "./types";
-
-type Search = { status: "idle" | "loading" } | { status: "failed"; text: string } | { status: "done"; found: Found };
 
 const FIRST_ITEMS = 5;
 const MIN_NAME = 3;
@@ -20,26 +18,28 @@ const TIMEOUT_MS = 60_000;
 /** Lives in the bar and not in the panel: a closed panel keeps its results, because each search costs one of the hourly 20. */
 export function useNameSearch() {
   const [name, setName] = useState("");
-  const [search, setSearch] = useState<Search>({ status: "idle" });
-  const [showAll, setShowAll] = useState(false);
+  const [search, step] = useReducer(searchStep, NO_SEARCH);
   const running = useRef(false);
 
   async function start() {
     if (running.current) return;
     const query = name.trim();
-    if (query.length < MIN_NAME) { setSearch({ status: "failed", text: `Барааны нэрийг ${MIN_NAME}-аас доошгүй тэмдэгтээр бичнэ үү.` }); return; }
+    if (query.length < MIN_NAME) { step({ error: `Барааны нэрийг ${MIN_NAME}-аас доошгүй тэмдэгтээр бичнэ үү.` }); return; }
     running.current = true;
-    setShowAll(false); setSearch({ status: "loading" });
+    step({ busy: true });
     try {
       const response = await fetch("/api/scan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, targetPrice: null, listingUrl: null }), signal: AbortSignal.timeout(TIMEOUT_MS) });
       const payload: unknown = await response.json().catch(() => null);
       const found = response.ok ? readFound(payload) : null;
-      setSearch(found ? { status: "done", found } : { status: "failed", text: errorText(payload) });
-    } catch { setSearch({ status: "failed", text: NO_ANSWER }); }
+      if (found) { step({ found }); return; }
+      const text = errorText(response.ok, payload);
+      if (text === SERVICE_FAILED) console.error("POST /api/scan failed with status", response.status);
+      step({ error: text });
+    } catch { step({ error: NO_ANSWER }); }
     finally { running.current = false; }
   }
 
-  return { name, setName, search, start, showAll, setShowAll };
+  return { name, setName, search, start, setShowAll: (showAll: boolean) => step({ showAll }) };
 }
 
 type Results = { found: Found; picks: readonly Pick[]; update: UpdatePicks; showAll: boolean; setShowAll: (value: boolean) => void };
@@ -91,7 +91,8 @@ function FoundList({ found: { reportId, items }, picks, update, showAll, setShow
 type PanelProps = ReturnType<typeof useNameSearch> & { id: string; inputRef: RefObject<HTMLInputElement | null>; picks: readonly Pick[]; update: UpdatePicks; onClose: () => void };
 
 /** One search by name inside the bar. The report on the screen and the address stay as they are. */
-export function AddPanel({ id, inputRef, picks, update, onClose, name, setName, search, start, showAll, setShowAll }: PanelProps) {
+export function AddPanel({ id, inputRef, picks, update, onClose, name, setName, search, start, setShowAll }: PanelProps) {
+  const { busy, error, found, showAll } = search;
   const inputId = useId();
   const status = useRef<HTMLDivElement>(null);
 
@@ -128,24 +129,24 @@ export function AddPanel({ id, inputRef, picks, update, onClose, name, setName, 
             maxLength={180}
             aria-describedby={`${inputId}-cost`}
           />
-          <Button className="h-11 px-4" type="submit" aria-disabled={search.status === "loading"}>
+          <Button className="h-11 px-4" type="submit" aria-disabled={busy}>
             <Search aria-hidden="true" /> Хайх
           </Button>
         </div>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground" id={`${inputId}-cost`}>Нэг цагт хийх 20 хайлтын нэгийг ашиглана.</p>
       </form>
       <div className="mt-2 text-sm outline-none" ref={status} tabIndex={-1} role="status">
-        {search.status === "loading" && (
+        {busy && (
           <span className="flex items-center gap-2 py-2">
             <LoaderCircle className="size-5 animate-spin text-primary" aria-hidden="true" /> Дэлгүүрүүдийг шалгаж байна…
           </span>
         )}
-        {search.status === "failed" && <p className="rounded-lg bg-destructive/10 px-3 py-2 text-destructive">{search.text}</p>}
-        {search.status === "done" && (search.found.items.length
-          ? <span className="font-medium">“{search.found.query}”: {search.found.items.length} бараа олдлоо</span>
-          : <span>“{search.found.query}” нэрээр бараа олдсонгүй. Загварын нэрийг товчилж дахин хайна уу.</span>)}
+        {error && <p className="mb-1 rounded-lg bg-destructive/10 px-3 py-2 text-destructive">{error}</p>}
+        {found && (found.items.length
+          ? <span className="font-medium">“{found.query}”: {found.items.length} бараа олдлоо</span>
+          : nothingFoundLines(found).map((line) => <span className="block" key={line}>{line}</span>))}
       </div>
-      {search.status === "done" && !!search.found.items.length && <FoundList found={search.found} picks={picks} update={update} showAll={showAll} setShowAll={setShowAll} />}
+      {!!found?.items.length && <FoundList found={found} picks={picks} update={update} showAll={showAll} setShowAll={setShowAll} />}
     </section>
   );
 }
