@@ -29,10 +29,12 @@ test("a saved row is a compare, a report or unreadable", () => {
   assert.deepEqual(readSaved(JSON.stringify(compare)), { compare });
   assert.deepEqual(readSaved('{"query":"iPad"}'), { report: { query: "iPad" } });
   for (const text of ["", "{", "null", "1", "[]"]) assert.deepEqual(readSaved(text), {}, text);
+  // A row that says it is a compare, but not one this version can show, is not a report either.
+  for (const wrong of [{ version: undefined }, { version: 2 }, { version: "1" }, { products: undefined }, { products: null }, { products: {} }]) assert.deepEqual(readSaved(JSON.stringify({ ...compare, ...wrong })), {}, JSON.stringify(wrong));
 });
 
 test("every error of a comparison has a status and a text", () => {
   const statuses = Object.fromEntries(Object.entries(COMPARE_ERRORS).map(([code, { status }]) => [code, status]));
-  assert.deepEqual(statuses, { bad_request: 400, pick_count: 400, report_missing: 404, listing_missing: 404, same_product: 409 });
+  assert.deepEqual(statuses, { bad_request: 400, too_large: 413, pick_count: 400, report_missing: 404, listing_missing: 404, same_product: 409 });
   for (const { text } of Object.values(COMPARE_ERRORS)) assert.match(text, /^[А-ЯӨҮЁ][^a-z]+\.$/);
 });

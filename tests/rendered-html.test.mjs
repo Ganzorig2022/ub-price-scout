@@ -143,6 +143,7 @@ test("saves a compare of saved reports and opens it by id", async (t) => {
   const [air, mini] = [listing("Apple iPad Air 11 M4 128GB", 2_999_000), listing("Apple iPad mini 6 64GB", 1_500_000)];
   save("aaaaaaaaaaaa", JSON.stringify({ query: "iPad", exact: [air, mini], near: [], sources: [] }));
   save("bbbbbbbbbbbb", "{broken");
+  save("dddddddddddd", '{"kind":"compare"}');
   const pick = ({ url, price }, reportId = "aaaaaaaaaaaa") => ({ reportId, url, price });
   const send = (body) => request("/api/compare", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) });
   const spent = () => Object.fromEntries(db.prepare("SELECT fingerprint, count FROM scan_limits").all().map((row) => [row.fingerprint, row.count]));
@@ -150,6 +151,9 @@ test("saves a compare of saved reports and opens it by id", async (t) => {
   // Refused before anything is spent.
   for (const [body, status] of [["{", 400], [{ picks: [pick(air)] }, 400], [{ picks: [pick(air), { ...pick(mini), price: "1" }] }, 400], ["x".repeat(20_000), 413]]) assert.equal((await send(body)).status, status);
   assert.deepEqual(spent(), {});
+  const tooLong = await (await send("x".repeat(20_000))).json();
+  assert.deepEqual([tooLong.code, tooLong.picks], ["too_large", []]);
+  assert.ok(tooLong.error);
 
   const made = await send({ picks: [pick(air), { ...pick(mini), title: "forged", seller: "forged" }], products: ["forged"] });
   assert.equal(made.status, 200);
@@ -165,7 +169,7 @@ test("saves a compare of saved reports and opens it by id", async (t) => {
   const opened = await request(`/api/compare?id=${id}`);
   assert.equal(opened.status, 200);
   assert.deepEqual(await opened.json(), { id, compare });
-  for (const [path, status] of [[`/api/scan?id=${id}`, 404], ["/api/scan?id=aaaaaaaaaaaa", 200], ["/api/compare?id=aaaaaaaaaaaa", 404], ["/api/compare?id=bbbbbbbbbbbb", 404], ["/api/compare?id=cccccccccccc", 404], ["/api/compare", 400]]) assert.equal((await request(path)).status, status, path);
+  for (const [path, status] of [[`/api/scan?id=${id}`, 404], ["/api/scan?id=aaaaaaaaaaaa", 200], ["/api/compare?id=aaaaaaaaaaaa", 404], ["/api/compare?id=bbbbbbbbbbbb", 404], ["/api/compare?id=cccccccccccc", 404], ["/api/compare?id=dddddddddddd", 404], ["/api/compare", 400]]) assert.equal((await request(path)).status, status, path);
 
   for (const [second, status, code, picks] of [
     [pick(mini, id), 404, "report_missing", [1]],
@@ -179,16 +183,27 @@ test("saves a compare of saved reports and opens it by id", async (t) => {
     assert.deepEqual([response.status, answer.code, answer.picks], [status, code, picks]);
     assert.ok(answer.error);
   }
-  assert.equal(reported.mock.callCount(), 0);
+  // Only a damaged row that is there writes a line, with its id and nothing of its text.
+  const damaged = (id) => ["saved row not readable", { id }];
+  assert.deepEqual(reported.mock.calls.map((call) => call.arguments), ["bbbbbbbbbbbb", "dddddddddddd", "bbbbbbbbbbbb"].map(damaged));
+  reported.mock.resetCalls();
 
   // A compare that is not saved has no link, so it is an error and the log has the reason.
   db.exec("CREATE TRIGGER full BEFORE INSERT ON scans BEGIN SELECT RAISE(ABORT, 'disk full'); END");
   assert.equal((await send({ picks: [pick(air), pick(mini)] })).status, 503);
   const [what, { error }] = reported.mock.calls[0].arguments;
   assert.deepEqual([what, error], ["compare not persisted", "disk full"]);
+  // No shop is asked: every request of the scan fails at once.
+  const shops = t.mock.method(globalThis, "fetch", async () => { throw new Error("offline"); });
+  const scanned = await request("/api/scan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: "iPad Air" }) });
+  shops.mock.restore();
+  assert.deepEqual([scanned.status, (await scanned.json()).persisted], [200, false]);
+  assert.ok(shops.mock.callCount() > 0);
+  const [failed, logged] = reported.mock.calls.at(-1).arguments;
+  assert.deepEqual([failed, logged.query, logged.error], ["scan report not persisted", "iPad Air", "disk full"]);
   db.exec("DROP TABLE scans");
   for (const answer of [await send({ picks: [pick(air), pick(mini)] }), await request(`/api/compare?id=${id}`), await request(`/api/scan?id=${id}`)]) assert.equal(answer.status, 503);
-  assert.deepEqual(reported.mock.calls.slice(1).map((call) => [call.arguments[0], call.arguments[1].error]), ["compare reports not read", "compare not read", "scan report not read"].map((text) => [text, "no such table: scans"]));
+  assert.deepEqual(reported.mock.calls.slice(2).map((call) => [call.arguments[0], call.arguments[1].error]), ["compare reports not read", "compare not read", "scan report not read"].map((text) => [text, "no such table: scans"]));
 
   db.exec("UPDATE scan_limits SET count = 30 WHERE fingerprint = 'compare:client:anonymous'");
   const limited = await send({ picks: [pick(air), pick(mini)] });

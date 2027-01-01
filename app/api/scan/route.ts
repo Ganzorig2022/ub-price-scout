@@ -38,7 +38,7 @@ export async function POST(request: Request) {
     await getDb().insert(scans).values({ id, query: payload.query, targetPrice: payload.targetPrice, report: JSON.stringify(report), createdAt: Date.now() });
   } catch (error) {
     // The report still goes back to the caller; the server log keeps the reason.
-    console.error("scan report not persisted", { id, query: payload.query, error: error instanceof Error ? error.message : String(error) });
+    console.error("scan report not persisted", { id, query: payload.query, error: databaseReason(error) });
     persisted = false;
   }
   return Response.json({ id: persisted ? id : null, persisted, report });

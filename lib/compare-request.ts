@@ -3,10 +3,11 @@ import type { CompareError, ComparePick, CompareProduct } from "./compare.ts";
 /** What `scans.report` holds for a compare. A normal report has no `kind`. */
 export type SavedCompare = { kind: "compare"; version: 1; products: CompareProduct[]; createdAt: string };
 
-type ErrorCode = CompareError["code"] | "bad_request";
+type ErrorCode = CompareError["code"] | "bad_request" | "too_large";
 
 export const COMPARE_ERRORS: Record<ErrorCode, { status: number; text: string }> = {
   bad_request: { status: 400, text: "Сонгосон барааны мэдээлэл буруу байна. Хуудсаа шинэчлээд дахин сонгоно уу." },
+  too_large: { status: 413, text: "Сонгосон барааны мэдээлэл хэт урт байна." },
   pick_count: { status: 400, text: "Харьцуулахын тулд 2-оос 4 бараа сонгоно уу." },
   report_missing: { status: 404, text: "Сонгосон барааны хадгалсан тайлан олдсонгүй. Барааг дахин хайж сонгоно уу." },
   listing_missing: { status: 404, text: "Сонгосон бараа хадгалсан тайланд алга байна. Барааг дахин хайж сонгоно уу." },
@@ -47,7 +48,8 @@ export function readPicks(text: string): { ok: true; picks: ComparePick[] } | { 
 export function readSaved(text: string): { compare?: SavedCompare; report?: Record<string, unknown> } {
   const saved = parse(text);
   if (!isRecord(saved)) return {};
-  return saved.kind === "compare" ? { compare: saved as SavedCompare } : { report: saved };
+  if (saved.kind !== "compare") return { report: saved };
+  return saved.version === 1 && Array.isArray(saved.products) ? { compare: saved as SavedCompare } : {};
 }
 
 /** Why a database call failed. Drizzle's own message is the query with all its values, here a whole report; the reason is its `cause`. */

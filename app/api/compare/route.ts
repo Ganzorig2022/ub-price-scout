@@ -15,10 +15,21 @@ function refused({ code, picks }: { code: keyof typeof COMPARE_ERRORS; picks: nu
   return Response.json({ error: text, code, picks }, { status });
 }
 
+/** `readSaved` for a row that is there: one that is neither kind is damaged, so the log gets its id, never its text. */
+function readRow(id: string, text: string) {
+  const saved = readSaved(text);
+  if (!saved.compare && !saved.report) console.error("saved row not readable", { id });
+  return saved;
+}
+
 export async function POST(request: Request) {
   let body = "";
   try { body = await readLimitedText(request, MAX_REQUEST_BYTES); }
-  catch { return Response.json({ error: "Сонгосон барааны мэдээлэл хэт урт байна." }, { status: 413 }); }
+  catch (error) {
+    if (error instanceof Error && error.message === "too_large") return refused({ code: "too_large", picks: [] });
+    console.error("compare body not read", { error: error instanceof Error ? error.message : String(error) });
+    return refused({ code: "bad_request", picks: [] });
+  }
   const asked = readPicks(body);
   if (!asked.ok) return refused(asked);
   // 30 compares an hour per visitor, 600 an hour for the whole site. No shop is asked, so the scan budget stays as it is.
@@ -34,7 +45,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "Хадгалсан тайлангууд түр хугацаанд нээгдэхгүй байна." }, { status: 503 });
   }
   // A compare or an unreadable row has no `report`, so its picks get "report_missing".
-  const outcome = compareProducts(new Map(rows.map((row) => [row.id, readSaved(row.report).report])), asked.picks);
+  const outcome = compareProducts(new Map(rows.map((row) => [row.id, readRow(row.id, row.report).report])), asked.picks);
   if (!outcome.ok) return refused(outcome.error);
   const now = new Date();
   const compare: SavedCompare = { kind: "compare", version: 1, products: outcome.products, createdAt: now.toISOString() };
@@ -54,7 +65,7 @@ export async function GET(request: Request) {
   if (!id) return Response.json({ error: "Харьцуулалтын дугаар дутуу байна." }, { status: 400 });
   try {
     const [row] = await getDb().select({ report: scans.report }).from(scans).where(eq(scans.id, id)).limit(1);
-    const compare = row && readSaved(row.report).compare;
+    const compare = row && readRow(id, row.report).compare;
     if (!compare) return Response.json({ error: "Харьцуулалт олдсонгүй." }, { status: 404 });
     return Response.json({ id, compare });
   } catch (error) {
