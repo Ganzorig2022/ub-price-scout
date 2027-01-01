@@ -2,7 +2,7 @@
 
 Rules for any session that writes this file: under 15 000 bytes (`wc -c`) · **Next step** is one line · each line at most 300 characters · detail goes to `progress-archive-<date>.md` · **Open decisions**: waiting questions only (decided → `Decided:` in Fields; none → no line).
 Base `main` (spec started at a3cabe6). Merge rule: brain merges (global CLAUDE.md, his own GitHub repos). No CI in the repo: the gate is the task's `proves:` run locally.
-PRs merged: #3 (ff9765c) · #4 (29bcf5c) · #5 (1e66387) · #6 (44af2b2) · #7 (98ac85e) · #8 (52f8172) · #9 (f80ec8a) · #10 (31bc406) · #11 (7782921) · #12 (41c23f2) · #13 (ec3eb53) · #14 (5491389) · #15 (e441687) · #16 (1322ba4, README)
+PRs merged: #3 (ff9765c) · #4 (29bcf5c) · #5 (1e66387) · #6 (44af2b2) · #7 (98ac85e) · #8 (52f8172) · #9 (f80ec8a) · #10 (31bc406) · #11 (7782921) · #12 (41c23f2) · #13 (ec3eb53) · #14 (5491389) · #15 (e441687) · #16 (1322ba4, README) · #17 (4560e4d, spec notes) · #18 (5e67d6e, three findings)
 
 ## Fields
 - Name: Pricescout-Product-Compare
@@ -38,16 +38,14 @@ PRs merged: #3 (ff9765c) · #4 (29bcf5c) · #5 (1e66387) · #6 (44af2b2) · #7 (
 - T008 README and deploy · PR #16 · live code 04e6f64c (main 1322ba4), then LIMIT_SALT set = version 50b0ce8c; rollback e7ded089 · live: API checks and 10 browser steps at 390, 320 and 1100 px pass (smoke-T008.md), 0 errors in the live log · done-condition on the user's phone: passed (user, 2027-01-01, on 04e6f64c) · cost: 1 run · 10m · out 44k · cache-w 332k
 
 ## Open findings
-- T008 parked (small, seen live): the report says "no price range" right above a mixed price range; add by name lists sold-out A-series first for "Tab S10"; an old report says "31882 minutes ago"; picks stay in the bar on an unrelated report; two same-looking "Best Computers" rows → smoke-T008.md
+- T008 parked (small, seen live; three more were fixed in PR #18): picks stay in the bar on an unrelated report; two same-looking "Best Computers" rows → smoke-T008.md
 - T008 Not tested: 4 products live, shop links, dark mode, rate limit refusal, print → smoke-T008.md
 - T013 not fixed (LOW): an equal price is written under both products; names that are already clear can get the line too (user's choice); a letter saved as two characters ("й") counts as another start, 0 of 395 saved titles; a made-up name of very wide letters can get no line · lib/compare-view.ts:134
 - T013 Not verified: real phone, Safari, large text, fallback font, screen reader, Latin/Cyrillic look-alike letters → smoke-T013.md, reviews/T013-react-reviewer.md
-- T014 not fixed (LOW, from T007): the add panel itself scrolls 8 px sideways · app/components/compare-add-panel.tsx
 - T014 not fixed (LOW): a new answer swaps the rows in place, so a tap at that moment can tick another product · app/components/compare-add-panel.tsx:61
 - T014 Not verified (react): phone keyboard and focus, scroll place, 390 px with an error over a kept list, no render test of the panel → reviews/T014-react-reviewer.md
 - T014 not fixed (LOW): a search where every shop is silent replaces the earlier results, and its text has no product name, so it can read as the reason of a later error · lib/compare-picks.ts:133, 143
 - T014 Not verified (silent failures): browser, phone, how often all shops are silent → reviews/T014-silent-failure-hunter.md
-- T007 not fixed (MEDIUM, unconfirmed): at 320 px the seller name and the "cheapest" badge can run into the price · app/components/listing-row.tsx:8, 42
 - T007 not fixed (LOW): one listing from two searches can be ticked twice (then a 409); the wrong-pick line cuts the price on a computer; keyboard focus can hide behind the bar · report-view.tsx:44, compare-bar.tsx:74, 133
 - T007 Not verified (react): real phone, Safari, screen reader, print, no tests of taps in the panel → reviews/T007-react-reviewer.md
 - T007 not fixed (LOW): iOS before 16 cannot send (no AbortSignal.timeout); an old error returns after "remove all"; unconfirmed: button stays locked when the page load is stopped · compare-add-panel.tsx:34, compare-bar.tsx:26, 35

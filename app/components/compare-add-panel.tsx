@@ -112,7 +112,7 @@ export function AddPanel({ id, inputRef, picks, update, onClose, name, setName, 
       <form onSubmit={submit}>
         <div className="flex items-center justify-between gap-3">
           <label className={fieldLabel} htmlFor={inputId}>Нэмэх барааны нэр</label>
-          <Button className="-mr-2 size-10" type="button" variant="ghost" size="icon" onClick={onClose} aria-label="Нэрээр нэмэх хэсгийг хаах">
+          <Button className="size-10" type="button" variant="ghost" size="icon" onClick={onClose} aria-label="Нэрээр нэмэх хэсгийг хаах">
             <X aria-hidden="true" />
           </Button>
         </div>

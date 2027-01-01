@@ -474,3 +474,24 @@ test("ships persistence, PWA sharing, and a bounded source registry", async () =
   assert.equal(manifest.share_target.enctype, "application/x-www-form-urlencoded");
   assert.equal(manifest.share_target.params.url, "url");
 });
+
+test("on a narrow phone the notes under the prices wrap, and the price of a shop is below its name", async () => {
+  const { html } = await reportScreen({ reportId: "aaaaaaaaaaaa", low: 1, median: 2, high: 3, exact: [offer(1)], near: [] });
+  const note = html.match(/<small class="([^"]*)">Зөвхөн яг ижил үзүүлэлтээр/)[1].split(" ");
+  assert.ok(!note.includes("truncate") && note.includes("sm:truncate"));
+  const row = html.match(/<a [^>]*href="https:\/\/shop\.example.*?<\/a>/)[0];
+  const price = row.match(/<strong class="([^"]*)"/)[1].split(" ");
+  assert.ok(price.includes("max-[359px]:row-start-2") && price.includes("max-[359px]:col-start-2"));
+  // Tailwind writes the `max-sm` rules last, so one without a lower limit wins under 360 px too and puts the texts on top of each other.
+  for (const [, classes] of row.matchAll(/class="([^"]*)"/g)) {
+    const places = (range) => classes.split(" ").filter((name) => name.startsWith(`${range}:`)).map((name) => name.slice(range.length + 1).replace(/-\d+$/, ""));
+    assert.deepEqual(places("max-[359px]").filter((place) => places("max-sm").includes(place)), [], classes);
+  }
+  assert.match(row, /max-\[359px\]:row-start-3[^>]*>[^<]*iPad/);
+});
+
+test("the close button of the add panel stays inside the panel", async () => {
+  const [{ createElement }, { renderToStaticMarkup }, { AddPanel }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-add-panel.tsx")]);
+  const html = renderToStaticMarkup(createElement(AddPanel, { id: "panel", search: { name: "", busy: false }, picks: [], inputRef: null }));
+  assert.doesNotMatch(html.match(/<button[^>]*aria-label="Нэрээр нэмэх хэсгийг хаах"[^>]*>/)[0], /[" ]-m[rx]-/);
+});
