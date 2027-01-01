@@ -1,3 +1,4 @@
+import { looksLikeAccessory } from "../accessories.ts";
 import { queryVariants } from "../intake.ts";
 import { compareProductTitle } from "../matching.ts";
 import { BEST_COMPUTERS } from "./bestcomputers.ts";
@@ -10,6 +11,7 @@ import { SourceError, type Listing, type RawCandidate, type SourceDefinition, ty
 import { WOO_STORES } from "./woocommerce.ts";
 import { ZOCHIL_STORES } from "./zochil.ts";
 
+export { looksLikeAccessory } from "../accessories.ts";
 export type { Listing, SourceResult } from "./types.ts";
 
 export const SOURCES: SourceDefinition[] = [
@@ -23,16 +25,6 @@ export const SOURCES: SourceDefinition[] = [
 ];
 
 export const SOURCE_NAMES = SOURCES.map((source) => source.seller);
-
-/**
- * Accessories are often titled after the device they fit ("Macbook Air 13.6 M2" for a
- * screen protector). Unless the query itself asks for one, drop them by title or URL slug.
- */
-const ACCESSORY_RE = /\b(?:case|cover|protector|screen|glass|film|tempered|skin|sleeve|bag|stand|strap|band|charger|cable|adapter|dock|hub|mount|holder|keyboard for|pencil|stylus)\b|наалт|гэр|хайрцаг|цэнэглэгч|tseneglegch|кабель|хамгаалалт|бүрээс|оосор|дагалдах/i;
-
-export function looksLikeAccessory(query: string, title: string, url: string) {
-  return !ACCESSORY_RE.test(query) && ACCESSORY_RE.test(`${title} ${decodeURIComponent(url).replace(/[-_/]/g, " ")}`);
-}
 
 /** Turn raw candidates into matched listings: drop non-matches, accessories, bad prices, and duplicates. */
 export function toListings(candidates: RawCandidate[], seller: string, query: string, fallbackUrl: string): Listing[] {

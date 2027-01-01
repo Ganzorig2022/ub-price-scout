@@ -20,6 +20,16 @@ const STORAGE_GB = new Set(["32", "64", "128", "256", "512", "1024"]);
 /** With no unit on the RAM side, only these sizes make a pair. "1/64" stays a toy car scale. */
 const RAM_GB = new Set(["2", "3", "4", "6", "8", "12", "16", "18", "24", "32"]);
 
+/**
+ * A "+" glued to a model: "S25+", "Tab A9+", "Note 13 Pro+", "iPhone 16+". It means "Plus".
+ * Not when a letter follows ("M4+Magic Keyboard") or "Gen" ("Snapdragon 8+ Gen 1").
+ */
+const GLUED_PLUS = /(?<![a-zа-яөүё0-9.])([a-z]{0,8}\d{1,3}[a-z]?|pro|max|fe|edge|buds)\+(?![a-zа-яөүё]|\s{0,3}gen(?![a-z]))/g;
+/** Chips, memory types, standards and units: a "+" after one of these only joins the next part ("M4+16GB", "DDR5+512GB", "5G+"). */
+const NOT_A_MODEL = /^(?:[mi]\d{1,2}|ddr\d|gen\d|wifi\d|ryzen\d|core\d|r[3579]|ip\d{1,3}|\d{1,3}[gkw])$/;
+/** Brands that sell "<number> Plus" phones, next to the makers and families above. */
+const PHONE_BRAND = /^(?:oneplus|realme|oppo|vivo|nokia|pixel|meizu|tecno|infinix)$/i;
+
 type ProductText = {
   tokens: string[];
   /** Numbers written in a pair without a unit. Each one also counts as that many GB. */
@@ -36,6 +46,23 @@ function words(text: string) {
   return text.match(/[a-zа-яөүё0-9]+/giu)?.filter((token) => token.length > 1 || /^\d+$/.test(token)) ?? [];
 }
 
+/**
+ * Write a glued "+" as the word "plus". Runs before the memory pairs are read.
+ * A bare number is the hard case: "iPhone 16+ 256GB" is a Plus, "Redmi 13 8+ 256GB" is 8 GB of RAM. It is a Plus only
+ * right after a brand or family name, and never when a digit follows without a space ("16+256GB" is a pair).
+ */
+function spellPlus(lower: string) {
+  return lower.replace(GLUED_PLUS, (whole: string, model: string, offset: number, text: string) => {
+    if (NOT_A_MODEL.test(model)) return whole;
+    if (/^\d+$/.test(model)) {
+      if (/\d/.test(text[offset + whole.length] ?? "")) return whole;
+      const previous = words(text.slice(Math.max(0, offset - 24), offset)).at(-1) ?? "";
+      if (!FAMILY_TOKEN.test(previous) && !MANUFACTURER_TOKEN.test(previous) && !PHONE_BRAND.test(previous)) return whole;
+    }
+    return `${model} plus `;
+  });
+}
+
 function isPair(ram: string, ramUnit: string | undefined, size: string, sizeUnit: string | undefined) {
   return Boolean(sizeUnit || STORAGE_GB.has(size)) && Boolean(ramUnit || RAM_GB.has(ram));
 }
@@ -49,11 +76,12 @@ function tokenize(value: string): ProductText {
   const loose = new Set<string>();
   const variants = new Set<string>();
   let looseRam = false;
-  const lower = value
+  const normal = value
     .toLowerCase()
     .replace(/wi[\s-]?fi/g, "wifi")
     // Cyrillic units: "256гб" → "256gb", "1 тб" → "1 tb".
     .replace(/(\d\s*)([гт])б(?![a-zа-яөүё0-9])/g, (_whole, head: string, letter: string) => `${head}${letter === "г" ? "gb" : "tb"}`);
+  const lower = spellPlus(normal);
   const text = lower.replace(MEMORY_PAIR, (whole, ram: string, ramUnit: string | undefined, size: string, sizeUnit: string | undefined) => {
     if (!isPair(ram, ramUnit, size, sizeUnit)) return whole;
     if (!ramUnit) loose.add(ram);

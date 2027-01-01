@@ -226,6 +226,79 @@ test("registry: accessories titled after a device are dropped unless asked for",
   assert.deepEqual(listings, []);
 });
 
+test("accessories: keyboard: an accessory when it is the thing sold", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  for (const title of [
+    "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3/M2/5th gen/4th gen), US English, Black",
+    "Smart Keyboard Folio for iPad Pro 11",
+    "Bluetooth keyboard for iPad",
+    "Magic Keyboard (US) for iPad Pro 256GB",
+    "iPad Air 11 Magic Keyboard",
+    "iPad Air 4th and 5th gen Magic Keyboard",
+    "iPad Air-д зориулсан Magic Keyboard",
+    "Samsung Galaxy Tab S9 Keyboard",
+    "Keyboard Lenovo IdeaPad 320",
+    "MacBook Air Keyboard for A2337",
+  ]) assert.equal(isAccessory(title), true, title);
+});
+
+test("accessories: keyboard: a device sold with a keyboard stays", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  for (const title of [
+    "iPad Pro M2 with Magic Keyboard",
+    "iPad Pro M2 + Apple Magic Keyboard",
+    "iPad Pro M2+Magic Keyboard",
+    "iPad Pro 11 Magic Keyboard-тай",
+    "iPad Pro 11 M4 256GB Magic Keyboard",
+    "iPad Pro 11 12/256 Magic Keyboard",
+    "Magic Keyboard + iPad Air 11 M2 128GB",
+    "Lenovo IdeaPad Slim 3 15.6 inch, Backlit Keyboard",
+    "Lenovo V15 G4 i5-13420H Backlit Keyboard, No OS",
+    "Asus TUF F15 RGB Backlit Keyboard Gaming Laptop",
+    "Lenovo LOQ 15 16GB 512GB RGB Keyboard for Gaming",
+    "Apple MacBook Air M2 US Keyboard",
+    "Logitech MX Keys Wireless Keyboard",
+  ]) assert.equal(isAccessory(title), false, title);
+});
+
+test("accessories: bag: цүнх is an accessory, a device sold with one is not", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  assert.equal(isAccessory("COTECi iPad, Tablet ны цүнх"), true);
+  assert.equal(isAccessory("Цүнх MacBook Air 13"), true);
+  assert.equal(isAccessory("Lenovo IdeaPad 3 цүнхтэй"), false);
+  assert.equal(isAccessory("Lenovo IdeaPad 3 + цүнх"), false);
+  assert.equal(isAccessory("Lenovo IdeaPad 3, цүнх бэлэгтэй"), false);
+});
+
+test("accessories: the address counts when the title says nothing about it", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  assert.equal(isAccessory("iPad Air 11-inch (M4/M3)", "https://x.mn/products/apple-magic-keyboard-ipad-air-11"), true);
+  assert.equal(isAccessory("iPad Pro M2 with Magic Keyboard", "https://x.mn/products/magic-keyboard-ipad-pro-m2"), false);
+  assert.equal(isAccessory("iPad Pro 11 M4 256GB", "https://x.mn/products/ipad-pro-11-magic-keyboard"), false);
+});
+
+test("accessories: a query that asks for the accessory itself still gets it", async () => {
+  const { looksLikeAccessory } = await import("../lib/accessories.ts");
+  const keyboard = "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3)";
+  assert.equal(looksLikeAccessory("iPad Air", keyboard, ""), true);
+  assert.equal(looksLikeAccessory("Magic Keyboard iPad Air", keyboard, ""), false);
+  assert.equal(looksLikeAccessory("iPad Air keyboard", keyboard, ""), false);
+  assert.equal(looksLikeAccessory("Apple Magic Keyboard", keyboard, ""), false);
+  assert.equal(looksLikeAccessory("iPad цүнх", "COTECi iPad, Tablet ны цүнх", ""), false);
+  // Asking for the device with a keyboard is not asking for the keyboard alone.
+  assert.equal(looksLikeAccessory("iPad Pro with Magic Keyboard", "Magic Keyboard for iPad Pro", ""), true);
+  assert.equal(looksLikeAccessory("iPad Pro with Magic Keyboard", "iPad Pro M2 with Magic Keyboard", ""), false);
+});
+
+test("accessories: registry: the iPad Air range has no keyboard in it", async () => {
+  const { toListings } = await import("../lib/sources/index.ts");
+  const raw = [
+    { title: "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3/M2/5th gen/4th gen), US English, Black", price: 1399000, url: "https://x/1", stock: "in_stock" },
+    { title: "Apple iPad Air 11 inch, M4 Chip, Wi-Fi + Cellular, 128GB, Blue", price: 4099000, url: "https://x/2", stock: "in_stock" },
+  ];
+  assert.deepEqual(toListings(raw, "Test", "iPad Air", "https://x/").map((l) => [l.match, l.price]), [["exact", 4099000]]);
+});
+
 test("registry: shortened search variants are still scored against the full query", async () => {
   const { scanSource } = await import("../lib/sources/index.ts");
   const seen = [];
