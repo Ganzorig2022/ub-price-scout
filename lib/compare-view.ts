@@ -113,3 +113,69 @@ export function isDifferent(specs: readonly (CompareSpec | null)[]) {
   const known = specs.map(possible).filter((values) => values !== null);
   return known.some((one, index) => known.slice(index + 1).some((two) => !one.some((a) => two.some((b) => canBeSame(a, b)))));
 }
+
+/** The offers that can still be bought first, then the sold-out ones, each part by price. */
+export function offersInOrder(offers: readonly CompareOffer[]): CompareOffer[] {
+  const soldOut = ({ stock }: CompareOffer) => Number(stock === "out_of_stock");
+  return [...offers].sort((a, b) => soldOut(a) - soldOut(b) || a.price - b.price);
+}
+
+// ---------------------------------------------------------------- names that look the same
+
+/** "128 GB" stays on one line. */
+export const unbroken = (name: string) => name.replace(/\s+/g, " ").replace(/(\d) (?=[GT]B\b)/g, "$1\u00a0");
+
+/**
+ * Two names with the same start can look the same, because a name has 3 lines. Where the screen cuts it is not guessed: that
+ * depends on the letters, the hyphens and the browser. In the narrowest column a cut name still shows 19 letters or more in
+ * Chrome (4,700 names), so 12 is a safe number. An extra note is true and costs one line.
+ */
+const START_LETTERS = 12;
+const startOf = (name: string) => [...name.toLowerCase().replace(/[\s\p{Cf}]/gu, "")].slice(0, START_LETTERS).join("");
+
+/** One line of a note in the narrowest column. A note is never cut, so a longer text is not used. */
+const MAX_NOTE = 18;
+const short = (note: string) => (note && note.length <= MAX_NOTE ? note : null);
+
+/** The one sure value of a spec. */
+function sureValue(spec: CompareSpec | null) {
+  if (!spec || spec.state === "missing" || spec.state === "differs" || "range" in spec) return null;
+  return spec.value.includes(" / ") ? null : short(spec.value);
+}
+
+const money = (value: number) => `${new Intl.NumberFormat("mn-MN").format(value)}₮`;
+
+function priceText({ price }: ViewProduct) {
+  if (!price) return null;
+  if (price.state === "sold_out") return `Дууссан ${money(price.lastPrice)}`;
+  return price.low === price.high ? money(price.low) : `${money(price.low)} - ${money(price.high)}`;
+}
+
+/**
+ * What the page shows below each name: "" when no other name starts the same, else what tells it apart. First the
+ * specs that are sure and differ, then the price, and last the place in the table. Never words of the name or a shop.
+ */
+export function nameNotes(products: readonly ViewProduct[]): string[] {
+  const starts = products.map(({ name }) => startOf(name));
+  const notes = products.map((): string[] => []);
+  const alike = products.flatMap((_, one) => products.flatMap((__, two) => (one < two && starts[one] === starts[two] ? [[one, two]] : [])));
+
+  const note = (index: number) => notes[index].join(" · ");
+
+  /** Gives a text only to the products that need it, so that the notes stay short. A null is "not known" and tells nothing. */
+  const add = (texts: (string | null)[], differ: (one: number, two: number) => boolean = () => true) => {
+    const apart = alike.filter(
+      ([one, two]) => (!note(one) || !note(two) || note(one) === note(two)) && texts[one] !== null && texts[two] !== null && texts[one] !== texts[two] && differ(one, two),
+    );
+    const needed = new Set(apart.flatMap((pair) => (note(pair[0]) === note(pair[1]) ? pair : pair.filter((index) => !note(index)))));
+    for (const index of needed) if (texts[index]) notes[index].push(texts[index]);
+  };
+
+  for (const key of ["storage", "ram", "chip", "screen"] as const) {
+    const values = products.map(({ specs }) => sureValue(specs[key]));
+    add(values.map((value) => value && key === "ram" ? `${value} RAM` : value), (one, two) => isDifferent([products[one].specs[key], products[two].specs[key]]));
+  }
+  add(products.map(priceText));
+  add(products.map((_, index) => `${index + 1}-р бараа`));
+  return products.map((_, index) => note(index));
+}
