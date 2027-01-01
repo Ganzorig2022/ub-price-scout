@@ -75,6 +75,7 @@ test("macbook: a count of cores or the shop's word for a laptop at the end does 
   for (const title of [
     'Apple MacBook Air 13.6" M4-chip, 10-core CPU, 8-core GPU, 16GB RAM, 256GB SSD Starlight /MW0Y3/',
     'Apple MacBook Air 13.6" M5-chip 16GB RAM 512GB SSD Silver MDH74 ( Зөөврийн Компьютер )',
+    'Apple MacBook Air 13.6" M2-chip, 8GB RAM, 256GB SSD (Early 2022) Midnight MLY33 ( Зөөврийн Компьютер )',
     'Apple MacBook Air 13.6" M5-chip, 10-core CPU, 8-core GPU, 16GB RAM, 512GB SSD, Midnight MDHE4 ( Зөөврийн Компьютер )',
     "New MacBook Air M1 8 core CPU 8GB 256GB",
     "MacBook Air M2 8GB 256GB Notebook",

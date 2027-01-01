@@ -8,6 +8,7 @@ const FAMILY_TOKEN = /^(?:iphone|ipad|macbook|airpods|watch|galaxy|redmi|poco|pa
 const VARIANT_TOKEN = /^(?:pro|max|plus|ultra|mini|air|fe|lite|neo|se|edge|fold|flip|ti|super|xt)$/i;
 /** A whole computer whose title merely contains the part you asked for ("Dell G15 i9 … RTX 4060") is not that part. */
 const CATEGORY_TOKEN = /^(?:i[3579]|ryzen|core|notebook|laptop|ноутбук|зөөврийн|desktop|суурин|workstation|nuc|allinone)$/i;
+
 /**
  * A memory pair as sellers write it: "12/256GB", "8+256", "8GB/256", "12 GB / 256 GB", "16 / 1 TB" (RAM, then storage).
  * The first number has at most two digits and no digit, letter or dot before it, so "128/256GB" and "13.6/256" are not pairs.
@@ -103,7 +104,7 @@ export function productTokens(value: string) {
  * The words a title of a whole MacBook is made of, one whole token each. Any other word (a part, another maker,
  * "clone") means the title is not surely a MacBook. The last form is an Apple part number: "mw0y3", "mgn63za".
  */
-const MACBOOK_WORD = /^(?:apple|macbook|air|pro|max|new|шинэ|m[1-9]|chip|чип|cpu|gpu|core|\d{1,2}c|\d{1,2}|202\d|\d{1,4}(?:gb|tb)|128|256|512|ram|ssd|inch|инч|зөөврийн|компьютер|notebook|laptop|ноутбук|space|gr[ae]y|black|silver|gold|starlight|midnight|sky|blue|zp|ll|m(?=[a-z0-9]{0,3}\d)(?=[a-z0-9]{0,3}[a-z])[a-z0-9]{3,4}(?:za|zp|ll)?)$/;
+const MACBOOK_WORD = /^(?:apple|macbook|air|pro|max|new|шинэ|m[1-9]|chip|чип|cpu|gpu|core|\d{1,2}c|\d{1,2}|202\d|\d{1,4}(?:gb|tb)|128|256|512|ram|ssd|inch|инч|зөөврийн|компьютер|notebook|laptop|ноутбук|space|gr[ae]y|black|silver|gold|starlight|midnight|sky|blue|early|mid|late|zp|ll|m(?=[a-z0-9]{0,3}\d)(?=[a-z0-9]{0,3}[a-z])[a-z0-9]{3,4}(?:za|zp|ll)?)$/;
 /** The words of a search for a whole MacBook. "MacBook Air SSD" asks for a part. */
 const MACBOOK_QUERY_WORD = /^(?:apple|macbook|air|pro|max|new|шинэ|m[1-9]|\d{1,2}|202\d|\d{1,4}(?:gb|tb)|128|256|512|inch|инч)$/;
 
