@@ -254,7 +254,7 @@ const compared = (name, extra = {}) => ({
   offers: [{ seller: "Shop A", title: name, price: 2_000_000, url: "https://shop.example/a", stock: "in_stock" }],
   specs: { screen: { state: "missing" }, ram: { state: "missing" }, storage: { state: "missing" }, chip: { state: "missing" } },
   used: null,
-  ipad: null,
+  device: null,
   maybeAccessory: false,
   checkedAt: "2026-12-30T17:05:00.000Z",
   ...extra,
