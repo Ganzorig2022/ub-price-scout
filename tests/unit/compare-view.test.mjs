@@ -77,16 +77,16 @@ const named = (name, specs = {}, extra = {}) => product({ name, title: name, spe
 const LAPTOP = "Lenovo IdeaPad Slim 3 15AMN8, AMD Ryzen 5 40, AMD Radeon 610M, 15.6 inch, 8GB DDR5";
 const plain = (notes) => notes.map((note) => note.replaceAll("\u00a0", " "));
 
-test("names that differ where everybody sees it have no note", () => {
+test("names that start differently have no note", () => {
   for (const names of [
     ["iPad Air (5th gen) 64 GB", "iPad Air 11-inch (M4) 128 GB"],
-    ["iPad Air (5th gen) 256 GB Cellular", "iPad Air (5th gen) 256 GB"],
-    ["MacBook Air 13-inch (M1) 8 GB / 256 GB", "MacBook Air 13-inch (M1) 8 GB / 512 GB", "MacBook Air 13-inch (M5) 16 GB / 512 GB"],
+    ["MacBook Air 13-inch (M1) 8 GB / 256 GB", "MacBook Pro 14-inch (M4) 16 GB / 512 GB", "Mac mini"],
+    ["iPad 9", "iPad 9 64 GB"],
     [LAPTOP, "Lenovo V15 G4 i7-1355U 16GB 512GB SSD Black Business model"],
   ]) assert.deepEqual(nameNotes(names.map((name, index) => named(name, { storage: stated(`${index + 1} TB`) }))), names.map(() => ""), names[0]);
 });
 
-test("names that are cut before they differ get the known specs that differ", () => {
+test("names that start the same get the known specs that differ", () => {
   const one = (storage, ram, extra = {}) => named(`${LAPTOP}, ${storage}, ${ram}`, { storage: stated(storage), ram: stated(ram), chip: stated("Ryzen 5 40"), ...extra });
   assert.deepEqual(nameNotes([one("256 GB", "8 GB"), one("512 GB", "8 GB")]), ["256 GB", "512 GB"]);
   assert.deepEqual(nameNotes([one("512 GB", "8 GB"), one("512 GB", "16 GB")]), ["8 GB RAM", "16 GB RAM"]);
@@ -115,19 +115,20 @@ test("a spec that is not one sure value is not in a note", () => {
 
 const priced = (name, value, specs = {}) => named(name, specs, { price: { state: "range", low: value, high: value } });
 
-test("names that the narrowest column may cut before they differ get a note", () => {
+test("names that start the same get a note, wherever the screen cuts them", () => {
   for (const names of [
     ["SAMSUNG GALAXY TAB S10 FE WIFI 128GB GRAY", "SAMSUNG GALAXY TAB S10 FE WIFI 128GB BLUE"],
     ["SAMSUNG GALAXY WATCH ULTRA LTE SM-L705 BLUE", "SAMSUNG GALAXY WATCH ULTRA LTE SM-L705 GRAY"],
     ["Samsung Odyssey G5 Monitor 27 inch WQHD 165Hz", "Samsung Odyssey G5 Monitor 27 inch WQHD 180Hz"],
-    // Seen in the browser at 320 px: capitals are wider than small letters.
+    // Seen in the browser at 320 px: all of these looked the same with no note when the code guessed where a name is cut.
     ["HUAWEI MATEBOOK D16 WINDOWS BLACK", "HUAWEI MATEBOOK D16 WINDOWS WHITE"],
     ["ТОГООНЫ ШИЛЭН ТАГТАЙ ИЖ БҮРДЭЛ BLACK", "ТОГООНЫ ШИЛЭН ТАГТАЙ ИЖ БҮРДЭЛ WHITE"],
-    ["УГААЛГЫН ШИНЭ ХАТААГЧТАЙ МАШИН 7КГ", "УГААЛГЫН ШИНЭ ХАТААГЧТАЙ МАШИН 9КГ"],
-    ["SAMSUNG SMART MONITOR M8 32 GRAY", "SAMSUNG SMART MONITOR M8 32 SILVER"],
-    // The "…" takes the end of line 3, and a name that ends there looks like one that goes on.
-    ["SAMSUNG MONITOR ODYSSEY G8512 CURVED", "SAMSUNG MONITOR ODYSSEY G8513 CURVED"],
+    ["Galaxy Tab A7 SM-T225NZACOKD Gray", "Galaxy Tab A7 SM-T225NZACOKD Silver"],
+    ["Монитор LG Ultra-Wide-Curved 34 BLACK", "Монитор LG Ultra-Wide-Curved 34 WHITE"],
     ["SAMSUNG MONITOR ODYSSEY G5", "SAMSUNG MONITOR ODYSSEY G5 CURVED EDITION"],
+    // Nobody sees these differences.
+    ["iPad Air 11 M4", "iPad  Air 11\u200b M4"],
+    ["iPad Air 11 M4", "IPAD AIR 11 M4"],
   ]) {
     const [first, second] = nameNotes(names.map((name, index) => priced(name, index + 1)));
     assert.ok(first && second && first !== second, names[0]);
@@ -168,7 +169,7 @@ test("two products with names that look the same never get the same note", () =>
       named(pick(["iPad 9", `${LAPTOP} Used`, `${LAPTOP} New`]), { storage: spec(), ram: spec(), chip: spec(), screen: spec() }, { price: pick([null, { state: "range", low: 5, high: 5 }, { state: "range", low: 9, high: 9 }, { state: "sold_out", lastPrice: 5 }]) }),
     );
     const notes = nameNotes(products);
-    // The two laptop names are cut before they differ.
+    // The two laptop names start the same.
     const looks = products.map(({ name }) => name.slice(0, 20));
     looks.forEach((look, one) => looks.forEach((other, two) => {
       if (one < two && look === other) assert.notEqual(notes[one], notes[two], JSON.stringify({ round, notes, products }));

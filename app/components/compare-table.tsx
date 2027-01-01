@@ -200,7 +200,7 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
             {products.map((product, index) => (
               <div className="min-w-0 border-l border-border px-3 py-2.5 first:border-l-0" key={index}>
                 <div className="line-clamp-3 text-sm leading-snug font-semibold break-words">{unbroken(product.name)}</div>
-                {/* Names that are cut before they differ: this line is never cut. */}
+                {/* For names that start the same: this line is never cut. */}
                 {notes[index] && <div className="mt-0.5 text-xs leading-snug font-medium break-words" data-slot="compare-note">{notes[index]}</div>}
               </div>
             ))}
