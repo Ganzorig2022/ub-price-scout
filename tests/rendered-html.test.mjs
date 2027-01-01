@@ -354,40 +354,126 @@ function drawnDevices(html) {
     return [shape, Math.round(Number(width) * 10) / 10, cell.match(/bg-ipad-(base|air|pro|mini)/)[1], below ? "below" : "inside", (below ?? inside).match(size)[1]];
   });
 }
-const PLAIN_ROWS = ["Үнийн хүрээ", "Дэлгүүрүүд", "Дэлгэц", "Шуурхай санах ой (RAM)", "Багтаамж", "Процессор"];
+/** The labels of the rows, without "Ялгаатай". */
+const labels = (rows) => [...rows.keys()].map((label) => label.replace(" Ялгаатай", ""));
+/** The cells of a row, with or without "Ялгаатай". */
+const cellsOf = (cells, label) => cells(label) ?? cells(`${label} Ялгаатай`);
+const none = "Мэдээлэл алга";
+const TODAY = "Шалгасан: 2027-01-01";
 
-test("phones are drawn as phones, and the open iPhone Duo fills its column", async () => {
-  const { html, rows } = await compareTable(await Promise.all(["iphone-duo", "iphone-16", "galaxy-s26-ultra", "galaxy-s24"].map((id) => savedDevice(id, id))));
+test("phones are drawn as phones, the open iPhone Duo fills its column, and they have their own rows", async () => {
+  const { html, rows, cells } = await compareTable(await Promise.all(["iphone-duo", "iphone-16", "galaxy-s26-ultra", "galaxy-s24"].map((id) => savedDevice(id, id))));
   // 164.6, 71.6, 78.1 and 70.6 mm wide.
   assert.deepEqual(drawnDevices(html), [["phone", 100, "pro", "inside", "7.6"], ["phone", 43.5, "base", "inside", "6.1"], ["phone", 47.4, "pro", "inside", "6.9"], ["phone", 42.9, "base", "inside", "6.2"]]);
   const names = html.match(/data-slot="compare-names".*?(?=data-slot="compare-scroller")/s)[0];
   assert.deepEqual([...names.matchAll(/bg-ipad-(\w+)/g)].map(([, family]) => family), ["pro", "base", "pro", "base"]);
-  // Their own rows come later. Until then no row of an iPad may stand there.
-  assert.deepEqual([...rows.keys()], PLAIN_ROWS);
+  assert.deepEqual(labels(rows), [
+    "Үнийн хүрээ", "Дэлгүүрүүд", "Гарсан хугацаа", "Дэлгэц", "Дэлгэцийн төрөл", "Дэлгэцийн нягтрал", "Шуурхай санах ой (RAM)", "Багтаамж", "Процессор", "Порт", "Түгжээ тайлах",
+    "Системийн хувилбар", "Үндсэн камер", "Батарейн багтаамж", "Жин", "Усны хамгаалалт",
+  ]);
+  const facts = {
+    "Гарсан хугацаа": ["2026 оны 10-р сар", "2024 оны 9-р сар", "2026 оны 3-р сар", "2024 оны 1-р сар"],
+    "Дэлгэцийн төрөл": ["OLED, 120 Hz", "OLED, 60 Hz", "OLED, 120 Hz", "OLED, 120 Hz"],
+    "Дэлгэцийн нягтрал": ["2670 x 1878", "2556 x 1179", "3120 x 1440", "2340 x 1080"],
+    "Порт": ["USB-C", "USB-C", "USB-C", "USB-C"],
+    "Түгжээ тайлах": ["Touch ID, хажуугийн товч", "Face ID", "Хурууны хээ, дэлгэцийн доор", "Хурууны хээ, дэлгэцийн доор"],
+    "Системийн хувилбар": ["iOS 27", "iOS 27", "Android 17", "Android 17"].map((os) => `${os} Хамгийн шинэ ${TODAY}`),
+    "Үндсэн камер": ["48 MP", "48 MP", "200 MP", "50 MP"],
+    "Батарейн багтаамж": ["4883 мАч", "3561 мАч", "5000 мАч", "4000 мАч"],
+    "Жин": ["254 г", "170 г", "214 г", "167 г"],
+    "Усны хамгаалалт": ["IP68", "IP68", "IP68", "IP68"],
+  };
+  for (const [label, expected] of Object.entries(facts)) assert.deepEqual(cellsOf(cells, label), expected, label);
+  // A row where all say the same has no "Ялгаатай".
+  assert.ok(rows.has("Порт") && rows.has("Жин Ялгаатай"));
   // Without the Duo the scale is the same.
   const { html: two } = await compareTable([await savedDevice("One", "iphone-16"), await savedDevice("Two", "galaxy-s24")]);
   assert.deepEqual(drawnDevices(two).map(([, width]) => width), [43.5, 42.9]);
 });
 
-test("MacBooks are drawn as laptops, and a 16 inch one fills its column", async () => {
-  const { html, rows } = await compareTable([await savedDevice("Pro", "macbook-pro-16-m5-max"), await savedDevice("Air", "macbook-air-13-m4")]);
+test("MacBooks are drawn as laptops, a 16 inch one fills its column, and they have their own rows", async () => {
+  const { html, rows, cells } = await compareTable([await savedDevice("Pro", "macbook-pro-16-m5-max"), await savedDevice("Air", "macbook-air-13-m4")]);
   // 14.01 and 11.97 inches wide.
   assert.deepEqual(drawnDevices(html), [["laptop", 100, "pro", "inside", "16.2"], ["laptop", 85.4, "air", "inside", "13.6"]]);
-  assert.deepEqual([...rows.keys()], PLAIN_ROWS);
+  assert.deepEqual(labels(rows), [
+    "Үнийн хүрээ", "Дэлгүүрүүд", "Гарсан хугацаа", "Дэлгэц", "Дэлгэцийн төрөл", "Дэлгэцийн нягтрал", "Шуурхай санах ой (RAM)", "Багтаамж", "Процессор", "Порт", "Түгжээ тайлах",
+    "macOS хувилбар", "Батарейн ажиллах хугацаа", "Жин", "CPU / GPU цөм", "Хөргөлтийн сэнс",
+  ]);
+  const facts = {
+    "Гарсан хугацаа": ["2026 оны 3-р сар", "2025 оны 3-р сар"],
+    "Дэлгэцийн төрөл": ["mini-LED, 120 Hz", "LCD"],
+    "Дэлгэцийн нягтрал": ["3456 x 2234", "2560 x 1664"],
+    "Порт": ["3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe", "2 x USB-C (Thunderbolt 4), MagSafe"],
+    "Түгжээ тайлах": ["Touch ID", "Touch ID"],
+    "macOS хувилбар": [`27 Хамгийн шинэ ${TODAY}`, `27 Хамгийн шинэ ${TODAY}`],
+    "Батарейн ажиллах хугацаа": ["22 цаг хүртэл", "18 цаг хүртэл"],
+    "Жин": ["2.15 кг", "1.24 кг"],
+    "CPU / GPU цөм": ["18 / 32-40", "10 / 8-10"],
+    "Хөргөлтийн сэнс": ["Сэнстэй", "Сэнсгүй"],
+  };
+  for (const [label, expected] of Object.entries(facts)) assert.deepEqual(cellsOf(cells, label), expected, label);
 });
 
 test("a mixed compare has one scale, and a size that does not fit is below its drawing", async () => {
-  const { html, cells } = await compareTable([await savedDevice("Air", "macbook-air-13-m4"), await savedDevice("iPad", "ipad-pro-13-m5"), await savedDevice("iPhone", "iphone-16"), compared("Galaxy Tab")]);
+  const { html } = await compareTable([await savedDevice("Air", "macbook-air-13-m4"), await savedDevice("iPad", "ipad-pro-13-m5"), await savedDevice("iPhone", "iphone-16"), compared("Galaxy Tab")]);
   assert.deepEqual(drawnDevices(html), [["laptop", 85.4, "air", "inside", "13.6"], ["ipad", 60.7, "pro", "inside", "13"], ["phone", 20.1, "base", "below", "6.1"], null]);
-  // The rows of the iPad say nothing about the others, also not the system: "27" under "iPadOS" would be wrong for an iPhone.
-  const none = "Мэдээлэл алга";
-  assert.deepEqual(cells("iPadOS хувилбар"), [none, "27 Хамгийн шинэ Шалгасан: 2027-01-01", none, none]);
-  for (const label of ["Гарсан хугацаа", "Порт", "Apple Pencil"]) assert.deepEqual(cells(label).map((text) => text === none), [true, false, true, true], label);
-
   const { html: withIpad } = await compareTable([await savedDevice("iPad", "ipad-mini-5"), await savedDevice("S24", "galaxy-s24"), await savedDevice("Duo", "iphone-duo")]);
   assert.deepEqual(drawnDevices(withIpad), [["ipad", 64, "mini", "inside", "7.9"], ["phone", 32.7, "base", "below", "6.2"], ["phone", 76.2, "pro", "inside", "7.6"]]);
   const { html: withMacBook } = await compareTable([await savedDevice("Pro", "macbook-pro-16-m5-max"), await savedDevice("iPad", "ipad-mini-5"), await savedDevice("Duo", "iphone-duo")]);
   assert.deepEqual(drawnDevices(withMacBook).slice(1), [["ipad", 38.8, "mini", "below", "7.9"], ["phone", 46.3, "pro", "inside", "7.6"]]);
+});
+
+test("a mixed compare has the rows of every group, and each device answers with its own facts", async () => {
+  const ipad = await savedDevice("iPad", "ipad-pro-13-m5");
+  ipad.device = { ...ipad.device, facts: { ...ipad.device.facts, weight: 579 } };
+  const { rows, cells } = await compareTable([await savedDevice("Air", "macbook-air-13-m4"), ipad, await savedDevice("iPhone", "iphone-16"), compared("Galaxy Tab")]);
+  assert.deepEqual(labels(rows), [
+    "Үнийн хүрээ", "Дэлгүүрүүд", "Гарсан хугацаа", "Дэлгэц", "Дэлгэцийн төрөл", "Дэлгэцийн нягтрал", "Шуурхай санах ой (RAM)", "Багтаамж", "Процессор", "Порт", "Түгжээ тайлах", "Apple Pencil",
+    "Системийн хувилбар", "Үндсэн камер", "Батарейн багтаамж", "Батарейн ажиллах хугацаа", "Жин", "Усны хамгаалалт", "CPU / GPU цөм", "Хөргөлтийн сэнс",
+  ]);
+  const facts = {
+    "Гарсан хугацаа": ["2025 оны 3-р сар", "2025 оны 10-р сар", "2024 оны 9-р сар"],
+    "Порт": ["2 x USB-C (Thunderbolt 4), MagSafe", "USB-C, Thunderbolt", "USB-C"],
+    // True for the whole group, so it is an answer.
+    "Apple Pencil": ["Дэмжихгүй", "Pro, USB-C", "Дэмжихгүй"],
+    "Хөргөлтийн сэнс": ["Сэнсгүй", "Сэнсгүй", "Сэнсгүй"],
+    "Системийн хувилбар": ["macOS 27", "iPadOS 27", "iOS 27"].map((os) => `${os} Хамгийн шинэ ${TODAY}`),
+    "Жин": ["1.24 кг", "579 г", "170 г"],
+    // Nobody saved these.
+    "Үндсэн камер": [none, none, "48 MP"],
+    "Батарейн багтаамж": [none, none, "3561 мАч"],
+    "Батарейн ажиллах хугацаа": ["18 цаг хүртэл", none, none],
+    "Усны хамгаалалт": [none, none, "IP68"],
+    "CPU / GPU цөм": ["10 / 8-10", none, none],
+  };
+  for (const [label, expected] of Object.entries(facts)) assert.deepEqual(cellsOf(cells, label), [...expected, none], label);
+
+  // The iPhone Duo is the one phone that takes an Apple Pencil.
+  const { cells: withDuo } = await compareTable([await savedDevice("iPad", "ipad-mini-5"), await savedDevice("Duo", "iphone-duo")]);
+  assert.deepEqual(cellsOf(withDuo, "Apple Pencil"), ["1-р үе", "USB-C"]);
+});
+
+test("the system row: its label, and the color and text of each age", async () => {
+  const device = async (id, version, checked) => {
+    const product = await savedDevice(id, id);
+    product.device = { ...product.device, os: { ...product.device.os, version }, ...(checked ? { checked } : {}) };
+    return product;
+  };
+  const badges = ({ rows }, label) => rows.get(label).map((cell) => cell.match(/bg-(primary-soft|caution-soft|muted)\b/)[1]);
+
+  const phones = await compareTable([await device("galaxy-s24", "17"), await device("galaxy-s24", "16"), await device("galaxy-s24", "14"), await device("iphone-16", "18.7", "2027-02-03")]);
+  assert.deepEqual(phones.cells("Системийн хувилбар Ялгаатай"), [
+    `Android 17 Хамгийн шинэ ${TODAY}`, `Android 16 16 дээр зогссон ${TODAY}`,
+    // It can still get security updates, so it is not called "no more updates". The date is that of its own group.
+    `Android 14 14 дээр зогссон ${TODAY}`, "iOS 18.7 Хуучирсан, шинэчлэлт авахгүй Шалгасан: 2027-02-03",
+  ]);
+  assert.deepEqual(badges(phones, "Системийн хувилбар Ялгаатай"), ["primary-soft", "caution-soft", "muted", "muted"]);
+
+  // One system: the label names it and the badge has only the number. A product without details does not change that.
+  const galaxies = await compareTable([await device("galaxy-s24", "15"), await device("galaxy-s26-ultra", "17"), compared("Galaxy Tab")]);
+  assert.deepEqual(galaxies.cells("Android хувилбар Ялгаатай"), [`15 15 дээр зогссон ${TODAY}`, `17 Хамгийн шинэ ${TODAY}`, none]);
+  const iphones = await compareTable([await device("iphone-16", "26.7"), await device("iphone-duo", "27")]);
+  assert.deepEqual(iphones.cells("iOS хувилбар Ялгаатай"), [`26.7 26 дээр зогссон ${TODAY}`, `27 Хамгийн шинэ ${TODAY}`]);
 });
 
 test("the size text has room in every drawing, also in the narrowest column", async () => {

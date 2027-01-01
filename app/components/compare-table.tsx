@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { CompareOffer, CompareSpec } from "../../lib/compare";
 import { httpsUrl, isDifferent, nameNotes, offersInOrder, ulaanbaatarTime, unbroken, type ViewProduct } from "../../lib/compare-view";
-import { columnInches, osState, type DeviceDetails, type DeviceGroup, type FactKey } from "../../lib/spec-lists/details";
+import { columnInches, factText, osState, type DeviceDetails, type DeviceGroup, type FactKey } from "../../lib/spec-lists/details";
 import type { SpecKey } from "../../lib/specs";
 import { DEVICE_COLOR, DeviceDrawing } from "./device-drawing";
 import { dot, surface } from "./styles";
@@ -34,24 +34,33 @@ const ROWS: readonly (SpecRow | OwnRow)[] = [
   { own: "port", label: "Порт" },
   { own: "unlock", label: "Түгжээ тайлах" },
   { own: "pencil", label: "Apple Pencil" },
-  { own: "os", label: "iPadOS хувилбар" },
+  // With one system in the compare its name stands here.
+  { own: "os", label: "Системийн хувилбар" },
+  { own: "camera", label: "Үндсэн камер" },
+  { own: "battery", label: "Батарейн багтаамж" },
+  { own: "battery-hours", label: "Батарейн ажиллах хугацаа" },
+  { own: "weight", label: "Жин" },
+  { own: "water", label: "Усны хамгаалалт" },
+  { own: "cores", label: "CPU / GPU цөм" },
+  { own: "fan", label: "Хөргөлтийн сэнс" },
 ];
 
-/** The own rows of each group, in the order of ROWS. A row is shown when the group of some product lists it. */
-const GROUP_ROWS: Partial<Record<DeviceGroup, readonly OwnKey[]>> = {
+const PHONE_ROWS: readonly OwnKey[] = ["released", "screen-type", "resolution", "port", "unlock", "os", "camera", "battery", "weight", "water"];
+
+/** The own rows of each group; ROWS has their order. A row is shown when the group of some product lists it, and then every device answers that can. */
+const GROUP_ROWS: Record<DeviceGroup, readonly OwnKey[]> = {
   ipad: ["released", "screen-type", "resolution", "port", "unlock", "pencil", "os"],
+  iphone: PHONE_ROWS,
+  "galaxy-s": PHONE_ROWS,
+  macbook: ["released", "screen-type", "resolution", "port", "unlock", "os", "battery-hours", "weight", "cores", "fan"],
 };
 
-/** Only for the rows of its own group: the iOS of an iPhone is no answer in the iPadOS row. */
-const ownText = ({ group, facts, os }: DeviceDetails, key: OwnKey) => {
-  if (!GROUP_ROWS[group]?.includes(key)) return undefined;
-  return key === "os" ? os.version : facts[key];
-};
-
+const stoppedAt = (version: number) => `${version} дээр зогссон`;
 const OS_STATE = {
   newest: { badge: "bg-primary-soft text-primary", text: () => "Хамгийн шинэ" },
-  behind: { badge: "bg-caution-soft text-caution", text: (version: number) => `${version} дээр зогссон` },
-  old: { badge: "bg-muted text-muted-foreground", text: () => "Хуучирсан, шинэчлэлт авахгүй" },
+  behind: { badge: "bg-caution-soft text-caution", text: stoppedAt },
+  // An old Galaxy can still get security updates, so nothing is said about them.
+  old: { badge: "bg-muted text-muted-foreground", text: (version: number, system: string) => (system === "Android" ? stoppedAt(version) : "Хуучирсан, шинэчлэлт авахгүй") },
 } as const;
 
 const FIRST_OFFERS = 3;
@@ -182,14 +191,14 @@ function SpecCell({ spec, strong }: { spec: CompareSpec | null; strong: boolean 
   );
 }
 
-function OsCell({ device: { os, checked } }: { device: DeviceDetails }) {
+function OsCell({ device: { os, checked }, version }: { device: DeviceDetails; version: string }) {
   const { badge, text } = OS_STATE[osState(os)];
   return (
     <>
       <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-        <Badge className={`${badge} text-sm font-semibold tabular-nums [print-color-adjust:exact]`}>{os.version}</Badge>
+        <Badge className={`${badge} text-sm font-semibold tabular-nums [print-color-adjust:exact]`}>{version}</Badge>
         {/* The color alone says nothing to many readers. */}
-        <span className="min-w-0">{text(parseInt(os.version, 10))}</span>
+        <span className="min-w-0">{text(parseInt(os.version, 10), os.name)}</span>
       </span>
       <div className={`mt-1 ${small}`}>Шалгасан: <span className="whitespace-nowrap tabular-nums">{checked}</span></div>
     </>
@@ -215,7 +224,14 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
   const columns = columnsStyle(products.length);
   const notes = nameNotes(products);
   const devices = products.flatMap(({ device }) => device ?? []);
-  const ownRows = new Set(devices.flatMap(({ group }) => GROUP_ROWS[group] ?? []));
+  const ownRows = new Set(devices.flatMap(({ group }) => GROUP_ROWS[group]));
+  const systems = new Set(devices.map(({ os }) => os.name));
+
+  /** "27" alone says nothing when one is an iPhone and the other a Mac. */
+  const ownText = (device: DeviceDetails, key: OwnKey) => {
+    if (key !== "os") return factText(device, key);
+    return systems.size > 1 ? `${device.os.name} ${device.os.version}` : device.os.version;
+  };
 
   /** The label is a line of its own over the full width, and stays in view when the table goes sideways. */
   const row = (key: string, label: string, cell: (product: ViewProduct) => ReactNode, { different = false, padded = true } = {}) => (
@@ -241,10 +257,11 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
   const ownRow = ({ own, label }: OwnRow) => {
     const values = new Set(products.flatMap(({ device }) => (device && ownText(device, own)) ?? []));
     const different = values.size > 1;
-    return row(own, label, ({ device }) => {
+    const heading = own === "os" && systems.size === 1 ? `${[...systems][0]} хувилбар` : label;
+    return row(own, heading, ({ device }) => {
       const text = device && ownText(device, own);
       if (!text) return <Unknown />;
-      return own === "os" ? <OsCell device={device} /> : <span className={different ? "font-semibold" : "font-medium"}>{text}</span>;
+      return own === "os" ? <OsCell device={device} version={text} /> : <span className={different ? "font-semibold" : "font-medium"}>{text}</span>;
     }, { different });
   };
 
