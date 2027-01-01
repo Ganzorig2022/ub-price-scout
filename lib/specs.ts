@@ -131,7 +131,9 @@ const GRAPHICS_BEFORE = new RegExp(`(?<![a-zа-яөүё\\d])${GRAPHICS}`);
 const GRAPHICS_AFTER = new RegExp(`^[\\s,(/|]{0,3}${GRAPHICS}`);
 /** "8-core GPU", "8C GPU": in a MacBook with an M chip this is a part of the chip, with no memory of its own. In any other machine it can be a card. */
 const GPU_CORES = /\d(?:[\s-]?core|c)\sgpu(?![a-z])/g;
-const MACBOOK_TITLE = /^(?:apple\s)?macbook\s/;
+const MACBOOK_TITLE = /^(?:(?:apple|new|шинэ|ноутбук|notebook|laptop)\s){0,2}macbook\s/;
+/** An Intel MacBook, which can have a graphics card: "intel", "i9", or a year before the M chips. */
+const INTEL_ERA = /\b(?:intel|i[3579]|201\d)\b/;
 /** "RTX 5050 8GB": surely the memory of the card. */
 const CARD_MEMORY = /\b(?:rtx|gtx|rx|mx)\s?\d{3,4}(?:\s?(?:ti|super|xt|laptop|gpu)){0,2}\s\d{1,2}gb/g;
 
@@ -218,7 +220,7 @@ function readMemory(input: string, label: MemoryLabel, computer: boolean): Memor
   if (!sizes.length) return nothing;
   if ([OPTION, VARIANTS, CARD, TIMES, BUNDLE].some((pattern) => pattern.test(text)) || DRIVES.filter((drive) => drive.test(text)).length > 1) return closed;
 
-  const ownGpu = MACBOOK_TITLE.test(text) && appleChips({ text, labelled: false }).length > 0;
+  const ownGpu = MACBOOK_TITLE.test(text) && !INTEL_ERA.test(text) && appleChips({ text, labelled: false }).length > 0;
   // Spaces in its place, so that every size keeps its position.
   const cards = ownGpu ? text.replace(GPU_CORES, (whole) => " ".repeat(whole.length)) : text;
   const graphics = sizes.some(({ gb, start, end }) => gb < 64 && (GRAPHICS_BEFORE.test(cards.slice(0, start)) || GRAPHICS_AFTER.test(cards.slice(end, end + 24))));

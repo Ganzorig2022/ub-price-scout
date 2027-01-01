@@ -642,9 +642,14 @@ test("memory: on any other machine the size after a GPU can be the card's", () =
     "HP Omen 10C CPU, 8C GPU, 8GB, 512GB SSD",
     "MacBook Pro 16 2019 i9 8-core GPU 8GB 1TB",
     "MacBook Pro 16 2019 8-core GPU 8GB 1TB M2 SSD",
+    "MacBook Pro 16 2019 8-core GPU 8GB 1TB M2",
     "Lenovo 8-core GPU 8GB 512GB, MacBook Air M1 style",
     "MacBook Air M1 8-core GPU, RTX 4060 8GB 512GB",
     "MacBook Pro M1 GPU 8GB 512GB",
   ]) assert.deepEqual(memory(title(one)), NO_MEMORY, one);
   assert.deepEqual(memory(title("MacBook Air M1 8-core GPU 8GB")), NO_MEMORY, "one small size says nothing");
+});
+
+test("memory: a MacBook title can start with a word for new or for a laptop", () => {
+  for (const one of ["New MacBook Air M1 8-core GPU 8GB 256GB", "Шинэ MacBook Air M2 8-core GPU 8GB 256GB", "Ноутбук Apple MacBook Air M2 8-core GPU 8GB 256GB"]) assert.deepEqual(memory(title(one)), ["8 GB", "256 GB"], one);
 });
