@@ -26,7 +26,7 @@ const RAM_GB = new Set(["2", "3", "4", "6", "8", "12", "16", "18", "24", "32"]);
  */
 const GLUED_PLUS = /(?<![a-zа-яөүё0-9.])([a-z]{0,8}\d{1,3}[a-z]?|pro|max|fe|edge|buds)\+(?![a-zа-яөүё]|\s{0,3}gen(?![a-z]))/g;
 /** Chips, memory types, standards and units: a "+" after one of these only joins the next part ("M4+16GB", "DDR5+512GB", "5G+"). */
-const NOT_A_MODEL = /^(?:[mi]\d{1,2}|ddr\d|gen\d|wifi\d|ryzen\d|core\d|r[3579]|ip\d{1,3}|\d{1,3}[gkw])$/;
+const NOT_A_MODEL = /^(?:[mi]\d{1,2}|(?:lp)?ddr\d[a-z]?|hdr\d{1,2}|n\d{2,3}|ps\d|gen\d|wifi\d|ryzen\d|core\d|r[3579]|ip\d{1,3}|\d{1,3}[gkw])$/;
 /** Brands that sell "<number> Plus" phones, next to the makers and families above. */
 const PHONE_BRAND = /^(?:oneplus|realme|oppo|vivo|nokia|pixel|meizu|tecno|infinix)$/i;
 

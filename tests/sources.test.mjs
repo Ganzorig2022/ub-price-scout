@@ -373,3 +373,67 @@ test("registry: a source that throws is reported as blocked, never as found", as
   assert.equal(result.state, "blocked");
   assert.deepEqual(result.listings, []);
 });
+
+/** What the search page shows for one title: "exact", "near" or "dropped". */
+async function shown(query, title) {
+  const { toListings } = await import("../lib/sources/index.ts");
+  return toListings([{ title, price: 1000000, url: "https://x/1", stock: "in_stock" }], "Test", query, "https://x/")[0]?.match ?? "dropped";
+}
+
+async function expectShown(rows) {
+  for (const [query, title, expected] of rows) assert.equal(await shown(query, title), expected, title);
+}
+
+test("accessories: registry: a device sold with a keyboard stays, in any word order", async () => {
+  await expectShown([
+    ["Microsoft Surface Laptop 5", "Microsoft Surface Laptop 5 13.5 inch i5 Backlit Keyboard", "exact"],
+    ["Microsoft Surface Laptop Go", "Microsoft Surface Laptop Go, English Keyboard, 8GB 128GB", "exact"],
+    ["iPad Air 11 M3", "iPad Air 11 M3 Magic Keyboard 128GB", "exact"],
+    ["Huawei MatePad 11.5", "Huawei MatePad 11.5 S Smart Keyboard, 8GB, 256GB", "exact"],
+    ["iPad Pro 11 M2", "Magic Keyboard-тай iPad Pro 11 M2", "exact"],
+    ["iPad Pro 11 M4", "Magic Keyboard бэлэгтэй iPad Pro 11 M4", "exact"],
+    ["Samsung Galaxy Tab S9", "Keyboard-той Samsung Galaxy Tab S9", "exact"],
+    ["iPad Pro 11 M2", "iPad Pro 11 M2 Magic Keyboard дагалдана", "exact"],
+  ]);
+});
+
+test("accessories: registry: a title that may be the keyboard alone is near, never exact", async () => {
+  const { accessoryVerdict, isAccessory } = await import("../lib/accessories.ts");
+  await expectShown([["iPad Pro M2", "iPad Pro M2 Magic Keyboard", "near"]]);
+  assert.equal(accessoryVerdict("iPad Pro M2 Magic Keyboard"), "unsure");
+  assert.equal(isAccessory("iPad Pro M2 Magic Keyboard"), true);
+  const { toListings } = await import("../lib/sources/index.ts");
+  const confidence = (title) => toListings([{ title, price: 1000000, url: "https://x/1", stock: "in_stock" }], "Test", "iPad Pro M2", "https://x/")[0].confidence;
+  assert.equal(confidence("iPad Pro M2 Magic Keyboard"), confidence("iPad Pro M2") - 10);
+});
+
+test("accessories: registry: a keyboard search still drops covers, cases and cables", async () => {
+  await expectShown([
+    ["Apple Magic Keyboard", "Apple Magic Keyboard silicone cover", "dropped"],
+    ["Logitech MX Keys Keyboard", "Logitech MX Keys Keyboard Carrying Case", "dropped"],
+    ["Keychron K2 keyboard", "Keychron K2 keyboard Cable", "dropped"],
+  ]);
+});
+
+test("accessories: registry: a laptop sold with a gift bag stays", async () => {
+  await expectShown([
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 цүнх дагалдана", "exact"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 8GB 256GB + үнэгүй цүнх", "exact"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 + үнэгүй цүнх", "near"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 + mouse, цүнх", "near"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 Бэлэг: цүнх", "near"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 (цүнх, хулгана бэлгэнд)", "near"],
+  ]);
+});
+
+test("plus: registry: the + of a display standard, a chip or a bundle is not a Plus", async () => {
+  await expectShown([
+    ["Samsung QLED 55", "Samsung QLED 55 4K HDR10+ Smart TV", "exact"],
+    ["Xiaomi TV A Pro 55", "Xiaomi TV A Pro 55 HDR10+", "exact"],
+    ["Samsung Galaxy Tab S9", "Samsung Galaxy Tab S9 11 AMOLED HDR10+ 8GB 128GB", "exact"],
+    ["Lenovo Yoga", "Lenovo Yoga LPDDR5X+1TB", "exact"],
+    ["Lenovo Yoga", "Lenovo Yoga LPDDR5+512GB", "exact"],
+    ["Beelink Mini S12", "Beelink Mini S12 N100+16GB+500GB", "exact"],
+    ["Sony PS5", "Sony PS5+ 2 DualSense", "exact"],
+  ]);
+});
