@@ -40,7 +40,7 @@ export type CompareProduct = {
   offers: CompareOffer[];
   specs: Record<SpecKey, CompareSpec>;
   used: UsedPrice | null;
-  /** The ticked listing may be an accessory with the device's name: its price is very low, or its title is unsure. */
+  /** The ticked listing may be an accessory with the device's name: its price is very low, or its title does not surely name the device. */
   maybeAccessory: boolean;
   /** When the report was made (ISO), null when the report does not say. */
   checkedAt: string | null;
@@ -296,7 +296,7 @@ function toProduct({ ticked, model, members, cheap }: Group, { query, checkedAt 
     offers: members.map(({ listing }) => ({ seller: listing.seller, title: listing.title, price: listing.price, url: listing.url, stock: listing.stock })).sort((a, b) => a.price - b.price),
     specs: compareSpecs(model, members),
     used: model && usedPrice(model.id),
-    maybeAccessory: cheap || ticked.outlier || accessoryVerdictFor(query, title, readableUrl(ticked.listing.url)) === "unsure",
+    maybeAccessory: cheap || ticked.outlier || accessoryVerdictFor(query, title, readableUrl(ticked.listing.url)) !== "no",
     checkedAt,
   };
 }

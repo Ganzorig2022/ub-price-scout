@@ -290,6 +290,10 @@ test("a listing that may be an accessory is marked", () => {
   const bag = item("A", "iPad Air M4 11 inch 128GB цүнх", 2_900_000);
   assert.equal(productOf(bag, [], "iPad Air").maybeAccessory, true, "unsure");
   assert.equal(productOf(bag, [], "iPad Air цүнх").maybeAccessory, false, "the search asked for the bag");
+  // An old report can still hold one that the search drops today.
+  const cover = item("A", "iPad Air case", 2_900_000);
+  assert.equal(productOf(cover, [], "iPad Air").maybeAccessory, true, "surely an accessory");
+  assert.equal(productOf(cover, [], "iPad Air case").maybeAccessory, false, "the search asked for the case");
   for (const query of [undefined, 7]) assert.equal(products({ r1: { query, exact: [bag, ...laptops] } }, [pick(bag), pick(laptops[0])])[0].maybeAccessory, true);
 });
 
