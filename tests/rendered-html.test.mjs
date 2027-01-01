@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
+import { register } from "node:module";
+import { DatabaseSync } from "node:sqlite";
 import test from "node:test";
 import ts from "typescript";
 
@@ -7,6 +9,25 @@ async function importTypeScriptModule(path) {
   const source = await readFile(new URL(path, import.meta.url), "utf8");
   const output = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
   return import(`data:text/javascript;base64,${Buffer.from(output).toString("base64")}`);
+}
+
+// The built routes import the D1 binding from "cloudflare:workers", which Node does not have: here it is an empty database, until a test gives one.
+const bindings = (globalThis.__testBindings = {});
+register(`data:text/javascript,${encodeURIComponent(`
+  export const resolve = (name, context, next) => name === "cloudflare:workers" ? { url: "data:text/javascript,export const env = globalThis.__testBindings", shortCircuit: true } : next(name, context);
+`)}`);
+
+/** The part of D1 that the routes use, over a SQLite database in memory with the real migrations. */
+async function localD1() {
+  const db = new DatabaseSync(":memory:");
+  for (const file of ["0000_huge_grey_gargoyle", "0001_past_psynapse"]) db.exec(await readFile(new URL(`../drizzle/${file}.sql`, import.meta.url), "utf8"));
+  const prepare = (sql, values = []) => ({
+    bind: (...bound) => prepare(sql, bound),
+    all: async () => ({ results: db.prepare(sql).all(...values) }),
+    raw: async () => db.prepare(sql).all(...values).map((row) => Object.values(row)),
+    run: async () => db.prepare(sql).run(...values),
+  });
+  return { db, DB: { prepare, batch: (statements) => Promise.all(statements.map((statement) => statement.all())) } };
 }
 
 async function request(path = "/", init) {
@@ -110,6 +131,68 @@ test("rejects oversized intake bodies without relying on Content-Length", async 
     body: JSON.stringify({ kind: "text", text: "x".repeat(30_000) }),
   });
   assert.equal(response.status, 413);
+});
+
+test("saves a compare of saved reports and opens it by id", async (t) => {
+  const { db, DB } = await localD1();
+  bindings.DB = DB;
+  t.after(() => { delete bindings.DB; });
+  const reported = t.mock.method(console, "error", () => {});
+  const save = (id, report) => db.prepare("INSERT INTO scans (id, query, report, created_at) VALUES (?, 'q', ?, 1)").run(id, report);
+  const listing = (title, price) => ({ seller: "A", title, price, url: `https://shop.example/${price}`, match: "exact", stock: "in_stock", specs: {} });
+  const [air, mini] = [listing("Apple iPad Air 11 M4 128GB", 2_999_000), listing("Apple iPad mini 6 64GB", 1_500_000)];
+  save("aaaaaaaaaaaa", JSON.stringify({ query: "iPad", exact: [air, mini], near: [], sources: [] }));
+  save("bbbbbbbbbbbb", "{broken");
+  const pick = ({ url, price }, reportId = "aaaaaaaaaaaa") => ({ reportId, url, price });
+  const send = (body) => request("/api/compare", { method: "POST", body: typeof body === "string" ? body : JSON.stringify(body) });
+  const spent = () => Object.fromEntries(db.prepare("SELECT fingerprint, count FROM scan_limits").all().map((row) => [row.fingerprint, row.count]));
+
+  // Refused before anything is spent.
+  for (const [body, status] of [["{", 400], [{ picks: [pick(air)] }, 400], [{ picks: [pick(air), { ...pick(mini), price: "1" }] }, 400], ["x".repeat(20_000), 413]]) assert.equal((await send(body)).status, status);
+  assert.deepEqual(spent(), {});
+
+  const made = await send({ picks: [pick(air), { ...pick(mini), title: "forged", seller: "forged" }], products: ["forged"] });
+  assert.equal(made.status, 200);
+  const { id, compare } = await made.json();
+  assert.match(id, /^[0-9a-f]{12}$/);
+  assert.deepEqual([compare.kind, compare.version, compare.products.map(({ title }) => title)], ["compare", 1, [air.title, mini.title]]);
+  assert.doesNotMatch(JSON.stringify(compare), /forged/);
+  assert.deepEqual(spent(), { "compare:client:anonymous": 1, "compare:global": 1 });
+  const row = db.prepare("SELECT query, target_price FROM scans WHERE id = ?").get(id);
+  assert.deepEqual([row.query, row.target_price], [compare.products.map(({ name }) => name).join(" · "), null]);
+
+  // Each kind of row opens only on its own route.
+  const opened = await request(`/api/compare?id=${id}`);
+  assert.equal(opened.status, 200);
+  assert.deepEqual(await opened.json(), { id, compare });
+  for (const [path, status] of [[`/api/scan?id=${id}`, 404], ["/api/scan?id=aaaaaaaaaaaa", 200], ["/api/compare?id=aaaaaaaaaaaa", 404], ["/api/compare?id=bbbbbbbbbbbb", 404], ["/api/compare?id=cccccccccccc", 404], ["/api/compare", 400]]) assert.equal((await request(path)).status, status, path);
+
+  for (const [second, status, code, picks] of [
+    [pick(mini, id), 404, "report_missing", [1]],
+    [pick(mini, "bbbbbbbbbbbb"), 404, "report_missing", [1]],
+    [pick(mini, "cccccccccccc"), 404, "report_missing", [1]],
+    [{ ...pick(mini), price: 1 }, 404, "listing_missing", [1]],
+    [pick(air), 409, "same_product", [0, 1]],
+  ]) {
+    const response = await send({ picks: [pick(air), second] });
+    const answer = await response.json();
+    assert.deepEqual([response.status, answer.code, answer.picks], [status, code, picks]);
+    assert.ok(answer.error);
+  }
+  assert.equal(reported.mock.callCount(), 0);
+
+  // A compare that is not saved has no link, so it is an error and the log has the reason.
+  db.exec("CREATE TRIGGER full BEFORE INSERT ON scans BEGIN SELECT RAISE(ABORT, 'disk full'); END");
+  assert.equal((await send({ picks: [pick(air), pick(mini)] })).status, 503);
+  const [what, { error }] = reported.mock.calls[0].arguments;
+  assert.deepEqual([what, error], ["compare not persisted", "disk full"]);
+  db.exec("DROP TABLE scans");
+  for (const answer of [await send({ picks: [pick(air), pick(mini)] }), await request(`/api/compare?id=${id}`), await request(`/api/scan?id=${id}`)]) assert.equal(answer.status, 503);
+  assert.deepEqual(reported.mock.calls.slice(1).map((call) => [call.arguments[0], call.arguments[1].error]), ["compare reports not read", "compare not read", "scan report not read"].map((text) => [text, "no such table: scans"]));
+
+  db.exec("UPDATE scan_limits SET count = 30 WHERE fingerprint = 'compare:client:anonymous'");
+  const limited = await send({ picks: [pick(air), pick(mini)] });
+  assert.deepEqual([limited.status, limited.headers.get("retry-after")], [429, "3600"]);
 });
 
 test("ships persistence, PWA sharing, and a bounded source registry", async () => {

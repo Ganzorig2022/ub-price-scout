@@ -1,6 +1,7 @@
 import { eq } from "drizzle-orm";
 import { getDb } from "../../../db";
 import { scans } from "../../../db/schema";
+import { databaseReason } from "../../../lib/compare-request";
 import { facebookListingUrl } from "../../../lib/intake";
 import { consumeHourlyBudget } from "../../../lib/rate-limit";
 import { summarize } from "../../../lib/report";
@@ -49,8 +50,12 @@ export async function GET(request: Request) {
   try {
     const row = await getDb().select().from(scans).where(eq(scans.id, id)).limit(1);
     if (!row[0]) return Response.json({ error: "Тайлан олдсонгүй." }, { status: 404 });
-    return Response.json({ id: row[0].id, report: JSON.parse(row[0].report) });
-  } catch {
+    const report = JSON.parse(row[0].report);
+    // A saved compare lives in the same table and has its own route.
+    if (report?.kind === "compare") return Response.json({ error: "Тайлан олдсонгүй." }, { status: 404 });
+    return Response.json({ id: row[0].id, report });
+  } catch (error) {
+    console.error("scan report not read", { id, error: databaseReason(error) });
     return Response.json({ error: "Хадгалсан тайлангууд түр хугацаанд нээгдэхгүй байна." }, { status: 503 });
   }
 }

@@ -53,6 +53,20 @@ npx tsc --noEmit
 npm test
 ```
 
+Тайлан, харьцуулалт хадгалагдахын тулд локал D1-д хүснэгтүүдийг нэг удаа үүсгэнэ. Wrangler-ийн тохиргоо build-ээс гардаг тул эхлээд `D1_DATABASE_ID`-гүй build хийнэ:
+
+```bash
+npm run build
+npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_huge_grey_gargoyle.sql
+npx wrangler d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_past_psynapse.sql
+```
+
+Дараа нь `npm run dev` эдгээр хүснэгтийг ашиглана. Build хийсэн хувилбарыг ижил өгөгдөлтэй ажиллуулах бол (`npm run start`-д D1 байхгүй тул `/api/scan`, `/api/compare` 500 алдаа өгнө):
+
+```bash
+npx wrangler dev --config dist/server/wrangler.json --persist-to .wrangler/state
+```
+
 `npm test` нь production build үүсгээд SSR, intake extraction, URL boundary, persistence болон scanner registry-г шалгана. `npm run test:unit` нь build-гүйгээр зөвхөн эх сурвалжийн parser-уудыг шалгана.
 
 ## Deployment
