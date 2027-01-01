@@ -138,8 +138,8 @@ test("title: memory of a graphics card, a memory card or an option is not the pr
   assert.deepEqual(title("Acer laptop MX350 2GB 512GB SSD"), { storage: "512 GB" });
   assert.deepEqual(title("ASUS TUF i7-13620H RTX 4050 6GB 16GB 512GB"), { ram: "16 GB", storage: "512 GB", chip: "Core i7-13620H" });
   assert.deepEqual(title("ASUS TUF RTX 4050 16GB RAM 512GB SSD"), { ram: "16 GB", storage: "512 GB" });
-  assert.deepEqual(title("Samsung Galaxy A15 128GB microSD 1TB хүртэл"), { storage: "128 GB" });
-  assert.deepEqual(title("Lenovo laptop 8GB (up to 32GB) 512GB SSD"), { ram: "8 GB", storage: "512 GB" });
+  assert.deepEqual(title("Samsung Galaxy A15 128GB microSD 1TB хүртэл"), {}, "unknown words between two sizes");
+  assert.deepEqual(title("Lenovo laptop 8GB (up to 32GB) 512GB SSD"), { storage: "512 GB" }, "unknown words between the two");
   assert.deepEqual(title("AMD Radeon 610M, 8GB DDR5, 256GB SSD"), { ram: "8 GB", storage: "256 GB" });
 });
 
@@ -397,4 +397,118 @@ test("rare texts give the full value or nothing", () => {
   assert.deepEqual(shop({ display: "14-16 inch" }), {});
   assert.equal(chipName("Snapdragon 8 Elite (Gen 5)"), "Snapdragon 8 Elite Gen 5");
   assert.equal(chipName("Quad-core ARM Cortex A9"), null);
+});
+
+const NO_MEMORY = [undefined, undefined];
+
+test("memory: two drives or a multiplied size are never one value", () => {
+  const cases = {
+    "Lenovo Legion 5 16GB 2x512GB SSD": ["16 GB", undefined],
+    "HP Omen 16 i7-13700HX 16GB 2x512GB SSD RTX 4060": ["16 GB", undefined],
+    "ASUS ROG i7-13650HX 32GB 2*512GB SSD": ["32 GB", undefined],
+    "MSI Katana i7 16GB 512GB*2 SSD": ["16 GB", undefined],
+    "HP Omen i9-14900HX 64GB 2x1TB SSD": ["64 GB", undefined],
+    "HP Omen 16 i7-13700HX 32GB 2 х 512GB SSD": ["32 GB", undefined],
+    "Lenovo Legion 5 i7-13700HX 16GB RAM 1TB+1TB SSD": ["16 GB", undefined],
+    "Lenovo Legion 5 i7-13700HX 16GB 1TB SSD x2": ["16 GB", undefined],
+    "Lenovo Legion 5 i7-13700HX 1TB SSD 16GB RAM 1TB HDD": ["16 GB", undefined],
+    "Lenovo V15 8GB Soldered DDR4-3200, 8GB SO-DIMM DDR4-3200, 512GB SSD": [undefined, "512 GB"],
+    "Lenovo V15 i5-1235U 2x8GB 512GB SSD": [undefined, "512 GB"],
+  };
+  for (const [one, expected] of Object.entries(cases)) assert.deepEqual(memory(title(one)), expected, one);
+  for (const one of ["2x1TB SSD", "1TB + 1TB SSD", "512GB + 512GB SSD", "1TB x 2", "2 × 512GB"]) assert.deepEqual(shop({ storage: one }), {}, one);
+  for (const one of ["8GB (2 ширхэг)", "8GB 2ш", "2pcs 8GB", "8GB Soldered, 8GB SO-DIMM"]) assert.deepEqual(shop({ ram: one }), {}, one);
+  assert.equal(text("Memory: 8GB Soldered DDR4-3200, 8GB SO-DIMM DDR4-3200\nStorage: 512GB SSD").ram, undefined);
+  // The parts count up to the size beside them.
+  assert.deepEqual(shop({ ram: "32GB DDR5 (2x16GB)" }), { ram: "32 GB" });
+  assert.deepEqual(shop({ storage: "1TB SSD (2x512GB)" }), { storage: "1 TB" });
+  assert.deepEqual(shop({ ram: "32GB (2x8GB)" }), {}, "the parts do not count up");
+  assert.deepEqual(title("iPhone 15 128GB х 3 төлөлт"), { storage: "128 GB" }, "three payments");
+});
+
+test("memory: an unknown word beside or between the sizes gives no value", () => {
+  for (const one of [
+    "Samsung Galaxy Tab A9 64GB memory card 1TB",
+    "Samsung Galaxy Tab A9 64GB, санах ойн карт 1TB",
+    "Samsung Galaxy Tab A9 64GB (TF card 1TB)",
+    "Samsung Galaxy Tab A9 64GB 1TB microSDXC",
+    "Samsung Galaxy Tab A9 64GB + 1TB",
+    "Lenovo Tab M10 32GB (512GB memory card)",
+    "Samsung Galaxy Tab A9 8GB 128GB flash",
+    "Samsung Galaxy Tab A9 8GB zzz 128GB",
+    "Samsung Galaxy Tab A9 + memory card 64GB",
+    "Samsung Galaxy Tab A9 64GB cloud",
+    "iPhone 15 200GB iCloud 2TB OneDrive",
+  ]) assert.deepEqual(memory(title(one)), NO_MEMORY, one);
+  for (const one of ["Санах ой: 64GB (1TB memory card)", "Санах ой: 64GB, санах ойн карт 1TB", "Memory: 64GB, microSDXC 1TB"]) assert.deepEqual(memory(text(one)), NO_MEMORY, one);
+  for (const one of ["64GB (1TB memory card)", "64GB, zzz 1TB"]) assert.deepEqual(shop({ storage: one }), { storage: "64 GB" }, one);
+  assert.deepEqual(memory(title("Samsung Galaxy Tab A9 4GB RAM 64GB ROM 1TB microSD")), ["4 GB", "64 GB"]);
+  // The words that real titles have there.
+  assert.deepEqual(memory(title("Samsung Galaxy S25 12GB 256GB Navy")), ["12 GB", "256 GB"]);
+  assert.deepEqual(memory(title("Lenovo ThinkPad P16 i9-13980HX 64GB 1TB")), ["64 GB", "1 TB"]);
+  assert.deepEqual(memory(title("iPhone 15 Pro-Max 256GB")), [undefined, "256 GB"]);
+});
+
+test("memory: DDR before a size that is too big for it says nothing", () => {
+  for (const one of ["Laptop i5 DDR4 128GB", "Laptop Celeron DDR4 64GB", "Lenovo 8 DDR4 128GB", "Lenovo RAM: 8 DDR4 128GB"]) assert.equal(title(one).ram, undefined, one);
+  assert.deepEqual(memory(title("Lenovo 8GB RAM DDR4 128GB")), ["8 GB", "128 GB"]);
+  assert.deepEqual(memory(title("Laptop i5 DDR4 8GB SSD 256GB")), ["8 GB", "256 GB"]);
+});
+
+test("memory: a size after a graphics card is RAM only with its own word", () => {
+  for (const one of ["HP Omen RTX 4070: 8GB 1TB", "HP Omen RTX 4070 | 8GB | 1TB", "ASUS RTX 4070 график карт 8GB 1TB SSD", "ASUS видео карт 8GB 1TB SSD", "Nvidia 4050 6GB 512GB SSD", "Dell Nvidia T600 4GB, 512GB SSD", "Lenovo VGA 4GB 512GB SSD", "RTX 4050 Laptop Graphics Card with 6GB 512GB"]) assert.equal(title(one).ram, undefined, one);
+  assert.equal(title("HP Omen RTX 4070: 16GB RAM 1TB").ram, "16 GB");
+});
+
+test("memory: impossible sizes in a shop field give no value", () => {
+  for (const one of ["512GB", "1TB", "256GB"]) assert.deepEqual(shop({ ram: one }), {}, one);
+  assert.deepEqual(shop({ ram: "256GB", storage: "8GB" }), {}, "swapped fields");
+});
+
+test("chip: an old or 12-inch MacBook has no Apple M chip", () => {
+  for (const one of ["Apple MacBook 12 2017 m3 8GB/256GB", "Macbook 12 m3 1.2GHz 8GB 256GB", "MacBook 12 m5 512GB", "MacBook 2016 m3 256GB", "MacBook 12-inch m3"]) assert.equal(title(one).chip, undefined, one);
+  assert.equal(shop({ processor: "m3 1.2GHz" }, "MacBook 12 2017").chip, undefined);
+  assert.equal(title("MacBook Air 13 2020 M1 8GB 256GB").chip, "M1");
+});
+
+test("an incomplete region list is no region", () => {
+  for (const one of ["USA, China", "USA & China", "USA and Korea", "USA China", "USA,KR"]) assert.equal(chipName(`Snapdragon 8 Gen 1 (4 nm) - ${one} / Exynos 2200 (4 nm) - Europe`), null, one);
+  assert.equal(chipName("Snapdragon 8 Gen 1 (USA,KR) / Exynos 2200 (Europe)"), null);
+});
+
+test("a range of sizes is not one screen", () => {
+  for (const one of ["14 - 16 inch", "7-8 inch", "14.2-16.2 inch", "14 – 16 инч"]) assert.deepEqual(shop({ display: one }), {}, one);
+  assert.equal(title("MacBook 14.2-16.2 inch").screen, undefined);
+  assert.equal(title("iPhone 15 - 6.1 inch").screen, '6.1"');
+  assert.equal(title('HP laptop 15-15.6" i5').screen, '15.6"');
+  assert.equal(title("Lenovo IdeaPad Slim 3 - 15.6 inch").screen, '15.6"');
+});
+
+test("a part for a device gets no specs, a used device with its battery state does", () => {
+  for (const one of ["MacBook Air 13 M1 дэлгэц", "MacBook Air 13 M1 LCD", "MacBook Pro 14 M3 motherboard 16GB", "Notebook fan 15.6 inch"]) assert.deepEqual(title(one), {}, one);
+  assert.equal(title("Lenovo laptop i5 15.6 инч дэлгэц").screen, '15.6"');
+  assert.deepEqual(title("iPhone 13 128GB battery 89%"), { storage: "128 GB" });
+  assert.deepEqual(title("iPhone 12 батарей 85% 128GB"), { storage: "128 GB" });
+});
+
+test("memory: wordings found by attacking the rule", () => {
+  const cases = {
+    "Lenovo ThinkPad E15 i7 up to 32GB RAM 512GB SSD": [undefined, "512 GB"],
+    "Laptop i7 RAM 8GB + 8GB SSD 512GB": [undefined, "512 GB"],
+    "Laptop i7 RAM 8GB + 16GB SSD 512GB": [undefined, "512 GB"],
+    "Laptop i7 16GB SSD 512GB": ["16 GB", "512 GB"],
+    "Laptop i7 RAM16GB/SSD512GB": ["16 GB", "512 GB"],
+    "Laptop i7 32GB DDR5 RAM 1TB Gen4 SSD": ["32 GB", "1 TB"],
+    "MacBook Pro 14 M4 Max 128GB": NO_MEMORY,
+    "MacBook Pro M1 16/512GB": [undefined, "512 GB"],
+    "Samsung Galaxy Tab A9 microSD V30 128GB": NO_MEMORY,
+    "Samsung Galaxy A55, USB 3.2 128GB": NO_MEMORY,
+    "iPhone 15 + Samsung T7 1TB": NO_MEMORY,
+    "Blackview Tab 8 16GB (8GB+8GB) 256GB": NO_MEMORY,
+    "iPad Air 11 M3 Wi-Fi + Cellular 128GB": [undefined, "128 GB"],
+  };
+  for (const [one, expected] of Object.entries(cases)) assert.deepEqual(memory(title(one)), expected, one);
+  assert.deepEqual(shop({ storage: "1TB SSD (сонголтоор)" }), {});
+  assert.deepEqual(text("SSD: 512GB\nHDD: 1TB"), {}, "two drives");
+  assert.deepEqual(shop({ display: "6.1 - 6.7 inch" }), {});
 });
