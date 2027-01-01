@@ -169,7 +169,7 @@ const MODELS: readonly IpadModel[] = [
 const WORDS = new Set(
   [
     "apple ipad air pro mini tablet таблет wifi wi fi cellular wf cl lte sim esim gps",
-    "inch инч gen generation үе chip bionic чип чиптэй retina liquid display oled tandem ram rom ssd gb tb touch id face usb c",
+    "inch инч gen generation үе chip bionic чип чиптэй retina tandem ram rom ssd gb tb usb c",
     "new шинэ brand original оригинал sealed used хуучин",
     "black white silver space sky gray grey gold rose pink blue purple green yellow starlight midnight red",
     "хар цагаан саарал мөнгөлөг мөнгөн алтлаг алтан ягаан цэнхэр хөх ногоон шар улаан нил сансрын",
@@ -186,7 +186,9 @@ const PAIR_RE = /(?<![a-zа-яөүё\d]|\d[.,])(1|2|3|4|6|8|12|16)\s{0,2}(?:gb)?
 /** "4 RAM", "RAM 8": the number next to "RAM" is memory, never a generation. */
 const RAM_RE = /(?<![a-zа-яөүё\d]|\d[.,])(\d{1,2})\s{0,3}(?:gb)?\s{0,2}ram(?![a-z])|(?<![a-z])ram\s{0,2}[:-]?\s{0,2}(\d{1,2})(?![a-zа-яөүё\d]|[.,]\d)/g;
 const MEMORY_RE = /(?<![a-zа-яөүё\d]|\d[.,])(?:(\d{1,4})\s{0,3}(gb|tb)|(16|32|64|128|256|512|1024)g?(?![a-zа-яөүё\d]|[.,]\d))/g;
-const PRICE_RE = /(?<!\d)\d{1,3}(?:([.,'])\d{3}(?:\1\d{3}){0,2}|\s\d{3}\s\d{3})(?!\d)(?:\s{0,2}(?:төг(?:рөг)?|mnt))?|(?<![a-z\d])(?:\d{1,4}(?:[.,]\d{1,3})?\s{0,2}-\s{0,2})?\d{1,8}(?:[.,]\d{1,3})?\s{0,2}(?:₮|\$|mnt|төг(?:рөг)?|сая|мян(?:га)?|k(?![a-z])|m(?![a-z\d]))/g;
+const PRICE_RE = /(?<!\d|\d[.,])\d{1,3}(?:([.,'])\d{3}(?:\1\d{3}){0,2}|\s\d{3}\s\d{3})(?!\d)(?:\s{0,2}(?:төг(?:рөг)?|mnt))?|(?<![a-z\d]|\d[.,])\d{1,8}(?:[.,]\d{1,3})?\s{0,2}(?:₮|\$|mnt|төг(?:рөг)?|сая|мян(?:га)?|k(?![a-z])|m(?![a-z\d]))/g;
+/** "5-6 сая", "9 - 650k": the first number can be a price or the generation. */
+const PRICE_RANGE_RE = /\d\s{0,2}-\s{0,2}\d{1,4}(?:[.,]\d{1,2})?\s{0,2}(?:₮|\$|mnt|төг|сая|мян|k(?![a-z])|m(?![a-z\d]))/;
 const INCH_RE = /(?<![a-zа-яөүё\d]|\d[.,])(\d{1,2}(?:[.,]\d{1,2})?)(?:\s{0,2}-?\s{0,2}(?:"|inch|инч)|-?in(?![a-z]))/g;
 const DECIMAL_RE = /(?<![a-zа-яөүё\d]|\d[.,])(\d{1,2}[.,]\d{1,2})(?![\d]|[.,]\d)/g;
 const CHIP_RE = /(?<![a-zа-яөүё\d])(m\d{1,2}|a\d{1,2}[xz]?)(?=chip|gen|bionic|[^a-z\d]|$)/g;
@@ -200,6 +202,8 @@ const NOISE_RES = [
 /** Runs after the sizes and numbers are out, so "Wi-Fi 5th gen" keeps its 5. */
 const VERSION_RE = /(?:wi\s?-?\s?fi|bluetooth|(?<![a-z])(?:bt|usb|usb-c|ios|ipados|thunderbolt))\s{0,2}v?\d{1,2}(?:[.,]\d{1,2}){0,2}[ex]?(?![a-zа-яөүё\d])/g;
 const NUMBER_RE = /(?<![a-zа-яөүё\d]|\d[.,])(\d{1,2})\s{0,2}-?\s{0,2}(?:(?:st|nd|rd|th)(?![a-z])(?:\s{0,2}-?\s{0,2}gen(?:eration)?)?|gen(?:eration)?(?![a-z])|(?:(?:р|дугаар|дүгээр|дахь|дэх)\s{0,2})?үе)|(?<![a-z])gen(?:eration)?\.?\s{0,2}-?\s{0,2}(\d{1,2})(?!\d|[.,]\d)/g;
+/** "iPad 5+" is no model. */
+const PLUS_RE = /\d\s?\+/;
 const BARE_RE = /(?<![a-zа-яөүё\d]|\d[.,])(\d{1,2})(?![a-zа-яөүё\d]|[.,]\d)/g;
 /** The number right after the name: "iPad 9", "iPad Air (5)", "mini-6". */
 const NAME_BEFORE_RE = /(?:ipad|air|pro|mini)\s{0,3}[(-]?\s{0,2}$/;
@@ -250,6 +254,8 @@ function readClaims(title: string): Claims {
     });
   };
 
+  // A percent is a discount or a battery. Both say nothing about the model.
+  if (text.includes("%") || PRICE_RANGE_RE.test(text)) claims.unexplained = true;
   take(PRICE_RE);
   take(PAIR_RE, (ram) => claims.memory.push(Number(ram)));
   take(RAM_RE, (before, after) => claims.memory.push(Number(before ?? after)));
@@ -265,6 +271,7 @@ function readClaims(title: string): Claims {
   const families = new Set(text.match(/(?<![a-z])(?:air|pro|mini)(?![a-z])/g));
   if (families.size < 2) claims.family = ([...families][0] as Family | undefined) ?? "base";
   const large = claims.family === "air" || claims.family === "pro";
+  if (PLUS_RE.test(text)) claims.unexplained = true;
   for (const found of text.matchAll(BARE_RE)) {
     const value = Number(found[1]);
     if (large && (value === 11 || value === 13)) claims.sizes.push(value);
@@ -292,6 +299,9 @@ function match(title: string): IpadModel | null {
   if (!claims.family || claims.unexplained) return null;
   // Apple numbers the 11" and the 12.9" Pro apart, others number the whole line: a number without a size is not clear.
   if (claims.family === "pro" && claims.numbers.length && !claims.sizes.length) return null;
+  // Many sellers leave out "Pro" or "Air": an 11" iPad is the basic one only when something else says so too.
+  const proof = claims.chips.length + claims.numbers.length + claims.years.length;
+  if (claims.family === "base" && claims.sizes.includes(11) && !proof) return null;
   const fitting = MODELS.filter(
     (model) =>
       model.family === claims.family &&

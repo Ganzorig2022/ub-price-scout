@@ -389,3 +389,46 @@ test("match: parts and accessories in other wordings give null", () => {
     assert.notEqual(id(known), null, known);
   }
 });
+
+test("match: a price next to a screen size never leaves a false generation", () => {
+  for (const title of [
+    "iPad 10.2 650 000₮",
+    "iPad 10.2 650 000₮ 64GB",
+    "Шинэ iPad 10.2 890 000 төг",
+    "iPad 9.7 350 000₮",
+    "iPad 9.7 128 350 000₮",
+    "iPad 10.2 - 650,000₮",
+    "iPad 10.2 - 650k",
+    "iPad mini 8.3 950 000₮",
+    "iPad mini 7.9 350 000₮",
+  ]) assert.equal(matchModel(title), null, title);
+  for (const [title, id] of [
+    ["iPad Air 5 1 290 000₮", "ipad-air-5"],
+    ["iPad 9 - 650,000₮", "ipad-9"],
+    ["iPad 9 - 650000₮", "ipad-9"],
+  ]) assert.equal(matchModel(title)?.id, id, title);
+});
+
+test("match: a percent, a plus or a price range is not a generation", () => {
+  for (const title of [
+    "iPad 10%",
+    "iPad -10% 64GB",
+    "iPad Air -5%",
+    "iPad mini -5% 64GB",
+    "iPad 5+",
+    "iPad Air 5-6 сая",
+    "iPad 9 - 650,000₮ 10 gen 950,000₮",
+    "iPad Air 4 - 900k, Air 5 1.2сая",
+  ]) assert.equal(matchModel(title), null, title);
+});
+
+test("match: screen and touch parts give null in English too", () => {
+  for (const title of ["iPad 9 display", "iPad 9 touch black original", "iPad 9 Touch ID", "Display iPad Air 4", "iPad Air 4 OLED"]) {
+    assert.equal(matchModel(title), null, title);
+  }
+});
+
+test('match: "11 inch" with no Pro, Air or other proof is not surely the basic iPad', () => {
+  for (const title of ["iPad 11 inch 256GB", "iPad 11 инч 128GB"]) assert.equal(matchModel(title), null, title);
+  for (const title of ["iPad 11 inch A16 128GB", "iPad 11th gen 11 inch 128GB", "iPad 11 inch 2025"]) assert.equal(matchModel(title)?.id, "ipad-a16", title);
+});
