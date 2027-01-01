@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { CompareOffer, CompareSpec } from "../../lib/compare";
 import { httpsUrl, isDifferent, nameNotes, offersInOrder, ulaanbaatarTime, unbroken, type ViewProduct } from "../../lib/compare-view";
-import { osState, type DeviceDetails, type DeviceGroup, type FactKey } from "../../lib/spec-lists/details";
+import { columnInches, osState, type DeviceDetails, type DeviceGroup, type FactKey } from "../../lib/spec-lists/details";
 import type { SpecKey } from "../../lib/specs";
 import { DEVICE_COLOR, DeviceDrawing } from "./device-drawing";
 import { dot, surface } from "./styles";
@@ -42,7 +42,11 @@ const GROUP_ROWS: Partial<Record<DeviceGroup, readonly OwnKey[]>> = {
   ipad: ["released", "screen-type", "resolution", "port", "unlock", "pencil", "os"],
 };
 
-const ownText = ({ facts, os }: DeviceDetails, key: OwnKey) => (key === "os" ? os.version : facts[key]);
+/** Only for the rows of its own group: the iOS of an iPhone is no answer in the iPadOS row. */
+const ownText = ({ group, facts, os }: DeviceDetails, key: OwnKey) => {
+  if (!GROUP_ROWS[group]?.includes(key)) return undefined;
+  return key === "os" ? os.version : facts[key];
+};
 
 const OS_STATE = {
   newest: { badge: "bg-primary-soft text-primary", text: () => "Хамгийн шинэ" },
@@ -210,8 +214,8 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
   const wide = products.length > 2;
   const columns = columnsStyle(products.length);
   const notes = nameNotes(products);
-  const hasDevice = products.some(({ device }) => device);
-  const ownRows = new Set(products.flatMap(({ device }) => (device && GROUP_ROWS[device.group]) ?? []));
+  const devices = products.flatMap(({ device }) => device ?? []);
+  const ownRows = new Set(devices.flatMap(({ group }) => GROUP_ROWS[group] ?? []));
 
   /** The label is a line of its own over the full width, and stays in view when the table goes sideways. */
   const row = (key: string, label: string, cell: (product: ViewProduct) => ReactNode, { different = false, padded = true } = {}) => (
@@ -278,10 +282,10 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
           <caption className="sr-only">Барааны үнэ, дэлгүүр, үзүүлэлтийн харьцуулалт</caption>
           <thead>
             {/* Inside the table, so that a swipe on a drawing moves the table. Readers get the size from its row. */}
-            {hasDevice && (
+            {devices.length > 0 && (
               <tr aria-hidden="true" data-slot="compare-drawings">
                 {products.map(({ device }, index) => (
-                  <td className="border-b border-l border-border bg-muted px-3 py-4 align-bottom first:border-l-0" key={index}>{device && <DeviceDrawing device={device} />}</td>
+                  <td className="border-b border-l border-border bg-muted px-3 py-4 align-bottom first:border-l-0" key={index}>{device && <DeviceDrawing column={columnInches(devices)} device={device} />}</td>
                 ))}
               </tr>
             )}
