@@ -2,12 +2,13 @@ import { isAccessory } from "../accessories.ts";
 import { galaxySList } from "./galaxy-s.ts";
 import { ipadList } from "./ipad.ts";
 import { iphoneList } from "./iphone.ts";
+import { macbookList } from "./macbook.ts";
 import type { SpecList, SpecModel } from "./types.ts";
 
 export type { ChipSpec, MemoryRange, SpecList, SpecModel, SpecSource } from "./types.ts";
 
 /** A new product group is added here. */
-const LISTS: readonly SpecList[] = [ipadList, iphoneList, galaxySList];
+const LISTS: readonly SpecList[] = [ipadList, iphoneList, galaxySList, macbookList];
 
 /** No shop title is longer. A longer text is a description, which can name several models. */
 const MAX_TITLE = 400;
