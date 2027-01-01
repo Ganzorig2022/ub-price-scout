@@ -1,0 +1,1043 @@
+[
+ {
+  "id": "macbook-air-13-m1",
+  "name": "MacBook Air 13 M1",
+  "year": 2020,
+  "screen": "13.3\"",
+  "marketed": "13\"",
+  "chips": [
+   {
+    "value": "M1"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111883",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": "128 GB is on Apple's page and in Wikipedia; Wikipedia ties the 256 GB model to Education/emerging markets for late sales. Product name carries no size."
+ },
+ {
+  "id": "macbook-air-13-m2",
+  "name": "MacBook Air 13 M2",
+  "year": 2022,
+  "screen": "13.6\"",
+  "marketed": "13\"",
+  "chips": [
+   {
+    "value": "M2"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB",
+   "24 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111867",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": "8 GB is the original configuration, 16 GB the later base."
+ },
+ {
+  "id": "macbook-air-15-m2",
+  "name": "MacBook Air 15 M2",
+  "year": 2023,
+  "screen": "15.3\"",
+  "marketed": "15\"",
+  "chips": [
+   {
+    "value": "M2"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB",
+   "24 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111346",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": "8 GB is the original configuration, 16 GB the later base."
+ },
+ {
+  "id": "macbook-air-13-m3",
+  "name": "MacBook Air 13 M3",
+  "year": 2024,
+  "screen": "13.6\"",
+  "marketed": "13\"",
+  "chips": [
+   {
+    "value": "M3"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB",
+   "24 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/118551",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": "8 GB is the original configuration, 16 GB the later base."
+ },
+ {
+  "id": "macbook-air-15-m3",
+  "name": "MacBook Air 15 M3",
+  "year": 2024,
+  "screen": "15.3\"",
+  "marketed": "15\"",
+  "chips": [
+   {
+    "value": "M3"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB",
+   "24 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/118552",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": "8 GB is the original configuration, 16 GB the later base."
+ },
+ {
+  "id": "macbook-air-13-m4",
+  "name": "MacBook Air 13 M4",
+  "year": 2025,
+  "screen": "13.6\"",
+  "marketed": "13\"",
+  "chips": [
+   {
+    "value": "M4"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "24 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/122209",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-air-15-m4",
+  "name": "MacBook Air 15 M4",
+  "year": 2025,
+  "screen": "15.3\"",
+  "marketed": "15\"",
+  "chips": [
+   {
+    "value": "M4"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "24 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/122210",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-air-13-m5",
+  "name": "MacBook Air 13 M5",
+  "year": 2026,
+  "screen": "13.6\"",
+  "marketed": "13\"",
+  "chips": [
+   {
+    "value": "M5"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "24 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126320",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-air-15-m5",
+  "name": "MacBook Air 15 M5",
+  "year": 2026,
+  "screen": "15.3\"",
+  "marketed": "15\"",
+  "chips": [
+   {
+    "value": "M5"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "24 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126321",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-13-m1",
+  "name": "MacBook Pro 13 M1",
+  "year": 2020,
+  "screen": "13.3\"",
+  "marketed": "13\"",
+  "chips": [
+   {
+    "value": "M1"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111893",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-13-m2",
+  "name": "MacBook Pro 13 M2",
+  "year": 2022,
+  "screen": "13.3\"",
+  "marketed": "13\"",
+  "chips": [
+   {
+    "value": "M2"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB",
+   "24 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111869",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m1-pro",
+  "name": "MacBook Pro 14 M1 Pro",
+  "year": 2021,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M1 Pro"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111902",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m1-max",
+  "name": "MacBook Pro 14 M1 Max",
+  "year": 2021,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M1 Max"
+   }
+  ],
+  "ram": [
+   "32 GB",
+   "64 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111902",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "512 GB: Apple lists 512 GB base without a chip limit; Wikipedia says 14-inch M1 Max storage starts 'From 512 GB'."
+ },
+ {
+  "id": "macbook-pro-16-m1-pro",
+  "name": "MacBook Pro 16 M1 Pro",
+  "year": 2021,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M1 Pro"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111901",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-16-m1-max",
+  "name": "MacBook Pro 16 M1 Max",
+  "year": 2021,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M1 Max"
+   }
+  ],
+  "ram": [
+   "32 GB",
+   "64 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111901",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "Apple's M1 Max storage block starts at 1 TB; Wikipedia's table has a '1 TB (From 512 GB)' cell that belongs to the 14-inch column."
+ },
+ {
+  "id": "macbook-pro-14-m2-pro",
+  "name": "MacBook Pro 14 M2 Pro",
+  "year": 2023,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M2 Pro"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111340",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m2-max",
+  "name": "MacBook Pro 14 M2 Max",
+  "year": 2023,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M2 Max"
+   }
+  ],
+  "ram": [
+   "32 GB",
+   "64 GB",
+   "96 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111340",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-16-m2-pro",
+  "name": "MacBook Pro 16 M2 Pro",
+  "year": 2023,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M2 Pro"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111838",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-16-m2-max",
+  "name": "MacBook Pro 16 M2 Max",
+  "year": 2023,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M2 Max"
+   }
+  ],
+  "ram": [
+   "32 GB",
+   "64 GB",
+   "96 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111838",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m3",
+  "name": "MacBook Pro 14 M3",
+  "year": 2023,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M3"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "16 GB",
+   "24 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/117735",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m3-pro",
+  "name": "MacBook Pro 14 M3 Pro",
+  "year": 2023,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M3 Pro"
+   }
+  ],
+  "ram": [
+   "18 GB",
+   "36 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/117736",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "Apple's Pro storage column says '8TB (M3 Max only)'."
+ },
+ {
+  "id": "macbook-pro-14-m3-max",
+  "name": "MacBook Pro 14 M3 Max",
+  "year": 2023,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M3 Max"
+   }
+  ],
+  "ram": [
+   "36 GB",
+   "48 GB",
+   "64 GB",
+   "96 GB",
+   "128 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/117736",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-16-m3-pro",
+  "name": "MacBook Pro 16 M3 Pro",
+  "year": 2023,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M3 Pro"
+   }
+  ],
+  "ram": [
+   "18 GB",
+   "36 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/117737",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "Apple's Pro storage column says '8TB (M3 Max only)'."
+ },
+ {
+  "id": "macbook-pro-16-m3-max",
+  "name": "MacBook Pro 16 M3 Max",
+  "year": 2023,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M3 Max"
+   }
+  ],
+  "ram": [
+   "36 GB",
+   "48 GB",
+   "64 GB",
+   "96 GB",
+   "128 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/117737",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m4",
+  "name": "MacBook Pro 14 M4",
+  "year": 2024,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M4"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "24 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121552",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m4-pro",
+  "name": "MacBook Pro 14 M4 Pro",
+  "year": 2024,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M4 Pro"
+   }
+  ],
+  "ram": [
+   "24 GB",
+   "48 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121553",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m4-max",
+  "name": "MacBook Pro 14 M4 Max",
+  "year": 2024,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M4 Max"
+   }
+  ],
+  "ram": [
+   "36 GB",
+   "48 GB",
+   "64 GB",
+   "128 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121553",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-16-m4-pro",
+  "name": "MacBook Pro 16 M4 Pro",
+  "year": 2024,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M4 Pro"
+   }
+  ],
+  "ram": [
+   "24 GB",
+   "48 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121554",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-16-m4-max",
+  "name": "MacBook Pro 16 M4 Max",
+  "year": 2024,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M4 Max"
+   }
+  ],
+  "ram": [
+   "36 GB",
+   "48 GB",
+   "64 GB",
+   "128 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB",
+   "8 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121554",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m5",
+  "name": "MacBook Pro 14 M5",
+  "year": 2025,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M5"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "24 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "512 GB",
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/125405",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-pro-14-m5-pro",
+  "name": "MacBook Pro 14 M5 Pro",
+  "year": 2026,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M5 Pro"
+   }
+  ],
+  "ram": [
+   "24 GB",
+   "48 GB",
+   "64 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126318",
+   "https://support.apple.com/en-us/148301",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "Merges the March 2026 model and the Nov 2026 PROLED XDR model (same size and chip)."
+ },
+ {
+  "id": "macbook-pro-14-m5-max",
+  "name": "MacBook Pro 14 M5 Max",
+  "year": 2026,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M5 Max"
+   }
+  ],
+  "ram": [
+   "36 GB",
+   "48 GB",
+   "64 GB",
+   "128 GB"
+  ],
+  "storageSizes": [
+   "2 TB",
+   "4 TB",
+   "8 TB",
+   "16 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126318",
+   "https://support.apple.com/en-us/148301",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "Merges the March 2026 model and the Nov 2026 PROLED XDR model (same size and chip). 16 TB is PROLED XDR only; standard model stops at 8 TB."
+ },
+ {
+  "id": "macbook-pro-16-m5-pro",
+  "name": "MacBook Pro 16 M5 Pro",
+  "year": 2026,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M5 Pro"
+   }
+  ],
+  "ram": [
+   "24 GB",
+   "48 GB",
+   "64 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126319",
+   "https://support.apple.com/en-us/148302",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "Merges the March 2026 model and the Nov 2026 PROLED XDR model (same size and chip). Screen: 16.2 on the standard model, 16.3 on the PROLED XDR model (Apple and Wikipedia)."
+ },
+ {
+  "id": "macbook-pro-16-m5-max",
+  "name": "MacBook Pro 16 M5 Max",
+  "year": 2026,
+  "screen": "16.2\"",
+  "marketed": "16\"",
+  "chips": [
+   {
+    "value": "M5 Max"
+   }
+  ],
+  "ram": [
+   "36 GB",
+   "48 GB",
+   "64 GB",
+   "128 GB"
+  ],
+  "storageSizes": [
+   "2 TB",
+   "4 TB",
+   "8 TB",
+   "16 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126319",
+   "https://support.apple.com/en-us/148302",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": "Merges the March 2026 model and the Nov 2026 PROLED XDR model (same size and chip). 16 TB is PROLED XDR only; standard model stops at 8 TB. Screen: 16.2 on the standard model, 16.3 on the PROLED XDR model (Apple and Wikipedia)."
+ },
+ {
+  "id": "macbook-pro-14-m6",
+  "name": "MacBook Pro 14 M6",
+  "year": 2026,
+  "screen": "14.2\"",
+  "marketed": "14\"",
+  "chips": [
+   {
+    "value": "M6"
+   }
+  ],
+  "ram": [
+   "16 GB",
+   "24 GB",
+   "32 GB"
+  ],
+  "storageSizes": [
+   "1 TB",
+   "2 TB",
+   "4 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/148300",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)"
+  ],
+  "note": ""
+ },
+ {
+  "id": "macbook-neo-a18-pro",
+  "name": "MacBook Neo",
+  "year": 2026,
+  "screen": "13.0\"",
+  "marketed": null,
+  "chips": [
+   {
+    "value": "A18 Pro"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126322",
+   "https://en.wikipedia.org/wiki/MacBook_Neo"
+  ],
+  "note": "Product name has no size, so marketed is null; Apple states a 13.0-inch display."
+ }
+]

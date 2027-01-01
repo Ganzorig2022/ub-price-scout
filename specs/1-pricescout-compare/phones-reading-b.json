@@ -1,0 +1,1562 @@
+[
+ {
+  "id": "iphone-12-mini",
+  "name": "iPhone 12 mini",
+  "year": 2020,
+  "screen": "5.42\"",
+  "marketed": "5.4\"",
+  "chips": [
+   {
+    "value": "A14"
+   }
+  ],
+  "ram": [
+   "4 GB"
+  ],
+  "storageSizes": [
+   "64 GB",
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111877",
+   "https://en.wikipedia.org/wiki/IPhone_12",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-12",
+  "name": "iPhone 12",
+  "year": 2020,
+  "screen": "6.06\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A14"
+   }
+  ],
+  "ram": [
+   "4 GB"
+  ],
+  "storageSizes": [
+   "64 GB",
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111876",
+   "https://en.wikipedia.org/wiki/IPhone_12",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-12-pro",
+  "name": "iPhone 12 Pro",
+  "year": 2020,
+  "screen": "6.06\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A14"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111875",
+   "https://en.wikipedia.org/wiki/IPhone_12_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-12-pro-max",
+  "name": "iPhone 12 Pro Max",
+  "year": 2020,
+  "screen": "6.68\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "A14"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111874",
+   "https://en.wikipedia.org/wiki/IPhone_12_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-13-mini",
+  "name": "iPhone 13 mini",
+  "year": 2021,
+  "screen": "5.42\"",
+  "marketed": "5.4\"",
+  "chips": [
+   {
+    "value": "A15"
+   }
+  ],
+  "ram": [
+   "4 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111873",
+   "https://en.wikipedia.org/wiki/IPhone_13",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-13",
+  "name": "iPhone 13",
+  "year": 2021,
+  "screen": "6.06\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A15"
+   }
+  ],
+  "ram": [
+   "4 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111872",
+   "https://en.wikipedia.org/wiki/IPhone_13",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-13-pro",
+  "name": "iPhone 13 Pro",
+  "year": 2021,
+  "screen": "6.06\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A15"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111871",
+   "https://en.wikipedia.org/wiki/IPhone_13_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-13-pro-max",
+  "name": "iPhone 13 Pro Max",
+  "year": 2021,
+  "screen": "6.68\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "A15"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111870",
+   "https://en.wikipedia.org/wiki/IPhone_13_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-se-2022",
+  "name": "iPhone SE (2022)",
+  "year": 2022,
+  "screen": "4.7\"",
+  "marketed": "4.7\"",
+  "chips": [
+   {
+    "value": "A15"
+   }
+  ],
+  "ram": [
+   "4 GB"
+  ],
+  "storageSizes": [
+   "64 GB",
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111866",
+   "https://en.wikipedia.org/wiki/IPhone_SE_(3rd_generation)",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": "Apple's page gives only 4.7 in; no more precise diagonal."
+ },
+ {
+  "id": "iphone-14",
+  "name": "iPhone 14",
+  "year": 2022,
+  "screen": "6.06\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A15"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111850",
+   "https://en.wikipedia.org/wiki/IPhone_14",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-14-plus",
+  "name": "iPhone 14 Plus",
+  "year": 2022,
+  "screen": "6.68\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "A15"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111854",
+   "https://en.wikipedia.org/wiki/IPhone_14",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-14-pro",
+  "name": "iPhone 14 Pro",
+  "year": 2022,
+  "screen": "6.12\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A16"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111849",
+   "https://en.wikipedia.org/wiki/IPhone_14_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-14-pro-max",
+  "name": "iPhone 14 Pro Max",
+  "year": 2022,
+  "screen": "6.69\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "A16"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111846",
+   "https://en.wikipedia.org/wiki/IPhone_14_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-15",
+  "name": "iPhone 15",
+  "year": 2023,
+  "screen": "6.12\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A16"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111831",
+   "https://en.wikipedia.org/wiki/IPhone_15",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-15-plus",
+  "name": "iPhone 15 Plus",
+  "year": 2023,
+  "screen": "6.69\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "A16"
+   }
+  ],
+  "ram": [
+   "6 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111830",
+   "https://en.wikipedia.org/wiki/IPhone_15",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-15-pro",
+  "name": "iPhone 15 Pro",
+  "year": 2023,
+  "screen": "6.12\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A17 Pro"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111829",
+   "https://en.wikipedia.org/wiki/IPhone_15_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-15-pro-max",
+  "name": "iPhone 15 Pro Max",
+  "year": 2023,
+  "screen": "6.69\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "A17 Pro"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/111828",
+   "https://en.wikipedia.org/wiki/IPhone_15_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-16",
+  "name": "iPhone 16",
+  "year": 2024,
+  "screen": "6.12\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A18"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121029",
+   "https://en.wikipedia.org/wiki/IPhone_16",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-16-plus",
+  "name": "iPhone 16 Plus",
+  "year": 2024,
+  "screen": "6.69\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "A18"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121030",
+   "https://en.wikipedia.org/wiki/IPhone_16",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-16-pro",
+  "name": "iPhone 16 Pro",
+  "year": 2024,
+  "screen": "6.27\"",
+  "marketed": "6.3\"",
+  "chips": [
+   {
+    "value": "A18 Pro"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121031",
+   "https://en.wikipedia.org/wiki/IPhone_16_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-16-pro-max",
+  "name": "iPhone 16 Pro Max",
+  "year": 2024,
+  "screen": "6.86\"",
+  "marketed": "6.9\"",
+  "chips": [
+   {
+    "value": "A18 Pro"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/121032",
+   "https://en.wikipedia.org/wiki/IPhone_16_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-16e",
+  "name": "iPhone 16e",
+  "year": 2025,
+  "screen": "6.06\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A18"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/122208",
+   "https://en.wikipedia.org/wiki/IPhone_16e",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-17",
+  "name": "iPhone 17",
+  "year": 2025,
+  "screen": "6.27\"",
+  "marketed": "6.3\"",
+  "chips": [
+   {
+    "value": "A19"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/125089",
+   "https://en.wikipedia.org/wiki/IPhone_17",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-air",
+  "name": "iPhone Air",
+  "year": 2025,
+  "screen": "6.55\"",
+  "marketed": "6.5\"",
+  "chips": [
+   {
+    "value": "A19 Pro"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/125092",
+   "https://en.wikipedia.org/wiki/IPhone_Air",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-17-pro",
+  "name": "iPhone 17 Pro",
+  "year": 2025,
+  "screen": "6.27\"",
+  "marketed": "6.3\"",
+  "chips": [
+   {
+    "value": "A19 Pro"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/125090",
+   "https://en.wikipedia.org/wiki/IPhone_17_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-17-pro-max",
+  "name": "iPhone 17 Pro Max",
+  "year": 2025,
+  "screen": "6.86\"",
+  "marketed": "6.9\"",
+  "chips": [
+   {
+    "value": "A19 Pro"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/125091",
+   "https://en.wikipedia.org/wiki/IPhone_17_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-17e",
+  "name": "iPhone 17e",
+  "year": 2026,
+  "screen": "6.06\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "A19"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/126470",
+   "https://en.wikipedia.org/wiki/IPhone_17e",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-18-pro",
+  "name": "iPhone 18 Pro",
+  "year": 2026,
+  "screen": "6.27\"",
+  "marketed": "6.3\"",
+  "chips": [
+   {
+    "value": "A20 Pro"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/148590",
+   "https://en.wikipedia.org/wiki/IPhone_18_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-18-pro-max",
+  "name": "iPhone 18 Pro Max",
+  "year": 2026,
+  "screen": "6.86\"",
+  "marketed": "6.9\"",
+  "chips": [
+   {
+    "value": "A20 Pro"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/148591",
+   "https://en.wikipedia.org/wiki/IPhone_18_Pro",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": ""
+ },
+ {
+  "id": "iphone-duo",
+  "name": "iPhone Duo",
+  "year": 2026,
+  "screen": "7.58\"",
+  "marketed": "7.6\"",
+  "chips": [
+   {
+    "value": "A20 Pro"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB",
+   "2 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://support.apple.com/en-us/148588",
+   "https://en.wikipedia.org/wiki/IPhone_Duo",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ],
+  "note": "Foldable: screen/marketed are the inner display. Cover display 5.36 in actual, marketed 5.4 in."
+ },
+ {
+  "id": "galaxy-s21",
+  "name": "Galaxy S21",
+  "year": 2021,
+  "screen": "6.2\"",
+  "marketed": "6.2\"",
+  "chips": [
+   {
+    "value": "Exynos 2100",
+    "region": "International"
+   },
+   {
+    "value": "Snapdragon 888",
+    "region": "USA/China"
+   }
+  ],
+  "ram": [
+   "6 GB",
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": {
+   "128 GB": "6 GB / 8 GB",
+   "256 GB": "8 GB"
+  },
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s21_5g-10626.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "RAM: GSMArena lists 6 GB and 8 GB at 128 GB; Wikipedia says 8 GB only. Region wording: GSMArena \"International\" / \"USA/China\"; Wikipedia: Exynos for international and Korea, Snapdragon for US, Canada, China, Taiwan, Hong Kong, Japan."
+ },
+ {
+  "id": "galaxy-s21-plus",
+  "name": "Galaxy S21+",
+  "year": 2021,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Exynos 2100",
+    "region": "International"
+   },
+   {
+    "value": "Snapdragon 888",
+    "region": "USA/China"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s21+_5g-10625.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Region wording: GSMArena \"International\" / \"USA/China\"; Wikipedia: Exynos for international and Korea, Snapdragon for US, Canada, China, Taiwan, Hong Kong, Japan."
+ },
+ {
+  "id": "galaxy-s21-ultra",
+  "name": "Galaxy S21 Ultra",
+  "year": 2021,
+  "screen": "6.8\"",
+  "marketed": "6.8\"",
+  "chips": [
+   {
+    "value": "Exynos 2100",
+    "region": "International"
+   },
+   {
+    "value": "Snapdragon 888",
+    "region": "USA/China"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "12 GB",
+   "16 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": {
+   "128 GB": "8 GB / 12 GB",
+   "256 GB": "12 GB / 16 GB",
+   "512 GB": "12 GB / 16 GB"
+  },
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s21_ultra_5g-10596.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series",
+   "https://news.samsung.com/global/samsung-galaxy-s21-ultra-the-ultimate-smartphone-experience-designed-to-be-epic-in-every-way"
+  ],
+  "note": "RAM pairs: GSMArena 128 GB 8/12, 256 GB 12/16, 512 GB 12/16; Wikipedia and Samsung newsroom: 128/256 GB 12, 512 GB 16 (no 8 GB). Region wording: GSMArena \"International\" / \"USA/China\"; Wikipedia: Exynos for international and Korea, Snapdragon for US, Canada, China, Taiwan, Hong Kong, Japan."
+ },
+ {
+  "id": "galaxy-s21-fe",
+  "name": "Galaxy S21 FE",
+  "year": 2022,
+  "screen": "6.4\"",
+  "marketed": "6.4\"",
+  "chips": [
+   {
+    "value": "Snapdragon 888",
+    "region": "USA and Europe"
+   },
+   {
+    "value": "Exynos 2100",
+    "region": "some other markets, including most of Asia"
+   }
+  ],
+  "ram": [
+   "6 GB",
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s21_fe_5g-10954.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series",
+   "https://news.samsung.com/global/meet-s21-fe-5g-flagship-smartphone-designed-for-fans-of-all-kinds",
+   "https://sammobile.com/news/galaxy-s21-fe-snapdragon-exynos"
+  ],
+  "note": "GSMArena calls the chips \"Version 1\" (Snapdragon) and \"Version 2\" (Exynos) with no region; region wording from SamMobile. Samsung newsroom lists 6/128, 8/128, 8/256; GSMArena also 6/256."
+ },
+ {
+  "id": "galaxy-s22",
+  "name": "Galaxy S22",
+  "year": 2022,
+  "screen": "6.1\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "Exynos 2200",
+    "region": "Europe"
+   },
+   {
+    "value": "Snapdragon 8 Gen 1",
+    "region": "ROW"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s22_5g-11253.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Wikipedia: Exynos in Europe and some African countries, Snapdragon elsewhere."
+ },
+ {
+  "id": "galaxy-s22-plus",
+  "name": "Galaxy S22+",
+  "year": 2022,
+  "screen": "6.6\"",
+  "marketed": "6.6\"",
+  "chips": [
+   {
+    "value": "Exynos 2200",
+    "region": "Europe"
+   },
+   {
+    "value": "Snapdragon 8 Gen 1",
+    "region": "ROW"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s22+_5g-11252.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Wikipedia: Exynos in Europe and some African countries, Snapdragon elsewhere."
+ },
+ {
+  "id": "galaxy-s22-ultra",
+  "name": "Galaxy S22 Ultra",
+  "year": 2022,
+  "screen": "6.8\"",
+  "marketed": "6.8\"",
+  "chips": [
+   {
+    "value": "Exynos 2200",
+    "region": "Europe"
+   },
+   {
+    "value": "Snapdragon 8 Gen 1",
+    "region": "ROW"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "12 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": {
+   "128 GB": "8 GB",
+   "256 GB": "12 GB",
+   "512 GB": "12 GB",
+   "1 TB": "12 GB"
+  },
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s22_ultra_5g-11251.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Wikipedia: Exynos in Europe and some African countries, Snapdragon elsewhere."
+ },
+ {
+  "id": "galaxy-s23",
+  "name": "Galaxy S23",
+  "year": 2023,
+  "screen": "6.1\"",
+  "marketed": "6.1\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Gen 2"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s23-12082.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Wikipedia: 512 GB only in some regions."
+ },
+ {
+  "id": "galaxy-s23-plus",
+  "name": "Galaxy S23+",
+  "year": 2023,
+  "screen": "6.6\"",
+  "marketed": "6.6\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Gen 2"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s23+-12083.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": ""
+ },
+ {
+  "id": "galaxy-s23-ultra",
+  "name": "Galaxy S23 Ultra",
+  "year": 2023,
+  "screen": "6.8\"",
+  "marketed": "6.8\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Gen 2"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": {
+   "256 GB": "8 GB / 12 GB",
+   "512 GB": "12 GB",
+   "1 TB": "12 GB"
+  },
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s23_ultra-12024.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": ""
+ },
+ {
+  "id": "galaxy-s23-fe",
+  "name": "Galaxy S23 FE",
+  "year": 2023,
+  "screen": "6.4\"",
+  "marketed": "6.4\"",
+  "chips": [
+   {
+    "value": "Exynos 2200",
+    "region": "International"
+   },
+   {
+    "value": "Snapdragon 8 Gen 1",
+    "region": "USA"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s23_fe-12520.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Storage: Wikipedia infobox says 128 GB only; its table and GSMArena list 128 and 256 GB."
+ },
+ {
+  "id": "galaxy-s24",
+  "name": "Galaxy S24",
+  "year": 2024,
+  "screen": "6.2\"",
+  "marketed": "6.2\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Gen 3",
+    "region": "USA/Canada/China"
+   },
+   {
+    "value": "Exynos 2400",
+    "region": "International"
+   }
+  ],
+  "ram": [
+   "8 GB",
+   "12 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": {
+   "128 GB": "8 GB",
+   "256 GB": "8 GB / 12 GB",
+   "512 GB": "8 GB"
+  },
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s24-12773.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Storage: Wikipedia infobox says 128/256 GB; its table and GSMArena also list 512 GB. Region wording: GSMArena \"USA/Canada/China\" / \"International\"; Wikipedia: Snapdragon in North America and East Asia except South Korea. Wikipedia also says a Snapdragon S24 was re-released in India in September 2025 (base model)."
+ },
+ {
+  "id": "galaxy-s24-plus",
+  "name": "Galaxy S24+",
+  "year": 2024,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Gen 3",
+    "region": "USA/Canada/China"
+   },
+   {
+    "value": "Exynos 2400",
+    "region": "International"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s24+-12772.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Region wording: GSMArena \"USA/Canada/China\" / \"International\"; Wikipedia: Snapdragon in North America and East Asia except South Korea."
+ },
+ {
+  "id": "galaxy-s24-ultra",
+  "name": "Galaxy S24 Ultra",
+  "year": 2024,
+  "screen": "6.8\"",
+  "marketed": "6.8\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Gen 3"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s24_ultra-12771.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": ""
+ },
+ {
+  "id": "galaxy-s24-fe",
+  "name": "Galaxy S24 FE",
+  "year": 2024,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Exynos 2400e"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s24_fe-13262.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Storage: Wikipedia infobox says 128/256 GB; its table and GSMArena also list 512 GB."
+ },
+ {
+  "id": "galaxy-s25",
+  "name": "Galaxy S25",
+  "year": 2025,
+  "screen": "6.2\"",
+  "marketed": "6.2\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Elite"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s25-13610.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": ""
+ },
+ {
+  "id": "galaxy-s25-plus",
+  "name": "Galaxy S25+",
+  "year": 2025,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Elite"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s25+-13609.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": ""
+ },
+ {
+  "id": "galaxy-s25-ultra",
+  "name": "Galaxy S25 Ultra",
+  "year": 2025,
+  "screen": "6.9\"",
+  "marketed": "6.9\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Elite"
+   }
+  ],
+  "ram": [
+   "12 GB",
+   "16 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": {
+   "256 GB": "12 GB",
+   "512 GB": "12 GB",
+   "1 TB": "12 GB / 16 GB"
+  },
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s25_ultra-13322.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "16 GB only on some 1 TB units in some Asian markets (Wikipedia: South Korea, China, Hong Kong, Taiwan)."
+ },
+ {
+  "id": "galaxy-s25-edge",
+  "name": "Galaxy S25 Edge",
+  "year": 2025,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Elite"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s25_edge-13506.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": ""
+ },
+ {
+  "id": "galaxy-s25-fe",
+  "name": "Galaxy S25 FE",
+  "year": 2025,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Exynos 2400"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s25_fe_5g-14042.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series"
+  ],
+  "note": "Release date: GSMArena 2025-09-04, Wikipedia 2025-09-19."
+ },
+ {
+  "id": "galaxy-s26",
+  "name": "Galaxy S26",
+  "year": 2026,
+  "screen": "6.3\"",
+  "marketed": "6.3\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Elite Gen 5",
+    "region": "US/CA/CN"
+   },
+   {
+    "value": "Exynos 2600",
+    "region": "ROW"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s26_5g-14456.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series",
+   "https://www.samsung.com/us/support/answer/ANS10010342/"
+  ],
+  "note": "Storage: GSMArena lists 128 GB; Wikipedia and Samsung US list only 256/512 GB (Wikipedia says 128 GB was dropped). Region wording: GSMArena \"US/CA/CN\" / \"ROW\"; Wikipedia infobox \"US, China\", its text \"North America, China, and Japan\"."
+ },
+ {
+  "id": "galaxy-s26-plus",
+  "name": "Galaxy S26+",
+  "year": 2026,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Elite Gen 5",
+    "region": "US/CA/CN"
+   },
+   {
+    "value": "Exynos 2600",
+    "region": "ROW"
+   }
+  ],
+  "ram": [
+   "12 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s26+_5g-14457.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series",
+   "https://www.samsung.com/us/support/answer/ANS10010342/"
+  ],
+  "note": "Region wording: GSMArena \"US/CA/CN\" / \"ROW\"; Wikipedia infobox \"US, China\", its text \"North America, China, and Japan\"."
+ },
+ {
+  "id": "galaxy-s26-ultra",
+  "name": "Galaxy S26 Ultra",
+  "year": 2026,
+  "screen": "6.9\"",
+  "marketed": "6.9\"",
+  "chips": [
+   {
+    "value": "Snapdragon 8 Elite Gen 5"
+   }
+  ],
+  "ram": [
+   "12 GB",
+   "16 GB"
+  ],
+  "storageSizes": [
+   "256 GB",
+   "512 GB",
+   "1 TB"
+  ],
+  "ramByStorage": {
+   "256 GB": "12 GB",
+   "512 GB": "12 GB",
+   "1 TB": "16 GB"
+  },
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s26_ultra_5g-14320.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series",
+   "https://www.samsung.com/us/support/answer/ANS10010342/"
+  ],
+  "note": ""
+ },
+ {
+  "id": "galaxy-s26-fe",
+  "name": "Galaxy S26 FE",
+  "year": 2026,
+  "screen": "6.7\"",
+  "marketed": "6.7\"",
+  "chips": [
+   {
+    "value": "Exynos 2500"
+   }
+  ],
+  "ram": [
+   "8 GB"
+  ],
+  "storageSizes": [
+   "128 GB",
+   "256 GB",
+   "512 GB"
+  ],
+  "ramByStorage": null,
+  "sources": [
+   "https://www.gsmarena.com/samsung_galaxy_s26_fe_5g-14870.php",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S_series",
+   "https://www.samsung.com/us/support/answer/ANS10010342/"
+  ],
+  "note": "Samsung US support page lists 128/256 GB only; GSMArena and Wikipedia also list 512 GB (not sold in the US)."
+ }
+]

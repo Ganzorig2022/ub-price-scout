@@ -1,0 +1,793 @@
+[
+ {
+  "name": "iPad A16 (11th gen)",
+  "year": "Mar 2025",
+  "screen": "10.9\"",
+  "chip": "A16",
+  "ram": "6 GB",
+  "storage": "128 - 512 GB",
+  "used": "1.0 - 1.8M ₮",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2360 x 1640",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "1st gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad 10th gen",
+  "year": "Oct 2022",
+  "screen": "10.9\"",
+  "chip": "A14",
+  "ram": "4 GB",
+  "storage": "64 - 256 GB",
+  "used": "0.96 - 1.1M ₮",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2360 x 1640",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "1st gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad 9th gen",
+  "year": "Sep 2021",
+  "screen": "10.2\"",
+  "chip": "A13",
+  "ram": "3 GB",
+  "storage": "64 - 256 GB",
+  "used": "0.65 - 0.7M ₮",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2160 x 1620",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad 8th gen",
+  "year": "Sep 2020",
+  "screen": "10.2\"",
+  "chip": "A12",
+  "ram": "3 GB",
+  "storage": "32 - 128 GB",
+  "used": "0.49M ₮",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2160 x 1620",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "26.7"
+  }
+ },
+ {
+  "name": "iPad 7th gen",
+  "year": "Sep 2019",
+  "screen": "10.2\"",
+  "chip": "A10",
+  "ram": "3 GB",
+  "storage": "32 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2160 x 1620",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "18.7"
+  }
+ },
+ {
+  "name": "iPad 6th gen",
+  "year": "Mar 2018",
+  "screen": "9.7\"",
+  "chip": "A10",
+  "ram": "2 GB",
+  "storage": "32 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "17.7"
+  }
+ },
+ {
+  "name": "iPad 5th gen",
+  "year": "Mar 2017",
+  "screen": "9.7\"",
+  "chip": "A9",
+  "ram": "2 GB",
+  "storage": "32 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "16.7"
+  }
+ },
+ {
+  "name": "iPad 4th gen",
+  "year": "Nov 2012",
+  "screen": "9.7\"",
+  "chip": "A6X",
+  "ram": "1 GB",
+  "storage": "16 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "None",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "10.3"
+  }
+ },
+ {
+  "name": "iPad 3rd gen",
+  "year": "Mar 2012",
+  "screen": "9.7\"",
+  "chip": "A5X",
+  "ram": "1 GB",
+  "storage": "16 - 64 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2048 x 1536",
+   "Port": "30-pin",
+   "Unlock": "None",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "9.3"
+  }
+ },
+ {
+  "name": "iPad 2",
+  "year": "Mar 2011",
+  "screen": "9.7\"",
+  "chip": "A5",
+  "ram": "512 MB",
+  "storage": "16 - 64 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "1024 x 768",
+   "Port": "30-pin",
+   "Unlock": "None",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "9.3"
+  }
+ },
+ {
+  "name": "iPad 1st gen",
+  "year": "Apr 2010",
+  "screen": "9.7\"",
+  "chip": "A4",
+  "ram": "256 MB",
+  "storage": "16 - 64 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "1024 x 768",
+   "Port": "30-pin",
+   "Unlock": "None",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "5.1"
+  }
+ },
+ {
+  "name": "iPad Air M4",
+  "year": "Mar 2026",
+  "screen": "10.9\"",
+  "chip": "M4",
+  "ram": "12 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "2.1 - 2.95M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2360 x 1640",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Air M4",
+  "year": "Mar 2026",
+  "screen": "12.9\"",
+  "chip": "M4",
+  "ram": "12 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "2.1 - 2.95M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2732 x 2048",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Air M3",
+  "year": "Mar 2025",
+  "screen": "10.9\"",
+  "chip": "M3",
+  "ram": "8 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "1.7 - 3.0M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2360 x 1640",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Air M3",
+  "year": "Mar 2025",
+  "screen": "12.9\"",
+  "chip": "M3",
+  "ram": "8 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "1.7 - 3.0M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2732 x 2048",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Air M2",
+  "year": "May 2024",
+  "screen": "10.9\"",
+  "chip": "M2",
+  "ram": "8 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "1.45 - 2.7M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2360 x 1640",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Air M2",
+  "year": "May 2024",
+  "screen": "12.9\"",
+  "chip": "M2",
+  "ram": "8 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "1.45 - 2.7M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2732 x 2048",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Air 5th gen",
+  "year": "Mar 2022",
+  "screen": "10.9\"",
+  "chip": "M1",
+  "ram": "8 GB",
+  "storage": "64 - 256 GB",
+  "used": "0.9 - 1.4M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2360 x 1640",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27",
+   "Model": "Best value for Mac control"
+  }
+ },
+ {
+  "name": "iPad Air 4th gen",
+  "year": "Oct 2020",
+  "screen": "10.9\"",
+  "chip": "A14",
+  "ram": "4 GB",
+  "storage": "64 - 256 GB",
+  "used": "0.65M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2360 x 1640",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Air 3rd gen",
+  "year": "Mar 2019",
+  "screen": "10.5\"",
+  "chip": "A12",
+  "ram": "3 GB",
+  "storage": "64 - 256 GB",
+  "used": "no ad found",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2224 x 1668",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "26.7"
+  }
+ },
+ {
+  "name": "iPad Air 2",
+  "year": "Oct 2014",
+  "screen": "9.7\"",
+  "chip": "A8X",
+  "ram": "2 GB",
+  "storage": "16 - 128 GB",
+  "used": "0.69 - 0.79M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "15.8"
+  }
+ },
+ {
+  "name": "iPad Air 1st gen",
+  "year": "Nov 2013",
+  "screen": "9.7\"",
+  "chip": "A7",
+  "ram": "1 GB",
+  "storage": "16 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "None",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "12.5"
+  }
+ },
+ {
+  "name": "iPad Pro M5",
+  "year": "Oct 2025",
+  "screen": "11.1\"",
+  "chip": "M5",
+  "ram": "12 - 16 GB",
+  "storage": "256 GB - 2 TB",
+  "used": "3.55 - 5.8M ₮",
+  "other": {
+   "Screen type": "OLED, 120 Hz",
+   "Resolution": "2420 x 1668",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro M5",
+  "year": "Oct 2025",
+  "screen": "13\"",
+  "chip": "M5",
+  "ram": "12 - 16 GB",
+  "storage": "256 GB - 2 TB",
+  "used": "3.55 - 5.8M ₮",
+  "other": {
+   "Screen type": "OLED, 120 Hz",
+   "Resolution": "2752 x 2064",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro M4",
+  "year": "May 2024",
+  "screen": "11.1\"",
+  "chip": "M4",
+  "ram": "8 - 16 GB",
+  "storage": "256 GB - 2 TB",
+  "used": "2.6 - 4.5M ₮",
+  "other": {
+   "Screen type": "OLED, 120 Hz",
+   "Resolution": "2420 x 1668",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro M4",
+  "year": "May 2024",
+  "screen": "13\"",
+  "chip": "M4",
+  "ram": "8 - 16 GB",
+  "storage": "256 GB - 2 TB",
+  "used": "2.6 - 4.5M ₮",
+  "other": {
+   "Screen type": "OLED, 120 Hz",
+   "Resolution": "2752 x 2064",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro M2 (11\" 4th, 12.9\" 6th)",
+  "year": "Oct 2022",
+  "screen": "11\"",
+  "chip": "M2",
+  "ram": "8 - 16 GB",
+  "storage": "128 GB - 2 TB",
+  "used": "1.8 - 3.0M ₮",
+  "other": {
+   "Screen type": "mini-LED on 12.9\", 120 Hz",
+   "Resolution": "2388 x 1668",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro M2 (11\" 4th, 12.9\" 6th)",
+  "year": "Oct 2022",
+  "screen": "12.9\"",
+  "chip": "M2",
+  "ram": "8 - 16 GB",
+  "storage": "128 GB - 2 TB",
+  "used": "1.8 - 3.0M ₮",
+  "other": {
+   "Screen type": "mini-LED on 12.9\", 120 Hz",
+   "Resolution": "2732 x 2048",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro M1 (11\" 3rd, 12.9\" 5th)",
+  "year": "May 2021",
+  "screen": "11\"",
+  "chip": "M1",
+  "ram": "8 - 16 GB",
+  "storage": "128 GB - 2 TB",
+  "used": "1.7 - 2.0M ₮",
+  "other": {
+   "Screen type": "mini-LED on 12.9\", 120 Hz",
+   "Resolution": "2388 x 1668",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro M1 (11\" 3rd, 12.9\" 5th)",
+  "year": "May 2021",
+  "screen": "12.9\"",
+  "chip": "M1",
+  "ram": "8 - 16 GB",
+  "storage": "128 GB - 2 TB",
+  "used": "1.7 - 2.0M ₮",
+  "other": {
+   "Screen type": "mini-LED on 12.9\", 120 Hz",
+   "Resolution": "2732 x 2048",
+   "Port": "USB-C, Thunderbolt",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro 2020 (11\" 2nd, 12.9\" 4th)",
+  "year": "Mar 2020",
+  "screen": "11\"",
+  "chip": "A12Z",
+  "ram": "6 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "1.9M ₮ with Pencil, keyboard",
+  "other": {
+   "Screen type": "LCD, laminated, 120 Hz",
+   "Resolution": "2388 x 1668",
+   "Port": "USB-C",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro 2020 (11\" 2nd, 12.9\" 4th)",
+  "year": "Mar 2020",
+  "screen": "12.9\"",
+  "chip": "A12Z",
+  "ram": "6 GB",
+  "storage": "128 GB - 1 TB",
+  "used": "1.9M ₮ with Pencil, keyboard",
+  "other": {
+   "Screen type": "LCD, laminated, 120 Hz",
+   "Resolution": "2732 x 2048",
+   "Port": "USB-C",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad Pro 2018 (11\" 1st, 12.9\" 3rd)",
+  "year": "Nov 2018",
+  "screen": "11\"",
+  "chip": "A12X",
+  "ram": "4 - 6 GB",
+  "storage": "64 GB - 1 TB",
+  "used": "ads give no price",
+  "other": {
+   "Screen type": "LCD, laminated, 120 Hz",
+   "Resolution": "2388 x 1668",
+   "Port": "USB-C",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "26.7"
+  }
+ },
+ {
+  "name": "iPad Pro 2018 (11\" 1st, 12.9\" 3rd)",
+  "year": "Nov 2018",
+  "screen": "12.9\"",
+  "chip": "A12X",
+  "ram": "4 - 6 GB",
+  "storage": "64 GB - 1 TB",
+  "used": "ads give no price",
+  "other": {
+   "Screen type": "LCD, laminated, 120 Hz",
+   "Resolution": "2732 x 2048",
+   "Port": "USB-C",
+   "Unlock": "Face ID",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "26.7"
+  }
+ },
+ {
+  "name": "iPad Pro 2017 (10.5\", 12.9\" 2nd)",
+  "year": "Jun 2017",
+  "screen": "10.5\"",
+  "chip": "A10X",
+  "ram": "4 GB",
+  "storage": "64 - 512 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD, laminated, 120 Hz",
+   "Resolution": "2224 x 1668",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "17.7"
+  }
+ },
+ {
+  "name": "iPad Pro 2017 (10.5\", 12.9\" 2nd)",
+  "year": "Jun 2017",
+  "screen": "12.9\"",
+  "chip": "A10X",
+  "ram": "4 GB",
+  "storage": "64 - 512 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD, laminated, 120 Hz",
+   "Resolution": "2732 x 2048",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "17.7"
+  }
+ },
+ {
+  "name": "iPad Pro 9.7\"",
+  "year": "Mar 2016",
+  "screen": "9.7\"",
+  "chip": "A9X",
+  "ram": "2 GB",
+  "storage": "32 - 256 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "16.7"
+  }
+ },
+ {
+  "name": "iPad Pro 12.9\" 1st gen",
+  "year": "Nov 2015",
+  "screen": "12.9\"",
+  "chip": "A9X",
+  "ram": "4 GB",
+  "storage": "32 - 256 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2732 x 2048",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "16.7"
+  }
+ },
+ {
+  "name": "iPad mini A20 Pro",
+  "year": "Nov 2026",
+  "screen": "8.5\"",
+  "chip": "A20 Pro",
+  "ram": "12 GB",
+  "storage": "128 - 512 GB",
+  "used": "2.5 - 3.2M ₮ new, no used ads",
+  "other": {
+   "Screen type": "OLED, 60 Hz",
+   "Resolution": "2316 x 1512",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad mini A17 Pro (7th gen)",
+  "year": "Oct 2024",
+  "screen": "8.3\"",
+  "chip": "A17 Pro",
+  "ram": "8 GB",
+  "storage": "128 - 512 GB",
+  "used": "1.5 - 2.2M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2266 x 1488",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "Pro, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad mini 6th gen",
+  "year": "Sep 2021",
+  "screen": "8.3\"",
+  "chip": "A15",
+  "ram": "4 GB",
+  "storage": "64 - 256 GB",
+  "used": "0.7 - 1.5M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2266 x 1488",
+   "Port": "USB-C",
+   "Unlock": "Touch ID, top",
+   "Apple Pencil": "2nd gen, USB-C",
+   "Newest iPadOS": "27"
+  }
+ },
+ {
+  "name": "iPad mini 5th gen",
+  "year": "Mar 2019",
+  "screen": "7.9\"",
+  "chip": "A12",
+  "ram": "3 GB",
+  "storage": "64 - 256 GB",
+  "used": "0.69M ₮",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "1st gen",
+   "Newest iPadOS": "26.7"
+  }
+ },
+ {
+  "name": "iPad mini 4",
+  "year": "Sep 2015",
+  "screen": "7.9\"",
+  "chip": "A8",
+  "ram": "2 GB",
+  "storage": "16 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD, laminated",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "15.8"
+  }
+ },
+ {
+  "name": "iPad mini 3",
+  "year": "Oct 2014",
+  "screen": "7.9\"",
+  "chip": "A7",
+  "ram": "1 GB",
+  "storage": "16 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "Touch ID, Home",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "12.5"
+  }
+ },
+ {
+  "name": "iPad mini 2",
+  "year": "Nov 2013",
+  "screen": "7.9\"",
+  "chip": "A7",
+  "ram": "1 GB",
+  "storage": "16 - 128 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "2048 x 1536",
+   "Port": "Lightning",
+   "Unlock": "None",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "12.5"
+  }
+ },
+ {
+  "name": "iPad mini 1st gen",
+  "year": "Nov 2012",
+  "screen": "7.9\"",
+  "chip": "A5",
+  "ram": "512 MB",
+  "storage": "16 - 64 GB",
+  "used": "not checked",
+  "other": {
+   "Screen type": "LCD",
+   "Resolution": "1024 x 768",
+   "Port": "Lightning",
+   "Unlock": "None",
+   "Apple Pencil": "None",
+   "Newest iPadOS": "9.3"
+  }
+ },
+ {
+  "footnotes": [
+   "The tablets at the top are the models on sale now, drawn to the same scale. Sizes are the real diagonal: Apple calls the 10.9\" models \"11-inch\" and the 12.9\" Air \"13-inch\".",
+   "Laminated = no air gap between glass and picture, so it looks sharper. Two sizes in one row = two models of the same generation.",
+   "Used prices: asking prices from Unegui and Facebook, September 2026 to January 2027, all sizes and storage together, some open-box or with a Pencil. M = million ₮. Some models had only 1 or 2 ads.",
+   "Specs: Wikipedia, \"List of iPad models\". Rex app needs iPadOS 26 or later (App Store)."
+  ]
+ }
+]
