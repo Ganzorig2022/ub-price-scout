@@ -1,3 +1,5 @@
+export type Spec = { value: string; from: "title" | "shop" };
+
 export type Listing = {
   seller: string;
   title: string;
@@ -8,6 +10,7 @@ export type Listing = {
   confidence: number;
   checkedAt: string;
   note?: string;
+  specs?: { screen?: Spec; ram?: Spec; storage?: Spec; chip?: Spec };
 };
 
 export type Source = {

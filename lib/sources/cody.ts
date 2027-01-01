@@ -21,6 +21,9 @@ type CodyHit = {
     can_supply?: boolean;
     published?: boolean;
     currency?: string;
+    /** Shop-made data: missing, null, a list or non-text values are all possible. */
+    property?: unknown;
+    description?: unknown;
   };
 };
 
@@ -31,7 +34,7 @@ type CodyStore = { seller: string; index: string; searchUrl: (q: string) => stri
 async function searchIndex(index: string, query: string, operator: "and" | "or") {
   const body = JSON.stringify({
     size: 12,
-    _source: ["name", "slug", "price", "selling_price", "total_on_hand", "can_supply", "published", "currency"],
+    _source: ["name", "slug", "price", "selling_price", "total_on_hand", "can_supply", "published", "currency", "property", "description"],
     query: { multi_match: { query, fields: ["name^3", "title_latin"], operator, ...(operator === "or" ? { minimum_should_match: "75%" } : {}) } },
   });
   const data = await fetchJson<CodyResponse>(`${ELASTIC_HOST}/${index}/_search`, {
@@ -40,6 +43,16 @@ async function searchIndex(index: string, query: string, operator: "and" | "or")
     headers: { "content-type": "application/json", Authorization: GUEST_AUTH },
   });
   return data?.hits?.hits ?? [];
+}
+
+/** The text values of a hit's property object and its description; undefined when it has neither. */
+function rawData({ property, description }: CodyHit["_source"]): RawCandidate["raw"] {
+  const entries = property && typeof property === "object" && !Array.isArray(property) ? Object.entries(property).filter((entry): entry is [string, string] => typeof entry[1] === "string") : [];
+  const raw = {
+    ...(entries.length ? { fields: Object.fromEntries(entries) } : {}),
+    ...(typeof description === "string" && description ? { description } : {}),
+  };
+  return Object.keys(raw).length ? raw : undefined;
 }
 
 export function candidatesFromHits(hits: CodyHit[], productUrl: (slug: string) => string): RawCandidate[] {
@@ -51,7 +64,7 @@ export function candidatesFromHits(hits: CodyHit[], productUrl: (slug: string) =
     const price = source.selling_price ?? source.price ?? null;
     const inStock = source.can_supply === true || (source.total_on_hand ?? 0) > 0;
     const stock = source.can_supply === undefined && source.total_on_hand === undefined ? "unknown" : inStock ? "in_stock" : "out_of_stock";
-    out.push({ title: source.name, price: typeof price === "number" ? price : null, url: source.slug ? productUrl(source.slug) : "", stock });
+    out.push({ title: source.name, price: typeof price === "number" ? price : null, url: source.slug ? productUrl(source.slug) : "", stock, raw: rawData(source) });
   }
   return out;
 }

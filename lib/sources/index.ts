@@ -1,6 +1,7 @@
 import { accessoryVerdictFor } from "../accessories.ts";
 import { queryVariants } from "../intake.ts";
 import { compareProductTitle } from "../matching.ts";
+import { readSpecs } from "../specs.ts";
 import { BEST_COMPUTERS } from "./bestcomputers.ts";
 import { CODY_STORES } from "./cody.ts";
 import { HTML_STORES } from "./html.ts";
@@ -26,9 +27,15 @@ export const SOURCES: SourceDefinition[] = [
 
 export const SOURCE_NAMES = SOURCES.map((source) => source.seller);
 
+/** Add the specs that can be read for sure. The raw data stays behind: a report holds only the values. */
+function withSpecs(listing: Listing, { title, url, raw }: RawCandidate): Listing {
+  const specs = readSpecs({ title, url, ...raw });
+  return Object.keys(specs).length ? { ...listing, specs } : listing;
+}
+
 /** Turn raw candidates into matched listings: drop non-matches, accessories, bad prices, and duplicates. */
 export function toListings(candidates: RawCandidate[], seller: string, query: string, fallbackUrl: string): Listing[] {
-  const unique = new Map<string, Listing>();
+  const unique = new Map<string, { listing: Listing; candidate: RawCandidate }>();
   const checkedAt = new Date().toISOString();
   for (const candidate of candidates) {
     if (!plausiblePrice(candidate.price)) continue;
@@ -43,9 +50,13 @@ export function toListings(candidates: RawCandidate[], seller: string, query: st
     const demoted = accessory === "unsure" && comparison.match === "exact";
     const match = demoted ? "near" : comparison.match;
     const confidence = comparison.confidence - (demoted ? 10 : 0);
-    unique.set(key, { seller, title: candidate.title.slice(0, 180), price: candidate.price, url, match, confidence, stock: candidate.stock, checkedAt, note: candidate.note });
+    const listing: Listing = { seller, title: candidate.title.slice(0, 180), price: candidate.price, url, match, confidence, stock: candidate.stock, checkedAt, note: candidate.note };
+    unique.set(key, { listing, candidate });
   }
-  return [...unique.values()].sort((a, b) => (a.match === b.match ? a.price - b.price : a.match === "exact" ? -1 : 1)).slice(0, 8);
+  return [...unique.values()]
+    .sort(({ listing: a }, { listing: b }) => (a.match === b.match ? a.price - b.price : a.match === "exact" ? -1 : 1))
+    .slice(0, 8)
+    .map(({ listing, candidate }) => withSpecs(listing, candidate));
 }
 
 /**
