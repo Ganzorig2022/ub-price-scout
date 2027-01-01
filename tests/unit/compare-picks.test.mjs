@@ -127,6 +127,24 @@ test("the results of a search by name: exact ones first, near and sold out ones 
   for (const payload of [null, "x", {}, { report: null }, { report: { query: "iPad" } }]) assert.equal(readFound(payload), null);
 });
 
+test("similar results: the best match first, then the ones on sale, then the price", () => {
+  // The live search "Samsung Galaxy Tab S10" of 2027-01-01, in the order of the report (by price).
+  const near = [
+    ["Tab A11", 699_000, "out_of_stock", 65],
+    ["Tab A9+ 5G", 1_000_000, "out_of_stock", 65],
+    ["Tab A11+", 1_299_000, "in_stock", 65],
+    ["Tab S10+ Silver", 3_990_000, "out_of_stock", 86],
+    ["Tab S10+ Gray", 4_599_900, "unknown", 86],
+    ["Tab S10 Ultra", 5_399_900, "in_stock", 86],
+  ].map(([title, price, stock, confidence]) => listing(price, { title, match: "near", stock, confidence }));
+  const titles = (report) => readFound({ id: A, report: { query: "Samsung Galaxy Tab S10", exact: [], near: [], ...report } }).items.map(({ title }) => title);
+  assert.deepEqual(titles({ near }), ["Tab S10+ Gray", "Tab S10 Ultra", "Tab S10+ Silver", "Tab A11+", "Tab A11", "Tab A9+ 5G"]);
+  const exact = [listing(1, { title: "low score", confidence: 80 }), listing(2, { title: "high score", confidence: 96 })];
+  assert.deepEqual(titles({ exact, near: near.slice(0, 1) }), ["low score", "high score", "Tab A11"], "exact ones keep the order of the report");
+  const noScore = [listing(1, { title: "no score" }), listing(2, { title: "bad score", confidence: "99" }), listing(3, { title: "score", confidence: 50 })];
+  assert.deepEqual(titles({ near: noScore }), ["score", "no score", "bad score"]);
+});
+
 test("an error text says what really went wrong", () => {
   for (const ok of [true, false]) {
     assert.equal(errorText(ok, { error: "Хязгаар" }), "Хязгаар");

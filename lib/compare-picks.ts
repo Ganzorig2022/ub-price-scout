@@ -117,15 +117,21 @@ export function stillWrong(error: PickError | null, picks: readonly Pick[]) {
 // The shop states of a report that mean "no answer".
 const SILENT = ["blocked", "timed_out", "unreadable"];
 
-/** The answer of `POST /api/scan` as a short list: exact ones first. `reportId` is empty when the report was not saved. */
+const scoreOf = (item: Pickable) => ("confidence" in item && typeof item.confidence === "number" ? item.confidence : 0);
+const isSoldOut = (item: Pickable) => "stock" in item && item.stock === "out_of_stock";
+
+/** Similar ones come by price from the report, so a cheap other model would hide the one that was asked for. */
+const byMatch = (a: Pickable, b: Pickable) => scoreOf(b) - scoreOf(a) || Number(isSoldOut(a)) - Number(isSoldOut(b)) || a.price - b.price;
+
+/** The answer of `POST /api/scan` as a short list: exact ones first, then the similar ones with the best match on top. `reportId` is empty when the report was not saved. */
 export function readFound(payload: unknown): Found | null {
   if (!isRecord(payload) || !isRecord(payload.report)) return null;
   const { exact, near, query, sources } = payload.report;
   if (!Array.isArray(exact) || !Array.isArray(near)) return null;
-  const items = (list: unknown[], isNear: boolean) => list.filter(isPickable).map((item) => ({ title: item.title, seller: item.seller, price: item.price, url: item.url, near: isNear, soldOut: "stock" in item && item.stock === "out_of_stock" }));
+  const items = (list: Pickable[], isNear: boolean) => list.map((item) => ({ title: item.title, seller: item.seller, price: item.price, url: item.url, near: isNear, soldOut: isSoldOut(item) }));
   const states = (Array.isArray(sources) ? sources : []).map((source) => (isRecord(source) ? source.state : undefined)).filter((state) => typeof state === "string");
   const silent = states.filter((state) => SILENT.includes(state)).length;
-  return { reportId: typeof payload.id === "string" ? payload.id : "", query: typeof query === "string" ? query : "", shops: states.length, silent, items: [...items(exact, false), ...items(near, true)] };
+  return { reportId: typeof payload.id === "string" ? payload.id : "", query: typeof query === "string" ? query : "", shops: states.length, silent, items: [...items(exact.filter(isPickable), false), ...items(near.filter(isPickable).sort(byMatch), true)] };
 }
 
 /** What to say when a search found no items. The name is blamed only when a shop answered. */

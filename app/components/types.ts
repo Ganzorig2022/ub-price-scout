@@ -46,5 +46,8 @@ export const money = (value: number | null) => value === null ? "—" : `${new I
 
 export const relativeTime = (iso: string) => {
   const minutes = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60_000));
-  return minutes < 1 ? "дөнгөж сая" : `${minutes} минутын өмнө`;
+  if (minutes < 1) return "дөнгөж сая";
+  if (minutes < 60) return `${minutes} минутын өмнө`;
+  const hours = Math.floor(minutes / 60);
+  return hours < 24 ? `${hours} цагийн өмнө` : `${Math.floor(hours / 24)} өдрийн өмнө`;
 };
