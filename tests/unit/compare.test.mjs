@@ -1,7 +1,7 @@
 // A wrong price range or spec is worse than a missing one: an unsure listing stays out of the product.
 import assert from "node:assert/strict";
 import test from "node:test";
-import { compareProducts } from "../../lib/compare.ts";
+import { compareProducts, saysCellular } from "../../lib/compare.ts";
 import { summarize } from "../../lib/report.ts";
 import { ipadList } from "../../lib/spec-lists/ipad.ts";
 import { USED_IPADS, usedPrice } from "../../lib/used-prices/ipad.ts";
@@ -205,9 +205,92 @@ test("specs: the range of a list is only for what no shop states", () => {
 });
 
 test("specs: shops that do not agree are all named", () => {
-  const macbook = (seller, ram) => item(seller, "MacBook Air 13 M2 256GB", 3_000_000, { specs: { storage: titled("256 GB"), ...(ram ? { ram: shop(ram) } : {}) } });
-  const product = productOf(macbook("A", "8 GB"), [macbook("B", "16 GB"), macbook("C", "8 GB"), macbook("C", "8 GB"), macbook("D")]);
+  // 1 TB comes with one RAM size only, so the shops' texts do not split the product.
+  const pro = (seller, ram) => item(seller, "iPad Pro 11 M4 1TB", 6_000_000, { specs: { storage: titled("1 TB"), ...(ram ? { ram: shop(ram) } : {}) } });
+  const product = productOf(pro("A", "8 GB"), [pro("B", "16 GB"), pro("C", "8 GB"), pro("C", "8 GB"), pro("D")]);
   assert.deepEqual(product.specs.ram, { state: "differs", values: [{ value: "8 GB", sellers: ["A", "C"] }, { value: "16 GB", sellers: ["B"] }] });
+  assert.equal(product.name, "iPad Pro 11-inch (M4) 1 TB");
+});
+
+const air = (seller, price, ram, extra = {}) => item(seller, "MacBook Air 13 M2 256GB", price, { specs: { storage: titled("256 GB"), ...(ram ? { ram: shop(ram) } : {}) }, ...extra });
+
+test("different RAM of a model sold with several is two products", () => {
+  const [eight, sixteen, other8, other16, silent] = [air("A", 3_000_000, "8 GB"), air("B", 3_800_000, "16 GB"), air("C", 3_200_000, "8 GB"), air("D", 4_000_000, "16 GB"), air("E", 3_500_000)];
+  const reports = { r1: report("MacBook Air", [eight, sixteen, other8, other16, silent]) };
+  const found = products(reports, [pick(eight), pick(sixteen), pick(silent)]);
+  assert.deepEqual(found.map(prices), [[3_000_000, 3_200_000], [3_800_000, 4_000_000], [3_500_000]]);
+  assert.deepEqual(found.map(({ name }) => name), ["MacBook Air 13-inch (M2) 8 GB / 256 GB", "MacBook Air 13-inch (M2) 16 GB / 256 GB", "MacBook Air 13-inch (M2) 256 GB"]);
+  assert.deepEqual(found[1].specs.ram, { state: "stated", value: "16 GB", sellers: ["B", "D"] });
+});
+
+test("a silent listing joins when every stated RAM is the same", () => {
+  assert.deepEqual(prices(productOf(air("A", 3_000_000, "8 GB"), [air("B", 3_100_000, "8 GB"), air("C", 3_200_000)])), [3_000_000, 3_100_000, 3_200_000]);
+  assert.deepEqual(prices(productOf(air("C", 3_200_000), [air("B", 3_100_000, "8 GB")])), [3_100_000, 3_200_000]);
+});
+
+test("a model with one RAM size is not split by a shop's wrong RAM text", () => {
+  const ipad = (seller, ram) => item(seller, AIR_M4, 2_999_000, { specs: { storage: titled("128 GB"), ram: shop(ram) } });
+  const product = productOf(ipad("A", "8 GB"), [ipad("B", "12 GB")]);
+  assert.equal(product.offers.length, 2);
+  assert.equal(product.name, "iPad Air 11-inch (M4) 128 GB");
+});
+
+test("an iPad that says Cellular is its own product", () => {
+  const wifi = item("A", AIR_M4, 2_999_000);
+  const silent = item("B", "iPad Air M4 11 inch 128GB", 3_100_000);
+  const cell = item("C", "iPad Air M4 11 inch 128GB Wi-Fi + Cellular", 3_900_000);
+  const lte = item("D", "iPad Air M4 11 inch 128GB LTE", 4_100_000);
+  const found = products({ r1: report("iPad Air", [wifi, silent, cell, lte]) }, [pick(wifi), pick(cell)]);
+  assert.deepEqual(found.map(prices), [[2_999_000, 3_100_000], [3_900_000, 4_100_000]]);
+  assert.deepEqual(found.map(({ name }) => name), ["iPad Air 11-inch (M4) 128 GB", "iPad Air 11-inch (M4) 128 GB Cellular"]);
+  assert.equal(found[1].modelId, "ipad-air-11-m4");
+});
+
+test("the words for Cellular, whole and not denied", () => {
+  for (const words of ["CELLULAR", "lte", "4G", "5G", "SIM", "eSIM", "сим", "СИМ картаар", "Wi-Fi+5G", "(Sim)", "nano sim", "+ сим,"]) assert.equal(saysCellular(`iPad 128GB ${words}`), true, words);
+  for (const words of ["Wi-Fi", "no sim", "No SIM", "without sim", "simгүй", "sim гүй", "sim-гүй", "симгүй", "сим гүй", "СИМГҮЙ", "SIM ГҮЙ", "similar", "симтэй", "4GB", "24g", "5gen", "ultralte", "Симфони"]) assert.equal(saysCellular(`iPad 128GB ${words}`), false, words);
+  // Every phone has a SIM.
+  assert.equal(productOf(item("A", "Samsung Galaxy S25 256GB 5G eSIM", 3_000_000)).name, "Galaxy S25 256 GB");
+});
+
+test("one listing in two searches is the same product also after its price changed", () => {
+  for (const title of ["iPad Air M4 11 inch", "MacBook Air 13 M2", "Redmi 12/256GB"]) {
+    const before = item("A", title, 2_800_000);
+    const after = { ...before, price: 2_750_000 };
+    assert.equal(error({ r1: report("one", [before]), r2: report("two", [after]) }, [pick(before), pick(after, "r2")]).code, "same_product", title);
+    // Inside one report the price tells two listings of one address apart.
+    assert.equal(products({ r1: report("one", [before, after]) }, [pick(before), pick(after)]).length, 2, title);
+  }
+  const small = item("A", "iPad Air M4 11 inch", 2_800_000, { specs: { storage: shop("128 GB") } });
+  const big = { ...small, price: 3_400_000, specs: { storage: shop("256 GB") } };
+  assert.equal(products({ r1: report("one", [small]), r2: report("two", [big]) }, [pick(small), pick(big, "r2")]).length, 2);
+});
+
+const dearIpads = () => [2_000_000, 3_000_000, 4_000_000].map((price) => item("A", AIR_M4, price));
+
+test("a real used iPad far below the report's other prices keeps its saved model", () => {
+  const old = item("B", "iPad 8th gen 32GB", 490_000);
+  const product = productOf(old, dearIpads(), "iPad");
+  assert.equal(product.modelId, "ipad-8");
+  assert.equal(product.used.low, 490_000);
+  assert.equal(product.specs.chip.state, "list");
+  assert.equal(product.maybeAccessory, false);
+  const tooCheap = productOf(item("B", "iPad 8th gen 32GB", 400_000), dearIpads(), "iPad");
+  assert.deepEqual([tooCheap.modelId, tooCheap.maybeAccessory], [null, true]);
+});
+
+test("a listing that may be an accessory is marked", () => {
+  const laptops = [2_590_000, 3_290_000, 4_200_000].map((price) => item("A", 'MacBook Air 13.6" M2 8GB 256GB SSD', price));
+  const film = item("F", 'Macbook Air 13.6" M2(2022)', 255_920);
+  assert.equal(productOf(film, laptops, "MacBook Air").maybeAccessory, true, "an outlier of the report");
+  assert.equal(productOf(laptops[0], laptops.slice(1), "MacBook Air").maybeAccessory, false);
+  // Two listings are too few for the report's rule: only the rule for one name sees it.
+  const small = item("F", "Lenovo IdeaPad Slim 3", 89_000);
+  assert.equal(productOf(small, [item("A", "Lenovo IdeaPad Slim 3", 1_900_000)]).maybeAccessory, true, "an outlier of its name");
+  const bag = item("A", "iPad Air M4 11 inch 128GB цүнх", 2_900_000);
+  assert.equal(productOf(bag, [], "iPad Air").maybeAccessory, true, "unsure");
+  assert.equal(productOf(bag, [], "iPad Air цүнх").maybeAccessory, false, "the search asked for the bag");
+  for (const query of [undefined, 7]) assert.equal(products({ r1: { query, exact: [bag, ...laptops] } }, [pick(bag), pick(laptops[0])])[0].maybeAccessory, true);
 });
 
 test("specs: a short chip name agrees with the full one", () => {

@@ -1,4 +1,4 @@
-import { accessoryVerdict } from "./accessories.ts";
+import { accessoryVerdict, accessoryVerdictFor } from "./accessories.ts";
 import { productTokens } from "./matching.ts";
 import { splitListings } from "./report.ts";
 import type { Listing, Stock } from "./sources/types.ts";
@@ -30,7 +30,7 @@ export type CompareSpec =
 export type CompareOffer = { seller: string; title: string; price: number; url: string; stock: Stock };
 
 export type CompareProduct = {
-  /** The saved model with its storage, or the title of the ticked listing. */
+  /** The saved model with its storage (also RAM and "Cellular" when they make another product), or the title of the ticked listing. */
   name: string;
   /** The title of the ticked listing. */
   title: string;
@@ -40,6 +40,8 @@ export type CompareProduct = {
   offers: CompareOffer[];
   specs: Record<SpecKey, CompareSpec>;
   used: UsedPrice | null;
+  /** The ticked listing may be an accessory with the device's name: its price is very low, or its title is unsure. */
+  maybeAccessory: boolean;
   /** When the report was made (ISO), null when the report does not say. */
   checkedAt: string | null;
 };
@@ -65,9 +67,13 @@ type Entry = {
   /** What makes two listings the same product, without the memory. Null when the title does not surely say it. */
   name: string | null;
   specs: Specs;
+  /** An iPad with its own SIM. */
+  cellular: boolean;
+  /** Far below the other prices of its report, and not a used price of its model. */
+  outlier: boolean;
 };
 
-type SavedReport = { entries: Entry[]; checkedAt: string | null };
+type SavedReport = { entries: Entry[]; query: string; checkedAt: string | null };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
 const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
@@ -112,6 +118,11 @@ function readableUrl(url: string) {
   }
 }
 
+/** A SIM word standing alone, and not "no SIM" or "SIM гүй". */
+const CELLULAR = /(?<![a-zа-яөүё0-9])(?:cellular|lte|4g|5g|esim|(?<!\b(?:no|without)[\s-]{1,3})(?:sim|сим)(?![\s-]{0,3}гүй))(?![a-zа-яөүё0-9])/i;
+
+export const saysCellular = (title: string) => CELLULAR.test(title);
+
 /** The report's own rule, where too few listings never have an outlier. */
 function demoted(listings: Listing[]) {
   const kept = new Set(splitListings(listings).exact);
@@ -141,12 +152,18 @@ function readReport(report: Record<string, unknown>): SavedReport {
     const url = readableUrl(listing.url);
     const specs = isRecord(saved) ? savedSpecs(saved) : old ? readSpecs({ title, url }) : {};
     // An accessory can have only the device's name as its title: the saved list must not see it.
-    const device = accessoryVerdict(title, url) === "no" && !cheap.has(listing);
-    const model = device ? matchModel(title) : null;
-    const words = model ? model.id : modelWords(title, specs);
-    return { listing, specs, model, name: words && `${model ? "list" : device ? "device" : "other"}:${words}` };
+    const plain = accessoryVerdict(title, url) === "no";
+    const match = plain ? matchModel(title) : null;
+    // A very old device is cheap too: at or above its own used price it is not taken for an accessory.
+    const used = match && usedPrice(match.id);
+    const outlier = cheap.has(listing) && !(used && listing.price >= used.low);
+    const model = outlier ? null : match;
+    // Every phone has a SIM, so only an iPad is split by it.
+    const cellular = !!model?.id.startsWith("ipad") && saysCellular(title);
+    const words = model ? `${model.id}${cellular ? ":cellular" : ""}` : modelWords(title, specs);
+    return { listing, specs, model, cellular, outlier, name: words && `${model ? "list" : plain && !outlier ? "device" : "other"}:${words}` };
   });
-  return { entries, checkedAt: typeof report.checkedAt === "string" && !Number.isNaN(Date.parse(report.checkedAt)) ? report.checkedAt : null };
+  return { entries, query: typeof report.query === "string" ? report.query : "", checkedAt: typeof report.checkedAt === "string" && !Number.isNaN(Date.parse(report.checkedAt)) ? report.checkedAt : null };
 }
 
 // ---------------------------------------------------------------- one product
@@ -206,7 +223,13 @@ function shopValues(entries: Entry[], key: SpecKey): ShopValue[] {
   return [...values].map(([value, sellers]) => ({ value, sellers: [...sellers] }));
 }
 
-type Group = { ticked: Entry; model: SpecModel | null; members: Entry[] };
+type Group = { ticked: Entry; model: SpecModel | null; members: Entry[]; cheap: boolean };
+
+/** The one RAM size of a storage size, when the maker sells it with one only. */
+const ramRule = (model: SpecModel, storage: string) => model.ramByStorage?.rules.find((rule) => rule.storage.includes(storage))?.ram;
+
+/** True when a buyer chooses the RAM, so another size is another product. */
+const freeRam = (model: SpecModel, storage: string) => !!model.ram && model.ram.min !== model.ram.max && !ramRule(model, storage);
 
 /** The ticked listing with the others that are surely the same product. */
 function sameProduct(ticked: Entry, entries: Entry[]): Group {
@@ -214,15 +237,16 @@ function sameProduct(ticked: Entry, entries: Entry[]): Group {
   const named = ticked.name ? entries.filter(({ name }) => name === ticked.name) : [ticked];
   const cheap = new Set(outliers(named.map(({ listing }) => listing)));
   // Probably a part or an accessory with the product's name: it gets nothing from the saved list.
-  if (cheap.has(ticked.listing)) return { ticked, model: null, members: [ticked] };
-  const alone = { ticked, model, members: [ticked] };
+  if (cheap.has(ticked.listing)) return { ticked, model: null, members: [ticked], cheap: true };
+  const alone = { ticked, model, members: [ticked], cheap: false };
   if (model && !specs.storage) return alone;
   const peers = named.filter((entry) => !cheap.has(entry.listing) && entry.specs.storage?.value === specs.storage?.value);
-  if (model) return { ticked, model, members: peers };
+  // The specs that can still split the peers: the saved model settles all of them but a RAM the buyer chooses.
+  const keys = !model ? SPEC_KEYS : freeRam(model, specs.storage?.value ?? "") ? (["ram"] as const) : [];
   // When the peers are several products, a listing that does not say which one it is belongs to none of them.
-  const apart = SPEC_KEYS.filter((key) => shopValues(peers, key).length > 1);
+  const apart = keys.filter((key) => shopValues(peers, key).length > 1);
   if (apart.some((key) => !specs[key])) return alone;
-  return { ticked, model, members: peers.filter((entry) => apart.every((key) => entry.specs[key]?.value === specs[key]?.value)) };
+  return { ticked, model, members: peers.filter((entry) => apart.every((key) => entry.specs[key]?.value === specs[key]?.value)), cheap: false };
 }
 
 // ---------------------------------------------------------------- the result
@@ -242,7 +266,7 @@ function compareSpecs(model: SpecModel | null, members: Entry[]): CompareProduct
   const [screen, ram, storage, chip] = SPEC_KEYS.map((key) => fromShops(members, key));
   if (!model) return { screen, ram, storage, chip };
   const size = storage.state === "stated" ? storage.value : "";
-  const narrowed = model.ramByStorage?.rules.find((rule) => rule.storage.includes(size))?.ram;
+  const narrowed = ramRule(model, size);
   const oneRam = model.ram && model.ram.min === model.ram.max;
   return {
     screen: model.screen ? { state: "list", value: model.screen, ...(model.marketed && model.marketed !== model.screen ? { marketed: model.marketed } : {}) } : screen,
@@ -252,25 +276,41 @@ function compareSpecs(model: SpecModel | null, members: Entry[]): CompareProduct
   };
 }
 
-function toProduct({ ticked, model, members }: Group, checkedAt: string | null): CompareProduct {
+/** The saved model with what tells this product apart from others of the model. */
+function modelName(model: SpecModel, { specs, cellular }: Entry) {
+  const storage = specs.storage?.value;
+  const ram = freeRam(model, storage ?? "") ? specs.ram?.value : undefined;
+  const memory = ram ? (storage ? `${ram} / ${storage}` : `${ram} RAM`) : storage;
+  return [model.name, memory, cellular ? "Cellular" : ""].filter(Boolean).join(" ");
+}
+
+function toProduct({ ticked, model, members, cheap }: Group, { query, checkedAt }: SavedReport): CompareProduct {
   // All members are this product, whatever the search called them, so the report's rule sees them as exact.
   const { exact } = splitListings(members.map(({ listing }): Listing => ({ ...listing, match: "exact" })));
   const { title, price } = ticked.listing;
   return {
-    name: model ? [model.name, ticked.specs.storage?.value].filter(Boolean).join(" ") : title,
+    name: model ? modelName(model, ticked) : title,
     title,
     modelId: model?.id ?? null,
     price: exact.length ? { state: "range", low: exact[0].price, high: exact[exact.length - 1].price } : { state: "sold_out", lastPrice: price },
     offers: members.map(({ listing }) => ({ seller: listing.seller, title: listing.title, price: listing.price, url: listing.url, stock: listing.stock })).sort((a, b) => a.price - b.price),
     specs: compareSpecs(model, members),
     used: model && usedPrice(model.id),
+    maybeAccessory: cheap || ticked.outlier || accessoryVerdictFor(query, title, readableUrl(ticked.listing.url)) === "unsure",
     checkedAt,
   };
 }
 
 const failed = (code: CompareError["code"], picks: number[] = []): CompareOutcome => ({ ok: false, error: { code, picks } });
 
-const isSameListing = ({ listing: a }: Entry, { listing: b }: Entry) => a.seller === b.seller && a.url === b.url && a.price === b.price && a.title === b.title;
+/** Between two searches the price can change. Then only two stated storage sizes tell two listings of one address apart. */
+function isSameListing(one: Entry, two: Entry, twoReports: boolean) {
+  const { listing: a, specs } = one;
+  const { listing: b } = two;
+  if (a.seller !== b.seller || a.url !== b.url || a.title !== b.title) return false;
+  const [first, second] = [specs.storage?.value, two.specs.storage?.value];
+  return a.price === b.price || (twoReports && !(first && second && first !== second));
+}
 
 /** `reports` holds the parsed JSON of each picked report by its id. A report that is not there (or null) is an error of its picks. */
 export function compareProducts(reports: ReadonlyMap<string, unknown>, picks: readonly ComparePick[]): CompareOutcome {
@@ -291,8 +331,8 @@ export function compareProducts(reports: ReadonlyMap<string, unknown>, picks: re
       const second = found[other];
       // Two searches can find the same product in different shops.
       const entries = report === second.report ? report.entries : [...report.entries, ...second.report.entries];
-      if (isSameListing(ticked, second.ticked) || sameProduct(ticked, entries).members.includes(second.ticked)) return failed("same_product", [index, other]);
+      if (isSameListing(ticked, second.ticked, report !== second.report) || sameProduct(ticked, entries).members.includes(second.ticked)) return failed("same_product", [index, other]);
     }
   }
-  return { ok: true, products: found.map(({ ticked, report }) => toProduct(sameProduct(ticked, report.entries), report.checkedAt)) };
+  return { ok: true, products: found.map(({ ticked, report }) => toProduct(sameProduct(ticked, report.entries), report)) };
 }
