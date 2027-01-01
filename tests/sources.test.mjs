@@ -267,7 +267,7 @@ test("accessories: bag: цүнх is an accessory, a device sold with one is not"
   assert.equal(isAccessory("Цүнх MacBook Air 13"), true);
   assert.equal(isAccessory("Lenovo IdeaPad 3 цүнхтэй"), false);
   assert.equal(isAccessory("Lenovo IdeaPad 3 + цүнх"), false);
-  assert.equal(isAccessory("Lenovo IdeaPad 3, цүнх бэлэгтэй"), false);
+  assert.equal(isAccessory("Lenovo IdeaPad 3 цүнх дагалдана"), false);
 });
 
 test("accessories: the address counts when the title says nothing about it", async () => {
@@ -418,12 +418,50 @@ test("accessories: registry: a keyboard search still drops covers, cases and cab
 test("accessories: registry: a laptop sold with a gift bag stays", async () => {
   await expectShown([
     ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 цүнх дагалдана", "exact"],
-    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 8GB 256GB + үнэгүй цүнх", "exact"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 8GB 256GB + үнэгүй цүнх", "near"],
     ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 + үнэгүй цүнх", "near"],
     ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 + mouse, цүнх", "near"],
     ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 Бэлэг: цүнх", "near"],
     ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 (цүнх, хулгана бэлгэнд)", "near"],
+    // Any product, not only the names the keyboard rule knows.
+    ["Dell Inspiron 15", "Dell Inspiron 15 цүнхтэй", "exact"],
+    ["HP Pavilion 15", "HP Pavilion 15 + цүнх", "exact"],
+    ["Canon EOS R50", "Canon EOS R50 цүнхтэй", "exact"],
+    ["Canon EOS R50", "Canon EOS R50 цүнх дагалдана", "exact"],
+    ["Asus TUF F15", "Asus TUF F15, цүнх бэлэг", "near"],
   ]);
+});
+
+test("accessories: registry: a bag or a keyboard for a Plus tablet is never exact", async () => {
+  await expectShown([
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ Keyboard", "near"],
+    ["Samsung Galaxy Tab S9 Plus", "Samsung Galaxy Tab S9 Plus Keyboard", "near"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ цүнх", "near"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ 5G 256GB ны цүнх", "near"],
+    ["Xiaomi Redmi Pad SE", "Xiaomi Redmi Pad SE 8+256GB цүнх", "near"],
+    ["iPad Air 11", "iPad Air 11 Wi-Fi + Cellular цүнх", "near"],
+    ["iPad Air 11", "iPad Air 11 Wi-Fi + Cellular Keyboard", "near"],
+    ["iPad", "iPad and Tablet Bluetooth Keyboard", "near"],
+    ["iPad", "iPad & Tablet Keyboard", "near"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ 256GB", "exact"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ with Keyboard", "exact"],
+  ]);
+});
+
+test("accessories: registry: a set that names the keyboard first is near without a memory size", async () => {
+  await expectShown([
+    ["iPad Air", "Magic Keyboard + iPad Air 11 M2", "near"],
+    ["iPad Air", "Magic Keyboard iPad Air 11 M2 хамт", "near"],
+    ["iPad Air", "Magic Keyboard + iPad Air 11 M2 128GB", "exact"],
+    ["iPad Air", "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3)", "dropped"],
+  ]);
+});
+
+test("accessories: the rules stay fast on a long title", async () => {
+  const { accessoryVerdictFor } = await import("../lib/accessories.ts");
+  const started = performance.now();
+  for (const part of ["цүнх ", "+ ", " +   цүнх", "with a ", "ipad keyboard ", "цүнх   "]) accessoryVerdictFor("iPad", part.repeat(20000), "");
+  assert.ok(performance.now() - started < 2000);
 });
 
 test("plus: registry: the + of a display standard, a chip or a bundle is not a Plus", async () => {

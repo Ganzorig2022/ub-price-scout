@@ -5,22 +5,26 @@
 const ACCESSORY_RE = /\b(?:case|cover|protector|screen|glass|film|tempered|skin|sleeve|bag|stand|strap|band|charger|cable|adapter|dock|hub|mount|holder|pencil|stylus)\b|наалт|гэр|хайрцаг|цэнэглэгч|tseneglegch|кабель|хамгаалалт|бүрээс|оосор|дагалдах/i;
 
 const BAG_RE = /цүнх/i;
-/** "+ цүнх": the bag comes with what stands before it. */
-const BAG_ADDED_BEFORE_RE = /\+\s{0,3}$/;
-/** "цүнхтэй" (with a bag), "цүнх бэлэг" (as a gift), "цүнх дагалдана" (comes with), "цүнх хамт" (together). */
-const BAG_ADDED_AFTER_RE = /^[\s-]{0,3}(?:тэй|бэлэг|дагалд|хамт)/i;
-/** Words, anywhere in the title, that say something is given along. */
-const EXTRA_RE = /\+|бэлэг|бэлг|үнэгүй|дагалд|хамт/i;
+/**
+ * The only wordings that surely mean "the product, with a bag": "цүнхтэй", " + цүнх", "цүнх дагалдана".
+ * The "+" needs a space before it: in "Tab S9+ цүнх" it belongs to the tablet's name.
+ */
+const BAG_INCLUDED_RE = /цүнхтэй|\s\+\s{0,3}цүнх|цүнх\s{1,3}дагалд(?!ах)/i;
 
 const KEYBOARD_RE = /\bkeyboards?\b/i;
 /** Tablets: a keyboard is sold separately. A bare "pad" or "tablet" is not enough ("keyboard with touch pad", "for phone, tablet, PC"). */
 const TABLET_RE = /\b(?:ipad|matepad|mediapad|surface|galaxy\s{1,3}tab|tab\s{1,3}[a-z]?\d{1,2}|(?:xiaomi|redmi|poco|honor|huawei|oneplus|lenovo)\s{1,3}(?:pad|tab))\b/i;
 /** Laptops: a keyboard is part of the device. A Surface Laptop or Surface Book is one, not a Surface tablet. */
 const LAPTOP_RE = /\b(?:macbook|ideapad|thinkpad|thinkbook|vivobook|zenbook|chromebook|matebook|surface\s{1,3}(?:laptop|book))\b/i;
-/** Memory or a radio in front of the keyboard describes a device: a keyboard has neither. */
-const DEVICE_SPEC_RE = /(?<![\d.])(?:64|128|256|512|1024)(?![\d.])|\d{1,4}\s{0,3}(?:gb|tb|гб|тб)|\bwi[\s-]?fi\b|\bcellular\b|\blte\b/i;
-/** "… with Apple Magic" right before "keyboard". The words between carry no digit, so "4th and 5th gen Magic Keyboard" does not count. */
-const JOINED_BEFORE_RE = /(?:\b(?:with|and|plus|incl|including|includes|included)\b|w\/|[+&])[\s.:]{0,3}(?:[a-z]{1,15}[\s-]{1,3}){0,3}$/i;
+/** Memory describes a device: a keyboard has none. */
+const DEVICE_SPEC_RE = /(?<![\d.])(?:64|128|256|512|1024)(?![\d.])|\d{1,4}\s{0,3}(?:gb|tb|гб|тб)/i;
+/**
+ * "… with Apple Magic" right before "keyboard". The words between carry no digit, so "4th and 5th gen Magic Keyboard" does not count.
+ * A "+" joins only with a space before it or a letter right after it: "Tab S9+ Keyboard" is a keyboard for the S9+.
+ */
+const JOINED_BEFORE_RE = /(?:\b(?:with|incl|including|includes|included)\b|w\/|\s\+(?!\s{0,3}cellular)|\+(?=[a-z]))[\s.:]{0,3}(?:[a-z]{1,15}[\s-]{1,3}){0,3}$/i;
+/** Between a keyboard and the device after it: maybe a set ("Magic Keyboard + iPad Air 11 M2"). */
+const MAYBE_SET_RE = /[+&]|\bwith\b/i;
 /** "-тай" (with), "хамт" (together), "бэлэг" (gift), "дагалдана" (comes with) right after "keyboard". */
 const JOINED_AFTER_RE = /^[\s-]{0,3}(?:той|тай|тэй|(?:ийн\s{1,3})?хамт|бэлэг|дагалд|included)/i;
 
@@ -44,7 +48,8 @@ function keyboardRole(text: string): "none" | "sold" | "unsure" | "included" | "
   if (laptopFirst) return "included";
   if (deviceFirst) return DEVICE_SPEC_RE.test(after) ? "included" : "unsure";
   if (!device) return "alone";
-  return DEVICE_SPEC_RE.test(after) ? "included" : "sold";
+  if (DEVICE_SPEC_RE.test(after)) return "included";
+  return MAYBE_SET_RE.test(after.slice(0, device.index)) || /хамт/i.test(after) ? "unsure" : "sold";
 }
 
 function keyboardVerdict(text: string): AccessoryVerdict {
@@ -52,18 +57,9 @@ function keyboardVerdict(text: string): AccessoryVerdict {
   return role === "sold" ? "yes" : role === "unsure" ? "unsure" : "no";
 }
 
+/** A bag for the product and a product with a gift bag are written almost the same, so most titles with a bag are unsure. */
 function bagVerdict(text: string): AccessoryVerdict {
-  const found = BAG_RE.exec(text);
-  if (!found) return "no";
-  const before = text.slice(0, found.index);
-  const after = text.slice(found.index + found[0].length);
-  const deviceBefore = TABLET_RE.test(before) || LAPTOP_RE.test(before) || DEVICE_SPEC_RE.test(before);
-  if (deviceBefore && (BAG_ADDED_BEFORE_RE.test(before) || BAG_ADDED_AFTER_RE.test(after))) return "no";
-  const spec = DEVICE_SPEC_RE.test(text);
-  const extra = EXTRA_RE.test(text);
-  if (spec && extra) return "no";
-  if (spec || (extra && (TABLET_RE.test(text) || LAPTOP_RE.test(text)))) return "unsure";
-  return "yes";
+  return !BAG_RE.test(text) || BAG_INCLUDED_RE.test(text) ? "no" : "unsure";
 }
 
 /** The strongest answer of the word list and the two rules. `skip` switches off a rule the user's query asks about. */
@@ -73,7 +69,7 @@ function judge(title: string, url: string, skip: { keyboard?: boolean; bag?: boo
   // The title decides about its own keyboard and bag: an address loses the "+" and the commas.
   const keyboard = skip.keyboard ? "no" : keyboardVerdict(KEYBOARD_RE.test(title) ? title : text);
   const bag = skip.bag ? "no" : bagVerdict(BAG_RE.test(title) ? title : text);
-  if (keyboard === "yes" || bag === "yes") return "yes";
+  if (keyboard === "yes") return "yes";
   return keyboard === "unsure" || bag === "unsure" ? "unsure" : "no";
 }
 
