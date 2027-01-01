@@ -1,0 +1,728 @@
+{
+ "itstore": [
+  {
+   "_source": {
+    "name": "Apple iPad Air 11 inch, M4 Chip, Wi-Fi, 128GB, Blue",
+    "slug": "apple-ipad-air-11-inch-m4-chip-wi-fi-128gb-blue-mh314zpa-62e0",
+    "price": 3299000,
+    "selling_price": 2999000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "display": "11 инч",
+     "display_resolution": "2360 x 1640 px",
+     "os": "IpadOS",
+     "internal_storage": "128GB",
+     "ram": "12GB",
+     "rear_camera_resolution": "12MP",
+     "front_camera_resolution": "12MP",
+     "Видео бичлэг": "4K@24/25/30/60fps",
+     "chipset": "M4",
+     "gpu": "9-Core",
+     "cpu": "8-core",
+     "size": "247.6 x 178.5 x 6.1 мм",
+     "weight": "464 гр кг",
+     "color": "blue",
+     "keyword_tag_type": "Air",
+     "warranty": "12 сар",
+     "brand": "iTStore"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3/M2/5th gen/4th gen), US English, Black",
+    "slug": "apple-magic-keyboard-ipad-air-11-inch-for-m4-m3-m2-5th-gen-4th-gen-us-english-black",
+    "price": 1399000,
+    "selling_price": 1399000,
+    "total_on_hand": 8,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "keyword_tag_type": "iPad Air",
+     "connectivity": "Smart Connector, USB-C",
+     "Таарах загвар": "iPad Air 11-inch for M4, M3, M2, 5th gen, 4th gen",
+     "color": "black",
+     "warranty": "12 сар",
+     "brand": "iTStore"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy S26, 12GB, 512GB, Violet",
+    "slug": "galaxy-s26-12-512gb-violet-101327110091312",
+    "price": 4499000,
+    "selling_price": 4499000,
+    "total_on_hand": 2,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "size": "149.6 x 71.7 x 7.2 мм",
+     "weight": "167 гр",
+     "display": "6.3 инч",
+     "display_resolution": "1080 x 2340 px",
+     "internal_storage": "512GB",
+     "ram": "12GB",
+     "os": "Android 16, up to 7 major Android upgrades, One UI 8.5",
+     "rear_camera_resolution": "50 MP, f/1.8, 24mm (wide), 1/1.56\", 1.0µm, dual pixel PDAF, OIS \r\n10 MP, f/2.4, 67mm (telephoto), 1/3.94\", 1.0µm, PDAF, OIS, 3x optical zoom \r\n12 MP, f/2.2, 13mm, 120˚ (ultrawide), 1/2.55\" 1.4µm, Super Steady video",
+     "front_camera_resolution": "12 MP, f/2.2, 26mm (wide), 1/3.2\", 1.12µm, dual pixel PDAF",
+     "color": "violet",
+     "chipset": "Qualcomm SM8850-AC Snapdragon 8 Elite Gen 5 (3 nm) - US/CN \r\nExynos 2600 (2 nm) - ROW",
+     "battery": "Li-Ion 4300 mAh",
+     "gpu": "Adreno 840 - US/CN \r\nXclipse 960 - ROW",
+     "cpu": "Octa-core (2x4.74 GHz Oryon V3 Phoenix L + 6x3.62 GHz Oryon V3 Phoenix M) - US/CN",
+     "warranty": "12 сар",
+     "keyword_tag_type": "S26",
+     "brand": "SAMSUNG"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy Watch 8, 40mm, Silver",
+    "slug": "samsung-galaxy-watch-8-40mm-silver",
+    "price": 1449000,
+    "selling_price": 1449000,
+    "total_on_hand": 5,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "display": "40mm",
+     "display_resolution": "438 x 438 px",
+     "battery_life": "40 цаг",
+     "storage": "32GB",
+     "Water Resistant": "5 ATM",
+     "chipset": "Exynos W1000",
+     "connectivity": "Wi-Fi, Bluetooth, NFC, GPS",
+     "weight": "30 гр",
+     "warranty": "6 сар",
+     "keyword_tag_type": "Watch 8",
+     "brand": "Samsung"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo IdeaPad Slim 3 15IRH10, Intel Core i5-13420H, 15.3 inch WUXGA, 8GB DDR5-4800, 512GB SSD, Intel UHD Graphics, 3-Cell 50Wh, 65W, 1CourierCarryin, No OS - Luna Grey",
+    "slug": "lenovo-ideapad-slim-3-15irh10-intel-core-i5-13420h-15-3-inch-wuxga-8gb-ddr5-4800-512gb-ssd-intel-uhd-graphics-3-cell-50wh-65w-1couriercarryin-no-os-luna-grey-961d",
+    "price": 3737900,
+    "selling_price": 3737900,
+    "total_on_hand": 86,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "intent": "Ажлын хэрэглээнд зориулсан",
+     "display": "15.3\", Мэдрэгчгүй",
+     "display_resolution": "1920 x 1200 px",
+     "processor": "Intel Core i5",
+     "processor_model": "Intel Core i5-13420H",
+     "ram": "8GB",
+     "storage": "512GB",
+     "storage_type": "SSD",
+     "platform_os": "No OS",
+     "gpu": "Intel UHD Graphics",
+     "cpu": "8-core",
+     "Батарей": "3-Cell, 50Wh",
+     "size": "34.3 x 24 x 1.8 см",
+     "weight": "1.6 кг",
+     "color": "Luna Grey",
+     "warranty": "24 сар",
+     "keyword_tag_type": "IdeaPad",
+     "brand": "LENOVO"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo IdeaPad Slim 3 16IPH11, Intel Core Ultra 5-322, 16 inch WUXGA, 24GB (1x16GB + 1x8GB) DDR5, 512GB SSD, Intel Graphics, 3 Cell 60Wh, Win 11 Home, Backlit - Luna Grey",
+    "slug": "lenovo-ideapad-slim-3-16iph11-intel-core-ultra-5-322-16-inch-wuxga-16gb-ddr5-512gb-ssd-intel-graphics-3-cell-60wh-win-11-home-backlit-luna-grey-us-luna-grey",
+    "price": 4262900,
+    "selling_price": 4262900,
+    "total_on_hand": 1,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "keyword_tag_type": "IdeaPad",
+     "intent": "Энгийн хэрэглээнд зориулсан",
+     "display": "16\", Мэдрэгчгүй",
+     "display_resolution": "1920 x 1200 px",
+     "processor": "Intel Core Ultra 5",
+     "processor_model": "Intel Core Ultra 5-322",
+     "ram": "24GB (1x16GB + 1x8GB)",
+     "storage": "512GB",
+     "storage_type": "SSD",
+     "platform_os": "Windows 11 Home",
+     "Батарей": "3-Cell, 60Wh",
+     "gpu": "Intel Graphics",
+     "cpu": "6-core",
+     "size": "36 x 25 x 1.8 см",
+     "weight": "1.73 кг кг",
+     "color": "Luna Grey",
+     "warranty": "24 сар",
+     "brand": "LENOVO"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo Essential USB Mouse, Black",
+    "slug": "lenovo-essential-usb-mouse-black-4y50r2086",
+    "price": 25800,
+    "selling_price": 25800,
+    "total_on_hand": 17,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "mouse_type": "Wired",
+     "connectivity": "USB-A",
+     "Sensor": "Оптик",
+     "Polling rate": "125Hz",
+     "switch_lifecycle": "3M clicks",
+     "battery": "Батарей шаардлагагүй",
+     "battery_life": "-",
+     "mouse_movement_precision": "1600 dpi",
+     "mouse_buttons": "3",
+     "hand_orientation": "Баруун",
+     "scroll_type": "Scroll wheel",
+     "Дэмжих үйлдлийн систем": "Windows 7/8/8.1/10/11",
+     "size": "6.2 x 11.1 x 3.4 см",
+     "cord_length": "1.8 м",
+     "weight": "70  гр",
+     "color": "black",
+     "material": "Plastic",
+     "warranty": "3 сар",
+     "brand": "LENOVO"
+    },
+    "description": ""
+   }
+  }
+ ],
+ "pcmall": [
+  {
+   "_source": {
+    "name": "Apple iPad Air M1-Chip 64GB Pink",
+    "slug": "apple-ipad-air-m1-chip-64gb-pink-100206097-emd_cloned",
+    "price": 2499900,
+    "selling_price": 2499900,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "Дэлгэц / Display": "10.9”Liqiud Retina True Tone Display (2360 by 1640 resolution at 264 ppi) Fully laminated Wide color display (P3)",
+     "Процессор / CPU": "M1 Chip with next-generation Neural Engine 8-core CPU 8-core graphics",
+     "Багтаамж / Storage": "64GB Storage",
+     "Үндсэн камер / Main camera": "12MP Wide Camera: 4K video 1080p HD video recording",
+     "Урд камер / Front camera": "12MP Ultra-Wide Front Camera - Center Stage",
+     "brand": "Apple"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Apple iPad Air 13 inch M2-Chip Wi-Fi 128GB",
+    "slug": "apple-ipad-air-13-inch-m2-chip-wi-fi-128gb",
+    "price": 3599900,
+    "selling_price": 3599900,
+    "total_on_hand": 5,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "Apple"
+    },
+    "description": "Brand -  AppleModel name -  iPad AirMemory storage capacity - 128 GBScreen size - 13 InchesDisplay resolution maximum - 2732 x 2048 PixelsOperating system -  iOSColour -Blue , purpleRAM memory installed size -  8 GB"
+   }
+  },
+  {
+   "_source": {
+    "name": "Apple iPad Air M1-Chip Wi-Fi 64GB Blue MM9E3ZA/A\t",
+    "slug": "apple-ipad-air-m1-chip-wi-fi-64gb-blue-mm9e3za-a",
+    "price": 2499900,
+    "selling_price": 2499900,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "Apple"
+    },
+    "description": "Спикер:Тийм\nМикрофон:Тийм\nГүн:6.1 мм\nДэлгэцийн хэмжээ:10.9 инч\nДэлгэцийн төрөл:IPS LCD\nӨндөр:247 мм\nКамера 1:12 MP\nКамерын төрөл:Single\nКамера видео:1080p\nҮйлдэлийн систем:Apple iOS\nSelfie камера 1:12 MP\nСэлфи камерын төрөл:Single\nСэлфи видео:1080p\nМэдрэгч технологи:Multi-touch\nМэдрэгч төрөл:Resistive Touch\nЖин:0.46 кг\nӨргөн:178 мм\nДэлгэцийн Нягтаршил:2360 x 1640"
+   }
+  },
+  {
+   "_source": {
+    "name": "Apple iPad Air 10.9\" Wi-Fi Cellular 64GB Green MYH12ZA/A",
+    "slug": "apple-ipad-air-10-9-64gb-wifi-cellular-green-myh12za",
+    "price": 2899900,
+    "selling_price": 2899900,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "Display\t": " Liquid Retina display",
+     "processor": "Apple A14 Bionic",
+     "storage": "64GB",
+     "camera": "1 - 7 MP photo/1080p HD video FaceTime HD, 1 - 12 MP Wide rear",
+     "Communication": "Wifi Cellular",
+     "Дагалдах хэрэгсэл ": "USB-C Charge Cable, 20W USB-C Power Adapter",
+     "warranty": "1 жил",
+     "brand": "Apple"
+    },
+    "description": "\n\n\nDisplay\n\n\nPixel density\n264 ppi\n\n\nDisplay resolution\n2360 x 1640 pixels\n\n\nDisplay technology\nIPS\n\n\nDisplay brightness\n500 cd/m²\n\n\nDisplay diagonal\n27.7 cm (10.9\")\n\n\nFingerprint resistant\nYes\n\n\nAnti-reflective coating\nYes\n\n\nProcessor\n\n\nProcessor model\nA14\n\n\nProcessor cores\n6\n\n\nProcessor family\nApple\n\n\nStorage\n\n\nStorage media\nFlash\n\n\nInternal storage capacity\n64 GB\n\n\nCard reader integrated\nNo\n\n\nCompatible memory cards\nNot supported\n\n\nGraphics\n\n\nGraphics adapter family\nApple\n\n\nAudio\n\n\nNumber of built-in speakers\n2\n\n\nNumber of microphones\n2\n\n\nCamera\n\n\nRear camera type\nSingle camera\n\n\nRear camera aperture number\n1.8\n\n\nImage stabilizer\nYes\n\n\nScreen flash\nYes\n\n\nFront camera aperture number\n2\n\n\nVideo recording modes\n1080p\n\n\nVideo stabilizer\nYes\n\n\nGeotagging\nYes\n\n\nRear camera resolution (numeric)\n12 MP\n\n\nFront camera\nYes\n\n\nFront camera resolution (numeric)\n7 MP\n\n\nAuto focus\nYes\n\n\nVideo recording\nYes\n\n\nNetwork\n\n\nMobile network connection\nNo\n\n\nTop Wi-Fi standard\nWi-Fi 6 (802.11ax)\n\n\nWi-Fi standards\n802.11a,802.11ad,802.11b,802.11g,Wi-Fi 4 (802.11n),Wi-Fi 5 (802.11ac),Wi-Fi 6 (802.11ax)\n\n\nBluetooth\nYes\n\n\nBluetooth version\n5.0\n\n\nPorts &amp; interfaces\n\n\nDocking connector type\nApple Smart Connector\n\n\nUSB 3.2 Gen 2 (3.1 Gen 2) Type-C ports quantity\n1\n\n\nNavigation\n\n\nAssisted GPS (A-GPS)\nNo\n\n\nSensors\n\n\nAccelerometer\nYes\n\n\nAmbient light sensor\nYes\n\n\nGyroscope\nYes\n\n\nElectronic compass\nYes\n\n\nDesign\n\n\nDevice type\nFull-size tablet\n\n\nForm factor\nSlate\n\n\nProduct colour\nGreen\n\n\nFingerprint reader\nYes\n\n\nPerformance\n\n\nOperating system installed\niOS 14\n\n\nPosition location\nYes\n\n\nBarometer\nYes\n\n\niBeacon\nYes\n\n\nPassword protection\nYes\n\n\nAssisted GPS (A-GPS)\nNo\n\n\nAccelerometer\nYes\n\n\nAmbient light sensor\nYes\n\n\nGyroscope\nYes\n\n\nWindows operating systems supported\nYes\n\n\nMac operating systems supported\nYes\n\n\nElectronic compass\nYes\n\n\nWi-Fi positioning\nYes\n\n\nTechnical details\n\n\nDevice type\nFull-size tablet\n\n\nForm factor\nSlate\n\n\nProduct colour\nGreen\n\n\nSecurity\n\n\nPassword protection\nYes\n\n\nFingerprint reader\nYes\n\n\nSoftware\n\n\nPlatform\niOS\n\n\nVirtual assistant\nApple Siri\n\n\nWindows operating systems supported\nYes\n\n\nMac operating systems supported\nYes\n\n\nOperating system installed\niOS 14\n\n\nBattery\n\n\nBattery technology\nLithium Polymer (LiPo)\n\n\nBattery capacity (Watt-hours)\n28.6 Wh\n\n\nBattery life (max)\n10 h\n\n\nPower\n\n\nAC adapter power\n20 W\n\n\nWeight &amp; dimensions\n\n\nWidth\n178.5 mm\n\n\nDepth\n6.1 mm\n\n\nHeight\n247.6 mm\n\n\nWeight\n458 g\n\n\nPackaging content\n\n\nCables included\nUSB Type-C\n\n\nSystem requirements\n\n\nWindows operating systems supported\nYes\n\n\nMac operating systems supported\nYes\n\n\nOperational conditions\n\n\nOperating temperature (T-T)\n0 - 35 °C\n\n\nStorage temperature (T-T)\n-20 - 45 °C\n\n\nOperating relative humidity (H-H)\n5 - 95%\n\n\nOperating altitude\n0 - 3000 m\n\n\n"
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo V15 G4 i5-13420H 8GB 512GB SSD Black Business model",
+    "slug": "lenovo-v15-g4-i5-13420h-8gb-512gb-ssd-black-business-model",
+    "price": 1999900,
+    "selling_price": 1999900,
+    "total_on_hand": 1,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "LENOVO"
+    },
+    "description": "Үндсэн үзүүлэлтүүд\n\n\nПроцессор: Intel® Core™ i5-13420H (8 цөм: 4 өндөр гүйцэтгэлтэй + 4 үр ашигтай, нийт 12 урсгалтай), P-core 2.1GHz / 4.6GHz хүртэл, E-core 1.5GHz / 3.4GHz хүртэл, 12MB кэш\n\n\nСанах ой: 8GB DDR4-3200MHz (суурилуулсан), нэг нэмэлт SO-DIMM оролттой, нийт 16GB хүртэл өргөтгөх боломжтой\n\n\nХадгалах төхөөрөмж: 512GB M.2 2242 PCIe® 4.0×4 NVMe® SSD; 38Wh батарейтай загварууд нь нэмэлт 2.5\" HDD (1TB хүртэл) болон M.2 SSD (1TB хүртэл) дэмждэг\n\n\nДэлгэц: 15.6 инчийн Full HD (1920x1080) TN панель, 250 нит гэрэлтүүлэгтэй, 45% NTSC өнгөний хамрах хүрээтэй, гэрэл ойлгогчгүй\n\n\nГрафик: Intel® UHD Graphics (зарим эх сурвалжид Intel® Iris® Xe Graphics гэж дурдсан)\n\n\nҮйлдлийн систем: No\n\n\nЖин: 1.65 кг орчим\n\n\nӨнгө: Business Black\n\n\nБатерей: 38Wh, 65W адаптер\n\n\n\n🔌 Холболт ба Орц/Гарц\n\n\nUSB порт:\n\n\n1 x USB 2.0\n\n\n1 x USB 3.2 Gen 1\n\n\n1 x USB-C® 3.2 Gen 1 (өгөгдөл дамжуулах, Power Delivery 3.0 болон DisplayPort™ 1.2 дэмждэг)\n\n\n\n\nHDMI: 1 x HDMI® 1.4b\n\n\nАудио: 1 x 3.5mm чихэвч/микрофоны хос оролт\n\n\nEthernet: 1 x RJ-45 (100/1000M)\n\n\nКамер: HD 720p вэбкам, нууцлалын хаалттай\n\n\nАудио: Realtek® ALC3287 кодек, 1.5W x2 стерео чанга яригч, Dolby Audio™\n\n\n\n🔐 Аюулгүй байдал ба Нэмэлт боломжууд\n\n\nАюулгүй байдал:\n\n\nFirmware TPM 2.0 идэвхжүүлсэн\n\n\nKensington® Nano Security Slot™ (2.5 x 6 мм)\n\n\n\n\nКлавиатур: Англи хэлний, гэрэлтүүлэггүй\n\n\nМатериал: PC-ABS (дээд ба доод хэсэг)\n\n\nХэмжээ: 359.2 x 235.8 x 19.9 мм\n\n"
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo Thinkpad T14s ",
+    "slug": "lenovo-thinkpad-t14s-gen-3-i5-1240p-16gb-512gb-ssd-iris-xe-graphics-windows-10-pro-notebook",
+    "price": 5799900,
+    "selling_price": 5799900,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "LENOVO"
+    },
+    "description": "\n\n\n\n\nProcessor: \n\n\nIntel Core i5-1240P 12-Core 16-Thread Processor (1.70 GHz - 4.40 GHz)\n\n\n\nMemory:\n16GB LPDDR5-4800MHz (soldered)\n\n\nStorage:\n512GB PCIe 4.0 x4 NVMe M.2 SSD\n\n\n\nGraphics: \n\n\nIntel Iris Xe Graphics\n\n\n\n\nDisplay:\n\n\n14-inch WUXGA (1920 x 1200) IPS 300 nits anti-glare display\n\n\n\n\nOperating System:\n\n\nWindows 10 Pro\n\n\n\n\nOther features:\n\n\n\nFingerprint reader\nBacklit keyboard\nWiFi 6E\nBluetooth 5.2\nDolby Atmos speaker system\nIR camera\nTile ready\nThinkShield security features\nMIL-STD-810H durability\n\n\n\n\n\nDimensions:\n\n317.7 x 226.9 x 16.3 mm (12.51 x 8.93 x 0.64 inches)\n\n\n\nWeight:\n\nStarting at 1.25 kg (2.76 lbs)\n\n\n\n\n \n\n"
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo ThinkPad X1 Carbon G9 i5-1130G7 8GB 256GB SSD WUXGA FPT Backlit notebook",
+    "slug": "lenovo-thinkpad-x1-carbon-g9-i5-1130g7-8gb-256gb-ssd-wuxga-fpt-backlit-notebook",
+    "price": 5899900,
+    "selling_price": 5899900,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "LENOVO"
+    },
+    "description": "Specifications:- Product type: Notebook- Form factor: Clamshell.- Processor family: Intel® Core™ i5- Processor model: i5-1130G7- Processor frequency: 1.8 GHz.- Display diagonal: 34.3 cm (13.5´´)- HD type: Quad HD, Display resolution: 2256 x 1504 pixels, Touchscreen.- Internal memory: 8 GB- Internal memory type: LPDDR4x-SDRAM- Total storage capacity: 256 GB- Storage media: SSD.- On-board graphics card model: Intel Iris Xe Graphics"
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy S25+ 256GB",
+    "slug": "samsung-galaxy-s25-256gb",
+    "price": 4099900,
+    "selling_price": 3599900,
+    "total_on_hand": 12,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "Samsung"
+    },
+    "description": "Samsung Galaxy S25+\nMemory - 256GB 12GB RAM\nOS - Android 15, up to 7 major Android upgrades, One UI 7\nSim- Nano-SIM + eSIM\nDisplay -Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 2600 nits (peak)Size 6.7 inches, 110.2 cm2 (~91.6% screen-to-body ratio)Resolution- 1440 x 3120 pixels, 19.5:9 ratio (~513 ppi density)\nCamera -  50mp  4320p\nBattery- 4900 mAhCharging - 45W wired, PD3.0, 65% in 30 min\nColors - Icy Blue, Mint, Navy, Silver Shadow\n "
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy A05s 128GB ",
+    "slug": "samsung-galaxy-a05s-128gb",
+    "price": 649000,
+    "selling_price": 649000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "Samsung"
+    },
+    "description": "\nБатерей -5000\n\n\nДэлгэцийн хэмжээ -6.7\n\n\nКамерын төрөл - Triple\n\n\nКамера видео -1080i\n\n\nҮйлдлийн систем -Android OS\n\n\nСанах ой- 4 GB\n\n\nСэлфи камерын төрөл-Single\n\n\nСэлфи видео-1080i\n\n\nСим карт- Dual\n\n\nСим картны төрөл-Нано\n\n\nБагтаамж-128GB\n\n\nCPU- Octa-core (4x2.4 GHz Kryo 265 Gold &amp; 4x1.9 GHz Kryo 265 Silver)\n\n\nGPU-Adreno 610\n\n\nЧипсет- Qualcomm SM6225 Snapdragon 680 4G (6 nm)\n\n\nДэлгэцийн төрөл- PLS LCD, 90Hz\n\n\nДэлгэцийн нягтрал -1080 x 2400 pixels, 20:9 ratio (~393 ppi density)\n"
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy A55 128GB",
+    "slug": "Samsung Galaxy A55 128GB",
+    "price": 1799900,
+    "selling_price": 1799900,
+    "total_on_hand": 15,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "brand": "Samsung"
+    },
+    "description": "PLATFORM - OS Android 14, One UI 6.1Chipset Exynos 1480 (4 nm)CPU Octa-core (4x2.75 GHz Cortex-A78 &amp; 4x2.0 GHz Cortex-A55)\nDISPLAY  - Type Super AMOLED, 120Hz, HDR10+, 1000 nits (HBM)Size 6.6 inches, 106.9 cm2 (~85.8% screen-to-body ratio)Resolution 1080 x 2340 pixels, 19.5:9 ratio (~390 ppi density)Protection Corning Gorilla Glass Victus+Always-on display\nMemory - 128GB 8GB RAM\nMAIN CAMERA  / -  Triple 50 MP, f/1.8, (wide), 1/1.56\", 1.0µm, PDAF, OIS12 MP, f/2.2, 123˚ (ultrawide), 1/3.06\", 1.12µm5 MP, f/2.4, (macro)Features LED flash, panorama, HDRVideo 4K@30fps, 1080p@30/60fps, gyro-EIS\nBATTERY - Type Li-Ion 5000 mAh, non-removableCharging 25W wired\n "
+   }
+  }
+ ],
+ "turbotech": [
+  {
+   "_source": {
+    "name": "iPad Air 5th Generation 64GB Wifi Silver Used",
+    "slug": "ipad-air-5th-generation-64gb-wifi-silver-used-01030027",
+    "price": 1590000,
+    "selling_price": 1590000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "category": "Air",
+     "processor": "Apple M1 chip",
+     "storage": "64GB",
+     "color": "silver",
+     "condition": "Хуучин",
+     "screen_size": "10.9\"",
+     "Санах ойшил": "4GB",
+     "resolution": "1640x2360, Liquid Retina IPS LCD",
+     "brand": "Apple"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "iPad Air 5th Generation 64GB Wifi Starlight LL/A New",
+    "slug": "ipad-air-5th-generation-64gb-wifi-starlight-ll-a-new-01030006",
+    "price": 1990000,
+    "selling_price": 1990000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "condition": "Шинэ",
+     "Санах ойшил": "8GB",
+     "storage": "64GB",
+     "color": "Starlight",
+     "processor": "Apple M1 chip",
+     "category": "Air",
+     "resolution": "1640x2360, Liquid Retina IPS LCD",
+     "screen_size": "10.9\"",
+     "brand": "Apple"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy Book Alpha 2 i5-1165G7 16GB 512GB SSD FHD",
+    "slug": "samsung-galaxy-book-alpha-2-i5-1165g7-16gb-512gb-ssd-fhd-10010631-9096",
+    "price": 2390000,
+    "selling_price": 2390000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "category": "Оффис хэрэглээний",
+     "processor": "Intel Core i7 11-р үе",
+     "storage": "512GB SSD",
+     "color": "хөх",
+     "condition": "Хуучин",
+     "screen_size": "14\"",
+     "Санах ойшил": "16GB",
+     "resolution": "1920x1080, 60Hz, FHD",
+     "brand": "SAMSUNG"
+    },
+    "description": ""
+   }
+  }
+ ],
+ "next": [
+  {
+   "_source": {
+    "name": "Samsung Galaxy S26 /256GB/ Cobalt Violet",
+    "slug": "s26-256gb-violet",
+    "price": 4499900,
+    "selling_price": 3599900,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "display": "6.3 inches, 96.5 cm2 (~90.0% screen-to-body ratio)",
+     "resolution": "1080 x 2340 pixels, 19.5:9 ratio (~411 ppi density)",
+     "display_type": "Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 2600 nits (peak)",
+     "ram": "12GB",
+     "storage": "256GB",
+     "cpu": "Octa-core (2x4.74 GHz Oryon V3 Phoenix L + 6x3.62 GHz Oryon V3 Phoenix M)",
+     "chipset": "Exynos 2600 (2 nm)",
+     "os": "Android 16, up to 7 major Android upgrades, One UI 8.5",
+     "front_camera": "12 MP, f/2.2, 23mm (wide)",
+     "back_camera": "50 MP, f/1.8, 24mm (wide)",
+     "battery_size": "Li-Ion 4300 mAh",
+     "charge_time": "25W wired, PD3.0, 55% in 30 min",
+     "sim": "2 биет сим + 2 esim",
+     "Waterproof": "IP68 dust tight and water resistant (immersible up to 1.5m for 30 min)",
+     "brand": "SAMSUNG"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo LOQ 15IRH11E, Intel Core 5-205H, 15.3 inch WUXGA, 16GB DDR5-5200, 512GB SSD, NVIDIA GeForce RTX3050 4GB G6 128B, 4-Cell 60Wh, 135W, Backlit, No OS - Luna Grey",
+    "slug": "lenovo-loq-15irh11e-intel-core-5-205h-15-3-inch-wuxga-16gb-ddr5-5200-1tb-ssd-nvidia-geforce-rtx3050-4gb-g6-128b-4-cell-60wh-135w-backlit-no-os-luna-grey",
+    "price": 5284900,
+    "selling_price": 5284900,
+    "total_on_hand": 36,
+    "can_supply": true,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "intent": "Ажлын хэрэглээнд зориулсан",
+     "display": "15.3\", Мэдрэгчгүй",
+     "display_resolution": "1920 x 1200 px",
+     "processor": "Intel Core 5",
+     "processor_model": "Intel Core 5-205H",
+     "ram": "16GB",
+     "storage": "512GB",
+     "storage_type": "SSD",
+     "platform_os": "No OS",
+     "gpu": "NVIDIA GeForce RTX3050 4GB G6 128B",
+     "cpu": "8-core",
+     "Батарей": "4-Cell, 60Wh",
+     "size": "34.5 x 25.6 x 2.2 см",
+     "weight": "2.1 кг кг",
+     "color": "Luna Grey",
+     "warranty": "24 сар",
+     "keyword_tag_type": "LOQ",
+     "brand": "LENOVO"
+    },
+    "description": ""
+   }
+  }
+ ],
+ "citycomputer": [
+  {
+   "_source": {
+    "name": "iPad Air 13(M2) 2024 128GB KH/A",
+    "slug": "ipad_air_13-m2-_2024_128gb_kh-a",
+    "price": 3450000,
+    "selling_price": 3200000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "chipset": "Apple M2 chip",
+     "cpu": "Octa-core (4 performance cores and 4 efficiency cores)",
+     "gpu": "Apple GPU (9-core graphics)",
+     "memory_internal": "128GB 8GB RAM",
+     "Video": "4K@24/25/30/60fps, 1080p@25/30/60/120/240fps; gyro-EIS, ProRes (4K, 1080p)",
+     "single cam": "12 MP, f/2.4, 122˚ (ultrawide)",
+     "network": "GSM / HSPA / LTE / 5G",
+     "warranty": "12 сар",
+     "leasing_type": "Байгаа",
+     "brand": "Apple"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo IdeaPad 3 i3",
+    "slug": "ideadpad_3",
+    "price": 1760000,
+    "selling_price": 1760000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "Цөм / CPU": "Intel Core i3-1115G4",
+     "SSD M.2": "128GB",
+     "ram": "4 GB",
+     "Дүрсний карт / GPU": "Intel® UHD Graphics",
+     "display": "15.6\", Мэдрэгчгүй",
+     "brand": "LENOVO"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Lenovo ideaPad 5 15IAL7 i7-12Th  15.6\"",
+    "slug": "notebook-lenovo-ideapad-5-15ial7-i7-12th-touch-15-6",
+    "price": 3200000,
+    "selling_price": 3200000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "cpu": "12th Gen Intel® Core i7-1255U (10-core) Processor",
+     "hardssd": "M2 512gb",
+     "ram": "12 GB",
+     "gpu": "intel iris XE graphics",
+     "WEB CAMER": "FHD",
+     "wireless": "Wifi support",
+     "display": "15.7",
+     "warranty": "12 сар",
+     "leasing_type": "Байгаа",
+     "brand": "LENOVO"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "SSD Lenovo 240GB",
+    "slug": "ssd_lenovo_240",
+    "price": 132000,
+    "selling_price": 132000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "compatible_cpu": [
+      "LGA1700",
+      "LGA1200",
+      "LGA1151",
+      "LGA1150",
+      "LGA1155",
+      "AM5",
+      "AM4"
+     ],
+     "compatible_motherboard": [
+      "ATXam4",
+      "MicroATXam4",
+      "ATXam5",
+      "ATX1200",
+      "MicroATX1200",
+      "ATX1700",
+      "MicroATX1700",
+      "MicroATX1150",
+      "ATX1151",
+      "MicroATX1151",
+      "ATX1155"
+     ],
+     "compatible_graphics_card": [
+      "low_range",
+      "mid_range",
+      "top_range"
+     ],
+     "compatible_memory": [
+      "ddr2",
+      "ddr3",
+      "ddr4",
+      "ddr5"
+     ],
+     "compatible_ssd": "ssd",
+     "compatible_hdd": "hdd",
+     "compatible_cooling_fans": [
+      "cooler",
+      "led_fan"
+     ],
+     "compatible_power_supply": [
+      "400w",
+      "500w",
+      "530w",
+      "600w",
+      "750w",
+      "850w",
+      "1050w",
+      "1250w"
+     ],
+     "compatible_case": [
+      "mini_tower",
+      "mid_tower",
+      "full_tower"
+     ],
+     "type": "ssd",
+     "brand": "LENOVO"
+    },
+    "description": "PC Parts"
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy Watch 6",
+    "slug": "samsung-galaxy-watch-6",
+    "price": 1100000,
+    "selling_price": 870000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "chipset": "Exynos W930 (5 nm)",
+     "internal_storage": "16GB 2GB RAM",
+     "battery": "Li-Ion 425 mAh, non-removable",
+     "display": "1.5 inches",
+     "Screen Resolution": "480 x 480 pixels (~453 ppi density)",
+     "Display Type": "Super AMOLED",
+     "leasing_type": "Байгаа",
+     "warranty": "6 сар",
+     "brand": "Samsung"
+    },
+    "description": ""
+   }
+  },
+  {
+   "_source": {
+    "name": "Samsung Galaxy S24 Ultra",
+    "slug": "galaxy-s24-ultra",
+    "price": 5000000,
+    "selling_price": 3530000,
+    "total_on_hand": 0,
+    "can_supply": false,
+    "published": true,
+    "currency": "MNT",
+    "property": {
+     "storage": "256GB",
+     "Display Type": "Dynamic LTPO AMOLED 2X, 120Hz, HDR10+, 2600 nits (peak)",
+     "display": "6.8 inches, 113.5 cm2 (~88.5% screen-to-body ratio)",
+     "Дэлгэцийн нягтаршил / Display Resolution": "1440 x 3120 pixels, 19.5:9 ratio (~505 ppi density)",
+     "os": "Android 14, One UI 6.1",
+     "chipset": "Qualcomm SM8650-AC Snapdragon 8 Gen 3 (4 nm)",
+     "gpu": "Adreno 750 (1 GHz)",
+     "camera": "200 MP, f/1.7, 24mm (wide), 1/1.3\", 0.6µm, multi-directional PDAF, Laser AF, OIS",
+     "Video": "8K@24/30fps, 4K@30/60/120fps, 1080p@30/60/240fps, HDR10+, stereo sound rec., gyro-EIS",
+     "selfie_camera_1": "\t12 MP, f/2.2, 26mm (wide), Dual Pixel PDAF",
+     "Selfie-Камер": "4K@30/60fps, 1080p@30fps",
+     "battery": "Li-Ion 5000 mAh, non-removable",
+     "ram": "12GB",
+     "sim": "Nano-SIM and eSIM/ Dual eSIM or Dual SIM (2 Nano-SIMs and eSIM, dual stand-by)",
+     "warranty": "12 сар",
+     "leasing_type": "Байгаа",
+     "brand": "Samsung"
+    },
+    "description": ""
+   }
+  }
+ ]
+}
