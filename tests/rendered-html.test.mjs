@@ -319,9 +319,9 @@ test("long names that look the same when they are cut have their difference belo
   const headNames = (html) => [...html.matchAll(/ abbr="([^"]*)"[^>]*><span class="sr-only">([^<]*)</g)].map(([, abbr, hidden]) => [abbr, hidden]);
   const alike = await compareTable([compared(`${long} No OS`), compared(`${long} Win 11`), compared("iPad 9")]);
   const notes = [...strip(alike.html).matchAll(/<div class="([^"]*)" data-slot="compare-note">([^<]*)</g)];
-  assert.deepEqual(notes.map(([, , note]) => note), ["No OS", "Win 11"]);
+  assert.deepEqual(notes.map(([, , note]) => note), ["1-р бараа", "2-р бараа"]);
   assert.ok(notes.every(([, classes]) => !/clamp|truncate|overflow/.test(classes)));
-  assert.deepEqual(headNames(alike.html), [[`${long} No OS, No OS`, `${long} No OS, No OS. `], [`${long} Win 11, Win 11`, `${long} Win 11, Win 11. `], ["iPad 9", "iPad 9. "]]);
+  assert.deepEqual(headNames(alike.html), [[`${long} No OS, 1-р бараа`, `${long} No OS, 1-р бараа. `], [`${long} Win 11, 2-р бараа`, `${long} Win 11, 2-р бараа. `], ["iPad 9", "iPad 9. "]]);
   const equal = await compareTable([compared("iPad 9"), compared("iPad 9")]);
   assert.deepEqual(headNames(equal.html).map(([abbr]) => abbr), ["iPad 9, 1-р бараа", "iPad 9, 2-р бараа"]);
   const short = await compareTable([compared("iPad 9"), compared("iPad 10")]);

@@ -93,7 +93,7 @@ test("names that are cut before they differ get the known specs that differ", ()
   // One more spec only for those that the first one leaves the same, and nothing for a name that is not like the others.
   assert.deepEqual(nameNotes([one("256 GB", "8 GB"), one("512 GB", "8 GB"), one("512 GB", "16 GB"), named("Mac mini")]), ["256 GB", "512 GB · 8 GB RAM", "512 GB · 16 GB RAM", ""]);
   // A product with no known storage needs something of its own. The others have their note already, so they stay short.
-  assert.deepEqual(plain(nameNotes([one("256 GB", "8 GB"), one("512 GB", "8 GB"), named(`${LAPTOP} Touch`)])), ["256 GB", "512 GB", "Touch"]);
+  assert.deepEqual(nameNotes([one("256 GB", "8 GB"), one("512 GB", "8 GB"), named(`${LAPTOP} Touch`)]), ["256 GB", "512 GB", "3-р бараа"]);
   const chip = (value) => named(`${LAPTOP} ${value}`, { chip: stated(value) });
   assert.deepEqual(nameNotes([chip("Core i5-1235U"), chip("Core i7-1255U")]), ["Core i5-1235U", "Core i7-1255U"]);
   const screen = (value, marketed) => named(`${LAPTOP} ${value}`, { screen: { state: "list", value, ...(marketed ? { marketed } : {}) } });
@@ -110,38 +110,60 @@ test("a spec that is not one sure value is not in a note", () => {
     { chip: { state: "list", value: "Chip A (US) / Chip B (ROW)" } },
     { chip: stated("Core i5") },
     { chip: stated("x".repeat(200)) },
-  ]) assert.deepEqual(plain(nameNotes([named(`${LAPTOP} No OS`, specs), other])), ["No OS", "Win 11"], JSON.stringify(specs));
+  ]) assert.deepEqual(plain(nameNotes([named(`${LAPTOP} No OS`, specs), other])), ["1-р бараа", "2-р бараа"], JSON.stringify(specs));
 });
 
-test("without a spec the note has the words that the other name does not have", () => {
-  const notes = (...names) => plain(nameNotes(names.map((name) => named(name))));
-  assert.deepEqual(notes(`${LAPTOP}, 256GB SSD, No OS, (Grey)`, `${LAPTOP}, 256 GB SSD, Win 11 Home, Grey`), ["No OS", "Win 11 Home"]);
-  assert.deepEqual(notes(`${LAPTOP} 16GB/512GB Used`, `${LAPTOP} 16GB 512GB New`), ["Used", "New"]);
-  assert.deepEqual(notes(LAPTOP, `${LAPTOP} Touch`), ["", "Touch"]);
-  assert.deepEqual(notes(`${LAPTOP} Blue Used`, `${LAPTOP} Blue New`, `${LAPTOP} Pink New`), ["Used", "Blue New", "Pink"]);
-  // What a shop says about the other one is not a difference, also when its name does not say it.
-  const full = { storage: stated("512 GB"), chip: stated("Core i7-1355U") };
-  assert.deepEqual(nameNotes([named(`${LAPTOP} i7-1355U 512GB Used`, full), named(`${LAPTOP} New`, full)]), ["Used", "New"]);
-  // A few words are enough: the note is never cut, so it must be short.
-  const [long] = notes(`${LAPTOP} one two three four five six seven eight`, `${LAPTOP} nine`);
-  assert.equal(long, "one two three four");
-  assert.deepEqual(notes(`${"A".repeat(60)} Used`, `${"A".repeat(60)} New`), ["Used", "New"]);
-});
+const priced = (name, value, specs = {}) => named(name, specs, { price: { state: "range", low: value, high: value } });
 
-test("equal names get the shop, the price, or the place in the table", () => {
-  const offer = (seller, title) => ({ seller, title, price: 5, url: "", stock: "in_stock" });
-  const range = (low, high = low) => ({ state: "range", low, high });
-  const one = (extra) => named("iPad 9", {}, { title: "iPad 9 Used", offers: [offer("Shop A", "iPad 9 Used")], price: range(5_000), ...extra });
-  const notes = (...products) => plain(nameNotes(products.map(one)));
-  // Only the shop of the ticked offer: the others sell the product too.
-  assert.deepEqual(notes({}, { offers: [offer("Shop A", "iPad 9"), offer("Shop B", "iPad 9 Used")] }), ["Shop A", "Shop B"]);
-  const unsure = { offers: [offer("Shop C", "iPad 9 Used"), offer("Shop B", "iPad 9 Used")] };
-  for (const extra of [{}, unsure, { offers: [] }, { offers: [offer("Long shop name ".repeat(9), "iPad 9 Used")] }]) {
-    const [first, second, third] = notes({}, { ...extra, price: range(5_000, 7_000) }, { ...extra, price: { state: "sold_out", lastPrice: 5_000 } });
-    assert.match(first, /^5.000₮$/);
-    assert.match(second, /^5.000₮ - 7.000₮$/);
-    assert.match(third, /^Дууссан 5.000₮$/);
+test("names that the narrowest column may cut before they differ get a note", () => {
+  for (const names of [
+    ["SAMSUNG GALAXY TAB S10 FE WIFI 128GB GRAY", "SAMSUNG GALAXY TAB S10 FE WIFI 128GB BLUE"],
+    ["SAMSUNG GALAXY WATCH ULTRA LTE SM-L705 BLUE", "SAMSUNG GALAXY WATCH ULTRA LTE SM-L705 GRAY"],
+    ["Samsung Odyssey G5 Monitor 27 inch WQHD 165Hz", "Samsung Odyssey G5 Monitor 27 inch WQHD 180Hz"],
+  ]) {
+    const [first, second] = nameNotes(names.map((name, index) => priced(name, index + 1)));
+    assert.ok(first && second && first !== second, names[0]);
   }
+});
+
+test("a note is never made from the words of a name", () => {
+  const notes = nameNotes([priced(`${LAPTOP} No FP, Win 11`, 1_000_000), priced(`${LAPTOP} FP, No OS`, 2_000_000)]);
+  assert.match(notes[0], /^1.000.000₮$/);
+  assert.match(notes[1], /^2.000.000₮$/);
+  assert.doesNotMatch(notes.join(" "), /OS|FP/);
+});
+
+test("equal names get the price, or the place in the table", () => {
+  const range = (low, high = low) => ({ state: "range", low, high });
+  const one = (extra) => named("iPad 9", {}, { price: range(5_000), ...extra });
+  const notes = (...products) => plain(nameNotes(products.map(one)));
+  const [first, second, third] = notes({}, { price: range(5_000, 7_000) }, { price: { state: "sold_out", lastPrice: 5_000 } });
+  assert.match(first, /^5.000₮$/);
+  assert.match(second, /^5.000₮ - 7.000₮$/);
+  assert.match(third, /^Дууссан 5.000₮$/);
   assert.deepEqual(notes({}, {}), ["1-р бараа", "2-р бараа"]);
-  assert.deepEqual(notes({ price: null, offers: [] }, { price: null, offers: [] }, { price: null, offers: [] }), ["1-р бараа", "2-р бараа", "3-р бараа"]);
+  assert.deepEqual(notes({ price: null }, { price: null }, { price: null }), ["1-р бараа", "2-р бараа", "3-р бараа"]);
+});
+
+test("a text that another product has as its note already does not tell them apart", () => {
+  // Shops write the spec values, so one can read like a price.
+  const notes = nameNotes([priced("iPad 9", 9, { storage: stated("5₮") }), priced("iPad 9", 5), priced("iPad 9", 9, { storage: stated("2 TB") })]);
+  assert.equal(new Set(notes).size, 3, JSON.stringify(notes));
+});
+
+test("two products with names that look the same never get the same note", () => {
+  let seed = 1;
+  const pick = (values) => values[(seed = (seed * 48_271) % 2_147_483_647) % values.length];
+  const spec = () => pick([null, { state: "missing" }, stated("8 GB"), stated("16 GB"), stated("5₮"), differs("8 GB", "16 GB")]);
+  for (let round = 0; round < 5_000; round += 1) {
+    const products = Array.from({ length: pick([2, 3, 4]) }, () =>
+      named(pick(["iPad 9", `${LAPTOP} Used`, `${LAPTOP} New`]), { storage: spec(), ram: spec(), chip: spec(), screen: spec() }, { price: pick([null, { state: "range", low: 5, high: 5 }, { state: "range", low: 9, high: 9 }, { state: "sold_out", lastPrice: 5 }]) }),
+    );
+    const notes = nameNotes(products);
+    // The two laptop names are cut before they differ.
+    const looks = products.map(({ name }) => name.slice(0, 20));
+    looks.forEach((look, one) => looks.forEach((other, two) => {
+      if (one < two && look === other) assert.notEqual(notes[one], notes[two], JSON.stringify({ round, notes, products }));
+    }));
+  }
 });
