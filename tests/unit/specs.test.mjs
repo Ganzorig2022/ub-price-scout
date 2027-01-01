@@ -623,3 +623,33 @@ test("memory: sizes that the title leaves open must be the shop's RAM and storag
 test("memory: swapped shop fields give no value", () => {
   for (const one of [["128GB", "8GB"], ["64GB", "4GB"], ["64GB", "32GB"]]) assert.deepEqual(shop({ ram: one[0], storage: one[1] }, "Dell laptop"), {}, one.join());
 });
+
+test("memory: the GPU cores of an M chip are not a graphics card with its own memory", () => {
+  const cases = {
+    'Apple MacBook Air 13.6" M4-chip, 10-core CPU, 8-core GPU, 16GB RAM, 256GB SSD Starlight /MW0Y3/': ["16 GB", "256 GB"],
+    "Apple MacBook Air, 13 inch, M5 chip, 10C CPU, 8C GPU, 16GB, 512GB SSD - Starlight": ["16 GB", "512 GB"],
+    "Apple MacBook Air, 15 inch, M5 chip, 10C CPU, 10C GPU, 16GB, 1TB SSD - Sky Blue": ["16 GB", "1 TB"],
+    "MacBook Air M1 8-core GPU 8GB 256GB": ["8 GB", "256 GB"],
+    "MacBook Pro 14 M4 Max 14-core CPU 32 core GPU 36GB 1TB": ["36 GB", "1 TB"],
+  };
+  for (const [one, expected] of Object.entries(cases)) assert.deepEqual(memory(title(one)), expected, one);
+});
+
+test("memory: on any other machine the size after a GPU can be the card's", () => {
+  for (const one of [
+    "Lenovo laptop 8-core GPU 8GB 512GB SSD",
+    "ASUS ROG Ryzen 7 8-core GPU 8GB 1TB SSD",
+    "HP Omen 10C CPU, 8C GPU, 8GB, 512GB SSD",
+    "MacBook Pro 16 2019 i9 8-core GPU 8GB 1TB",
+    "MacBook Pro 16 2019 8-core GPU 8GB 1TB M2 SSD",
+    "MacBook Pro 16 2019 8-core GPU 8GB 1TB M2",
+    "Lenovo 8-core GPU 8GB 512GB, MacBook Air M1 style",
+    "MacBook Air M1 8-core GPU, RTX 4060 8GB 512GB",
+    "MacBook Pro M1 GPU 8GB 512GB",
+  ]) assert.deepEqual(memory(title(one)), NO_MEMORY, one);
+  assert.deepEqual(memory(title("MacBook Air M1 8-core GPU 8GB")), NO_MEMORY, "one small size says nothing");
+});
+
+test("memory: a MacBook title can start with a word for new or for a laptop", () => {
+  for (const one of ["New MacBook Air M1 8-core GPU 8GB 256GB", "Шинэ MacBook Air M2 8-core GPU 8GB 256GB", "Ноутбук Apple MacBook Air M2 8-core GPU 8GB 256GB"]) assert.deepEqual(memory(title(one)), ["8 GB", "256 GB"], one);
+});

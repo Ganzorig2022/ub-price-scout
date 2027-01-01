@@ -100,6 +100,31 @@ export function productTokens(value: string) {
   return tokenize(value).tokens;
 }
 
+/**
+ * The words a title of a whole MacBook is made of, one whole token each. Any other word (a part, another maker,
+ * "clone") means the title is not surely a MacBook. The last form is an Apple part number: "mw0y3", "mgn63za".
+ */
+const MACBOOK_WORD = /^(?:apple|macbook|air|pro|max|new|шинэ|m[1-9]|chip|чип|cpu|gpu|core|\d{1,2}c|\d{1,2}|202\d|\d{1,4}(?:gb|tb)|128|256|512|ram|ssd|inch|инч|зөөврийн|компьютер|notebook|laptop|ноутбук|space|gr[ae]y|black|silver|gold|starlight|midnight|sky|blue|early|mid|late|zp|ll|m(?=[a-z0-9]{0,3}\d)(?=[a-z0-9]{0,3}[a-z])[a-z0-9]{3,4}(?:za|zp|ll)?)$/;
+/** The words of a search for a whole MacBook. "MacBook Air SSD" asks for a part. */
+const MACBOOK_QUERY_WORD = /^(?:apple|macbook|air|pro|max|new|шинэ|m[1-9]|\d{1,2}|202\d|\d{1,4}(?:gb|tb)|128|256|512|inch|инч)$/;
+
+function isMacBookSearch(tokens: string[]) {
+  return tokens.includes("macbook") && tokens.every((token) => MACBOOK_QUERY_WORD.test(token));
+}
+
+/** Surely a whole MacBook Air or Pro with an M chip: only known words, and both the RAM and the storage. */
+function isWholeMacBook({ tokens, loose }: ProductText) {
+  const sizes = new Set([...tokens.filter((token) => /^\d{1,4}(?:gb|tb)$/.test(token)), ...[...loose].map((size) => `${size}gb`)]);
+  return (
+    tokens.every((token) => MACBOOK_WORD.test(token)) &&
+    /^(?:air|pro)$/.test(tokens[tokens.indexOf("macbook") + 1] ?? "") &&
+    tokens.includes("macbook") &&
+    // "M2 SSD" is a drive slot, not a chip.
+    tokens.some((token, index) => /^m[1-9]$/.test(token) && tokens[index + 1] !== "ssd") &&
+    sizes.size >= 2
+  );
+}
+
 export function compareProductTitle(query: string, title: string): { match: MatchKind; confidence: number } | null {
   const asked = tokenize(query);
   const offered = tokenize(title);
@@ -127,7 +152,9 @@ export function compareProductTitle(query: string, title: string): { match: Matc
   const exactIdentity = familyIdentity.length ? familyIdentityHit === familyIdentity.length : identityHit === identity.length;
   const wantedSet = new Set(wanted);
   const extraVariant = [...actual].some((token) => VARIANT_TOKEN.test(token) && !wantedSet.has(token));
-  const extraCategory = !wanted.some((token) => CATEGORY_TOKEN.test(token)) && [...actual].some((token) => CATEGORY_TOKEN.test(token));
+  // For a MacBook search, "core" and the shop's word for a laptop say nothing new about a whole MacBook.
+  const sameComputer = isMacBookSearch(asked.tokens) && isWholeMacBook(offered);
+  const extraCategory = !sameComputer && !wanted.some((token) => CATEGORY_TOKEN.test(token)) && [...actual].some((token) => CATEGORY_TOKEN.test(token));
   // One loose number in the title cannot be the model number and the RAM at once ("Redmi Note 12 12GB" vs "Redmi Note 12/256").
   const usedTwice = [...offered.loose].some((size) => wantedSet.has(size) && wantedSet.has(`${size}gb`) && !offered.tokens.includes(`${size}gb`) && offered.tokens.filter((token) => token === size).length < 2);
   // A query that names a number twice ("Pixel 8 8/128": model 8 and 8 GB) needs a title with both: that model number and that RAM.
