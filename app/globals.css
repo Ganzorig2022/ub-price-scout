@@ -39,6 +39,14 @@
   --state-warn: #d98e1f;
   --state-violet: #8a63d2;
   --state-unknown: #9aa39d;
+  --caution: #6b4700;
+  --caution-soft: #ffe7ae;
+  /* One color per iPad family, from the iPad poster. Blue and red are a little darker, so that small white text is readable. */
+  --ipad-base: #f2b705;
+  --ipad-air: #1a6fd0;
+  --ipad-pro: #6b3fd4;
+  --ipad-mini: #d2362f;
+  --ipad-frame: #1b1d22;
   --radius: 0.625rem;
 }
 
@@ -72,6 +80,13 @@
   --color-state-warn: var(--state-warn);
   --color-state-violet: var(--state-violet);
   --color-state-unknown: var(--state-unknown);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-ipad-base: var(--ipad-base);
+  --color-ipad-air: var(--ipad-air);
+  --color-ipad-pro: var(--ipad-pro);
+  --color-ipad-mini: var(--ipad-mini);
+  --color-ipad-frame: var(--ipad-frame);
   /* 10px for inputs and buttons (rounded-lg), 14px for cards (rounded-xl). */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);

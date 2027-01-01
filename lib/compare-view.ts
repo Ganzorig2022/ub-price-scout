@@ -1,4 +1,5 @@
 import type { CompareOffer, CompareProduct, CompareSpec, ShopValue } from "./compare.ts";
+import { ipadDetails, type IpadDetails } from "./spec-lists/ipad-details.ts";
 import type { SpecKey } from "./specs.ts";
 import type { UsedPrice } from "./used-prices/ipad.ts";
 
@@ -10,6 +11,8 @@ export type ViewProduct = Omit<CompareProduct, "modelId" | "price" | "specs" | "
   price: CompareProduct["price"] | null;
   specs: Record<SpecKey, CompareSpec | null>;
   used: Omit<UsedPrice, "modelId"> | null;
+  /** From today's list and not from the saved compare: an old link shows it too. Null for every other product. */
+  ipad: IpadDetails | null;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === "object" && value !== null && !Array.isArray(value);
@@ -64,6 +67,7 @@ function readProduct(raw: unknown): ViewProduct | null {
     offers: list(raw.offers).flatMap(readOffer),
     specs: { screen: readSpec(specs.screen), ram: readSpec(specs.ram), storage: readSpec(specs.storage), chip: readSpec(specs.chip) },
     used: readUsed(raw.used),
+    ipad: ipadDetails(text(raw.modelId)),
     maybeAccessory: raw.maybeAccessory === true,
     checkedAt: typeof raw.checkedAt === "string" && !Number.isNaN(Date.parse(raw.checkedAt)) ? raw.checkedAt : null,
   };
