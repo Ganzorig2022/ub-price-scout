@@ -226,6 +226,79 @@ test("registry: accessories titled after a device are dropped unless asked for",
   assert.deepEqual(listings, []);
 });
 
+test("accessories: keyboard: an accessory when it is the thing sold", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  for (const title of [
+    "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3/M2/5th gen/4th gen), US English, Black",
+    "Smart Keyboard Folio for iPad Pro 11",
+    "Bluetooth keyboard for iPad",
+    "Magic Keyboard (US) for iPad Pro 256GB",
+    "iPad Air 11 Magic Keyboard",
+    "iPad Air 4th and 5th gen Magic Keyboard",
+    "iPad Air-д зориулсан Magic Keyboard",
+    "Samsung Galaxy Tab S9 Keyboard",
+    "Keyboard Lenovo IdeaPad 320",
+    "MacBook Air Keyboard for A2337",
+  ]) assert.equal(isAccessory(title), true, title);
+});
+
+test("accessories: keyboard: a device sold with a keyboard stays", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  for (const title of [
+    "iPad Pro M2 with Magic Keyboard",
+    "iPad Pro M2 + Apple Magic Keyboard",
+    "iPad Pro M2+Magic Keyboard",
+    "iPad Pro 11 Magic Keyboard-тай",
+    "iPad Pro 11 M4 256GB Magic Keyboard",
+    "iPad Pro 11 12/256 Magic Keyboard",
+    "Magic Keyboard + iPad Air 11 M2 128GB",
+    "Lenovo IdeaPad Slim 3 15.6 inch, Backlit Keyboard",
+    "Lenovo V15 G4 i5-13420H Backlit Keyboard, No OS",
+    "Asus TUF F15 RGB Backlit Keyboard Gaming Laptop",
+    "Lenovo LOQ 15 16GB 512GB RGB Keyboard for Gaming",
+    "Apple MacBook Air M2 US Keyboard",
+    "Logitech MX Keys Wireless Keyboard",
+  ]) assert.equal(isAccessory(title), false, title);
+});
+
+test("accessories: bag: цүнх is an accessory, a device sold with one is not", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  assert.equal(isAccessory("COTECi iPad, Tablet ны цүнх"), true);
+  assert.equal(isAccessory("Цүнх MacBook Air 13"), true);
+  assert.equal(isAccessory("Lenovo IdeaPad 3 цүнхтэй"), false);
+  assert.equal(isAccessory("Lenovo IdeaPad 3 + цүнх"), false);
+  assert.equal(isAccessory("Lenovo IdeaPad 3 цүнх дагалдана"), false);
+});
+
+test("accessories: the address counts when the title says nothing about it", async () => {
+  const { isAccessory } = await import("../lib/accessories.ts");
+  assert.equal(isAccessory("iPad Air 11-inch (M4/M3)", "https://x.mn/products/apple-magic-keyboard-ipad-air-11"), true);
+  assert.equal(isAccessory("iPad Pro M2 with Magic Keyboard", "https://x.mn/products/magic-keyboard-ipad-pro-m2"), false);
+  assert.equal(isAccessory("iPad Pro 11 M4 256GB", "https://x.mn/products/ipad-pro-11-magic-keyboard"), false);
+});
+
+test("accessories: a query that asks for the accessory itself still gets it", async () => {
+  const { looksLikeAccessory } = await import("../lib/accessories.ts");
+  const keyboard = "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3)";
+  assert.equal(looksLikeAccessory("iPad Air", keyboard, ""), true);
+  assert.equal(looksLikeAccessory("Magic Keyboard iPad Air", keyboard, ""), false);
+  assert.equal(looksLikeAccessory("iPad Air keyboard", keyboard, ""), false);
+  assert.equal(looksLikeAccessory("Apple Magic Keyboard", keyboard, ""), false);
+  assert.equal(looksLikeAccessory("iPad цүнх", "COTECi iPad, Tablet ны цүнх", ""), false);
+  // Asking for the device with a keyboard is not asking for the keyboard alone.
+  assert.equal(looksLikeAccessory("iPad Pro with Magic Keyboard", "Magic Keyboard for iPad Pro", ""), true);
+  assert.equal(looksLikeAccessory("iPad Pro with Magic Keyboard", "iPad Pro M2 with Magic Keyboard", ""), false);
+});
+
+test("accessories: registry: the iPad Air range has no keyboard in it", async () => {
+  const { toListings } = await import("../lib/sources/index.ts");
+  const raw = [
+    { title: "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3/M2/5th gen/4th gen), US English, Black", price: 1399000, url: "https://x/1", stock: "in_stock" },
+    { title: "Apple iPad Air 11 inch, M4 Chip, Wi-Fi + Cellular, 128GB, Blue", price: 4099000, url: "https://x/2", stock: "in_stock" },
+  ];
+  assert.deepEqual(toListings(raw, "Test", "iPad Air", "https://x/").map((l) => [l.match, l.price]), [["exact", 4099000]]);
+});
+
 test("registry: shortened search variants are still scored against the full query", async () => {
   const { scanSource } = await import("../lib/sources/index.ts");
   const seen = [];
@@ -299,4 +372,106 @@ test("registry: a source that throws is reported as blocked, never as found", as
   const result = await scanSource({ seller: "Broken", method: "api", searchUrl: () => "https://broken.example/", search: async () => { throw new TypeError("fetch failed"); } }, "iphone 15");
   assert.equal(result.state, "blocked");
   assert.deepEqual(result.listings, []);
+});
+
+/** What the search page shows for one title: "exact", "near" or "dropped". */
+async function shown(query, title) {
+  const { toListings } = await import("../lib/sources/index.ts");
+  return toListings([{ title, price: 1000000, url: "https://x/1", stock: "in_stock" }], "Test", query, "https://x/")[0]?.match ?? "dropped";
+}
+
+async function expectShown(rows) {
+  for (const [query, title, expected] of rows) assert.equal(await shown(query, title), expected, title);
+}
+
+test("accessories: registry: a device sold with a keyboard stays, in any word order", async () => {
+  await expectShown([
+    ["Microsoft Surface Laptop 5", "Microsoft Surface Laptop 5 13.5 inch i5 Backlit Keyboard", "exact"],
+    ["Microsoft Surface Laptop Go", "Microsoft Surface Laptop Go, English Keyboard, 8GB 128GB", "exact"],
+    ["iPad Air 11 M3", "iPad Air 11 M3 Magic Keyboard 128GB", "exact"],
+    ["Huawei MatePad 11.5", "Huawei MatePad 11.5 S Smart Keyboard, 8GB, 256GB", "exact"],
+    ["iPad Pro 11 M2", "Magic Keyboard-тай iPad Pro 11 M2", "exact"],
+    ["iPad Pro 11 M4", "Magic Keyboard бэлэгтэй iPad Pro 11 M4", "exact"],
+    ["Samsung Galaxy Tab S9", "Keyboard-той Samsung Galaxy Tab S9", "exact"],
+    ["iPad Pro 11 M2", "iPad Pro 11 M2 Magic Keyboard дагалдана", "exact"],
+  ]);
+});
+
+test("accessories: registry: a title that may be the keyboard alone is near, never exact", async () => {
+  const { accessoryVerdict, isAccessory } = await import("../lib/accessories.ts");
+  await expectShown([["iPad Pro M2", "iPad Pro M2 Magic Keyboard", "near"]]);
+  assert.equal(accessoryVerdict("iPad Pro M2 Magic Keyboard"), "unsure");
+  assert.equal(isAccessory("iPad Pro M2 Magic Keyboard"), true);
+  const { toListings } = await import("../lib/sources/index.ts");
+  const confidence = (title) => toListings([{ title, price: 1000000, url: "https://x/1", stock: "in_stock" }], "Test", "iPad Pro M2", "https://x/")[0].confidence;
+  assert.equal(confidence("iPad Pro M2 Magic Keyboard"), confidence("iPad Pro M2") - 10);
+});
+
+test("accessories: registry: a keyboard search still drops covers, cases and cables", async () => {
+  await expectShown([
+    ["Apple Magic Keyboard", "Apple Magic Keyboard silicone cover", "dropped"],
+    ["Logitech MX Keys Keyboard", "Logitech MX Keys Keyboard Carrying Case", "dropped"],
+    ["Keychron K2 keyboard", "Keychron K2 keyboard Cable", "dropped"],
+  ]);
+});
+
+test("accessories: registry: a laptop sold with a gift bag stays", async () => {
+  await expectShown([
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 цүнх дагалдана", "exact"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 8GB 256GB + үнэгүй цүнх", "near"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 + үнэгүй цүнх", "near"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 + mouse, цүнх", "near"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 Бэлэг: цүнх", "near"],
+    ["Lenovo IdeaPad 3", "Lenovo IdeaPad 3 15.6 (цүнх, хулгана бэлгэнд)", "near"],
+    // Any product, not only the names the keyboard rule knows.
+    ["Dell Inspiron 15", "Dell Inspiron 15 цүнхтэй", "exact"],
+    ["HP Pavilion 15", "HP Pavilion 15 + цүнх", "exact"],
+    ["Canon EOS R50", "Canon EOS R50 цүнхтэй", "exact"],
+    ["Canon EOS R50", "Canon EOS R50 цүнх дагалдана", "exact"],
+    ["Asus TUF F15", "Asus TUF F15, цүнх бэлэг", "near"],
+  ]);
+});
+
+test("accessories: registry: a bag or a keyboard for a Plus tablet is never exact", async () => {
+  await expectShown([
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ Keyboard", "near"],
+    ["Samsung Galaxy Tab S9 Plus", "Samsung Galaxy Tab S9 Plus Keyboard", "near"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ цүнх", "near"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ 5G 256GB ны цүнх", "near"],
+    ["Xiaomi Redmi Pad SE", "Xiaomi Redmi Pad SE 8+256GB цүнх", "near"],
+    ["iPad Air 11", "iPad Air 11 Wi-Fi + Cellular цүнх", "near"],
+    ["iPad Air 11", "iPad Air 11 Wi-Fi + Cellular Keyboard", "near"],
+    ["iPad", "iPad and Tablet Bluetooth Keyboard", "near"],
+    ["iPad", "iPad & Tablet Keyboard", "near"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ 256GB", "exact"],
+    ["Samsung Galaxy Tab S9+", "Samsung Galaxy Tab S9+ with Keyboard", "exact"],
+  ]);
+});
+
+test("accessories: registry: a set that names the keyboard first is near without a memory size", async () => {
+  await expectShown([
+    ["iPad Air", "Magic Keyboard + iPad Air 11 M2", "near"],
+    ["iPad Air", "Magic Keyboard iPad Air 11 M2 хамт", "near"],
+    ["iPad Air", "Magic Keyboard + iPad Air 11 M2 128GB", "exact"],
+    ["iPad Air", "Apple Magic Keyboard, iPad Air 11-inch (for M4/M3)", "dropped"],
+  ]);
+});
+
+test("accessories: the rules stay fast on a long title", async () => {
+  const { accessoryVerdictFor } = await import("../lib/accessories.ts");
+  const started = performance.now();
+  for (const part of ["цүнх ", "+ ", " +   цүнх", "with a ", "ipad keyboard ", "цүнх   "]) accessoryVerdictFor("iPad", part.repeat(20000), "");
+  assert.ok(performance.now() - started < 2000);
+});
+
+test("plus: registry: the + of a display standard, a chip or a bundle is not a Plus", async () => {
+  await expectShown([
+    ["Samsung QLED 55", "Samsung QLED 55 4K HDR10+ Smart TV", "exact"],
+    ["Xiaomi TV A Pro 55", "Xiaomi TV A Pro 55 HDR10+", "exact"],
+    ["Samsung Galaxy Tab S9", "Samsung Galaxy Tab S9 11 AMOLED HDR10+ 8GB 128GB", "exact"],
+    ["Lenovo Yoga", "Lenovo Yoga LPDDR5X+1TB", "exact"],
+    ["Lenovo Yoga", "Lenovo Yoga LPDDR5+512GB", "exact"],
+    ["Beelink Mini S12", "Beelink Mini S12 N100+16GB+500GB", "exact"],
+    ["Sony PS5", "Sony PS5+ 2 DualSense", "exact"],
+  ]);
 });
