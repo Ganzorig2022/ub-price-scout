@@ -70,3 +70,47 @@ test("plus: a long text stays fast", () => {
   productTokens("16+ ".repeat(20000));
   assert.ok(performance.now() - started < 500, "took too long");
 });
+
+test("macbook: a count of cores or the shop's word for a laptop at the end does not make it another product", () => {
+  for (const title of [
+    'Apple MacBook Air 13.6" M4-chip, 10-core CPU, 8-core GPU, 16GB RAM, 256GB SSD Starlight /MW0Y3/',
+    'Apple MacBook Air 13.6" M2-chip, 8GB RAM, 256GB SSD (Early 2022) Midnight MLY33 ( Зөөврийн Компьютер )',
+    'Apple MacBook Air 13.6" M5-chip, 10-core CPU, 8-core GPU, 16GB RAM, 512GB SSD, Midnight MDHE4 ( Зөөврийн Компьютер )',
+    "New MacBook Air M1 8 core CPU 8GB 256GB",
+    "MacBook Air M2 8GB 256GB Notebook",
+  ]) assert.equal(match("MacBook Air", title), "exact", title);
+  assert.equal(match("MacBook Air M4", 'Apple MacBook Air 13.6" M4-chip, 10-core CPU, 8-core GPU, 16GB RAM'), "exact");
+  assert.equal(match("MacBook Air M4", 'Apple MacBook Air 13.6" M5-chip, 10-core CPU, 8-core GPU, 16GB RAM'), "near");
+  assert.equal(match("MacBook Air", "Apple MacBook Pro 14 M4-chip, 10-core CPU, 10-core GPU ( Зөөврийн Компьютер )"), "near");
+});
+
+test("macbook: an Intel MacBook, a part, a desktop or another laptop is still not exact", () => {
+  for (const title of [
+    "MacBook Air i5 2017",
+    "Apple MacBook Air 13 2017 Core i5 8GB 128GB ( Зөөврийн Компьютер )",
+    "Apple MacBook Air 13 Core 2 Duo",
+    "Apple MacBook Air 2017 8GB 128GB M2 SSD ( Зөөврийн Компьютер )",
+    "Apple MacBook Air 2015 2-core 8GB",
+    "MacBook Air M1 laptop battery",
+    "MacBook Air M1 зөөврийн компьютерийн батарей",
+    "MacBook Air M4 10-core CPU desktop",
+    "Chuwi 8-core notebook MacBook Air M1 style",
+    "MacBook Air M1 style Lenovo 8-core ( Зөөврийн Компьютер )",
+  ]) assert.equal(match("MacBook Air", title), "near", title);
+  assert.equal(match("MacBook", "Apple MacBook 12 Core m3 8GB 256GB"), "near");
+  assert.equal(match("MacBook", "Apple MacBook 12 m3 8GB 256GB ( Зөөврийн Компьютер )"), "near");
+  assert.equal(match("MacBook Pro", "Apple MacBook Pro 16 2019 8-core 16GB 1TB"), "near");
+  for (const title of ["Dell Inspiron 15 зөөврийн компьютер", "Lenovo desktop 10-core CPU"]) assert.equal(match("MacBook Air", title), null, title);
+});
+
+test("a computer that contains the part is not the part, also when only a laptop word or a core count tells it", () => {
+  for (const title of [
+    "Dell G15 RTX 4060 16GB 512GB ( Зөөврийн Компьютер )",
+    "Dell G15 RTX 4060 Зөөврийн компьютер",
+    "Dell G15 8-core RTX 4060",
+    "Gaming PC 8-core CPU RTX 4060",
+    "MSI Katana RTX 4060 notebook",
+  ]) assert.equal(match("RTX 4060", title), "near", title);
+  assert.equal(match("Apple M4", "Apple MacBook Air M4-chip, 10-core CPU"), "near");
+  assert.equal(match("Lenovo LOQ", "Lenovo LOQ 15 8-core ( Зөөврийн Компьютер )"), "near");
+});

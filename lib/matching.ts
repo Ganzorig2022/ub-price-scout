@@ -8,6 +8,9 @@ const FAMILY_TOKEN = /^(?:iphone|ipad|macbook|airpods|watch|galaxy|redmi|poco|pa
 const VARIANT_TOKEN = /^(?:pro|max|plus|ultra|mini|air|fe|lite|neo|se|edge|fold|flip|ti|super|xt)$/i;
 /** A whole computer whose title merely contains the part you asked for ("Dell G15 i9 … RTX 4060") is not that part. */
 const CATEGORY_TOKEN = /^(?:i[3579]|ryzen|core|notebook|laptop|ноутбук|зөөврийн|desktop|суурин|workstation|nuc|allinone)$/i;
+/** In a MacBook title these say nothing new: "10-core", "8 core", and the shop's word for a laptop at the very end. Lower case text. */
+const MACBOOK_CORES = /(?<!\d)\d{1,2}[\s-]{0,3}core(?![a-zа-яөүё0-9])/g;
+const MACBOOK_LABEL = /(?<![a-zа-яөүё0-9])(?:зөөврийн\s{1,3}компьютер|notebook|laptop|ноутбук)[\s)/]{0,4}$/;
 
 /**
  * A memory pair as sellers write it: "12/256GB", "8+256", "8GB/256", "12 GB / 256 GB", "16 / 1 TB" (RAM, then storage).
@@ -100,6 +103,27 @@ export function productTokens(value: string) {
   return tokenize(value).tokens;
 }
 
+/**
+ * Surely a MacBook Air or Pro with an M chip: the title starts with that name, and names no other maker.
+ * An Intel MacBook and "Chuwi notebook, MacBook Air M1 style" are not sure.
+ */
+function isAppleSiliconMacBook(tokens: string[]) {
+  const start = tokens.indexOf("macbook");
+  return (
+    start >= 0 &&
+    /^(?:air|pro)$/.test(tokens[start + 1] ?? "") &&
+    tokens.slice(0, start).every((token) => token === "apple" || WEAK_TOKEN.test(token)) &&
+    tokens.some((token) => /^m[1-9]$/.test(token)) &&
+    !tokens.some((token) => /^(?:intel|201\d)$/.test(token) || (token !== "apple" && MANUFACTURER_TOKEN.test(token)))
+  );
+}
+
+/** The title says that it is a whole computer. For a MacBook search the usual words of a MacBook title do not count. */
+function namesComputer(title: string, tokens: string[], macbookWanted: boolean) {
+  const own = macbookWanted && isAppleSiliconMacBook(tokens) ? words(title.toLowerCase().replace(MACBOOK_CORES, " ").replace(MACBOOK_LABEL, " ")) : tokens;
+  return own.some((token) => CATEGORY_TOKEN.test(token));
+}
+
 export function compareProductTitle(query: string, title: string): { match: MatchKind; confidence: number } | null {
   const asked = tokenize(query);
   const offered = tokenize(title);
@@ -127,7 +151,7 @@ export function compareProductTitle(query: string, title: string): { match: Matc
   const exactIdentity = familyIdentity.length ? familyIdentityHit === familyIdentity.length : identityHit === identity.length;
   const wantedSet = new Set(wanted);
   const extraVariant = [...actual].some((token) => VARIANT_TOKEN.test(token) && !wantedSet.has(token));
-  const extraCategory = !wanted.some((token) => CATEGORY_TOKEN.test(token)) && [...actual].some((token) => CATEGORY_TOKEN.test(token));
+  const extraCategory = !wanted.some((token) => CATEGORY_TOKEN.test(token)) && namesComputer(title, offered.tokens, wantedSet.has("macbook"));
   // One loose number in the title cannot be the model number and the RAM at once ("Redmi Note 12 12GB" vs "Redmi Note 12/256").
   const usedTwice = [...offered.loose].some((size) => wantedSet.has(size) && wantedSet.has(`${size}gb`) && !offered.tokens.includes(`${size}gb`) && offered.tokens.filter((token) => token === size).length < 2);
   // A query that names a number twice ("Pixel 8 8/128": model 8 and 8 GB) needs a title with both: that model number and that RAM.
