@@ -125,7 +125,7 @@ test("title: several variants give no value, and the shop's data does not fill i
   for (const none of ["iPad 9.7 32/128GB", "iPad 16/64GB", "iPhone 32/128GB", "iPhone 6s 16/128GB"]) assert.equal(title(none).storage, undefined, none);
   assert.deepEqual(title("iPad Air M4/M3 128GB"), { storage: "128 GB" });
   assert.deepEqual(title("iPad Air 11 inch, 13 inch M4"), { chip: "M4" });
-  assert.deepEqual(title("Galaxy S25 8/128/256GB"), { ram: "8 GB" });
+  assert.deepEqual(title("Galaxy S25 8/128/256GB"), {}, "three sizes are variants");
   assert.deepEqual(title("Lenovo V15 8GB/16GB RAM 512GB SSD"), { storage: "512 GB" });
   assert.deepEqual(title("Lenovo V15 i5-1235U/1255U 8GB 512GB SSD"), { ram: "8 GB", storage: "512 GB" });
   assert.deepEqual(title("MacBook Pro 14 M4 Pro/Max 512GB"), { screen: '14"', storage: "512 GB" });
@@ -319,4 +319,82 @@ test("long outside text is read in a bounded time", () => {
     const took = performance.now() - started;
     assert.ok(took < 100, `${JSON.stringify(part)} took ${Math.round(took)} ms`);
   }
+});
+
+/** Only the memory: [ram, storage]. */
+const memory = (specs) => [specs.ram, specs.storage];
+
+test("memory: the label decides what a size is", () => {
+  for (const one of ["64GB (1TB microSD)", "64GB (1TB expandable)", "64GB, 1TB-аар өргөтгөх боломжтой"]) assert.deepEqual(shop({ storage: one }), { storage: "64 GB" }, one);
+  assert.deepEqual(shop({ ram: "8GB (max 64GB)" }), { ram: "8 GB" });
+  assert.deepEqual(shop({ ram: "4GB (Max 32GB)" }), { ram: "4 GB" });
+  assert.deepEqual(memory(title("Samsung Galaxy Tab A7 Lite 32GB, 1TB microSD")), [undefined, undefined]);
+  assert.deepEqual(memory(title("iPad Pro 11 2018 64GB/256GB/512GB/1TB")), [undefined, undefined]);
+  assert.deepEqual(memory(text("Capacity: 64GB, 256GB, 512GB, 1TB", "iPad Pro 11 2018 256GB Wi-Fi")), [undefined, "256 GB"]);
+  assert.equal(title("Samsung Galaxy A06 + 128GB microSD").storage, undefined);
+  assert.deepEqual(shop({ storage: "64GB, 128GB" }), {}, "two loose sizes under one label");
+  assert.deepEqual(shop({ ram: "8GB, 256GB" }), {});
+  assert.deepEqual(shop({ storage: "8GB/256GB" }), { ram: "8 GB", storage: "256 GB" });
+  assert.deepEqual(shop({ storage: "12+256GB" }), { ram: "12 GB", storage: "256 GB" });
+  assert.deepEqual(title("Lenovo laptop 8GB RAM 256GB SSD"), { ram: "8 GB", storage: "256 GB" });
+  assert.deepEqual(title("Lenovo laptop 16GB 512GB"), { ram: "16 GB", storage: "512 GB" });
+});
+
+test("memory: two RAM modules are never one value", () => {
+  assert.deepEqual(memory(title("Lenovo ThinkPad E14, Intel Core i5-1235U, 14 inch, 8GB Soldered DDR4-3200 + 8GB SO-DIMM DDR4-3200, 512GB SSD")), [undefined, "512 GB"]);
+  assert.deepEqual(memory(title("Lenovo IdeaPad 3, 4GB Soldered + 4GB SO-DIMM DDR4, 256GB SSD")), [undefined, "256 GB"]);
+  for (const one of ["8GB + 8GB", "8GB*2", "2*8GB DDR4", "8GB х 2", "8GB x 2", "2x8GB", "8GB × 2"]) assert.deepEqual(shop({ ram: one }), {}, one);
+  assert.deepEqual(shop({ ram: "16GB (8GB*2)" }), { ram: "16 GB" });
+  assert.deepEqual(title("Lenovo laptop 24GB (1x16GB + 1x8GB) DDR5"), { ram: "24 GB" });
+  assert.deepEqual(title("Samsung Galaxy S25 8GB+256GB Navy 8GB+256GB"), { ram: "8 GB", storage: "256 GB" });
+});
+
+test("chip: an Intel Core m3 or m5 is not an Apple chip", () => {
+  for (const one of ["MacBook 12 inch 2017 Core m3 8GB 256GB", "Macbook Retina 12 inch (2016) m3-6Y30 256GB", "Macbook 12 m3 8100Y 256GB"]) assert.equal(title(one).chip, undefined, one);
+  for (const one of ["Intel Core m3-7Y30", "Intel Core m3-8100Y", "Intel Core M5-6Y57"]) assert.deepEqual(shop({ processor: one }), {}, one);
+  assert.equal(title("MacBook Air 13 M3 16GB 512GB").chip, "M3");
+});
+
+test("chip: a core count before a number is not an Intel chip", () => {
+  for (const one of ["Kids tablet Quad Core 7 inch 2GB 32GB", "Таблет Octa Core 7 inch 4GB 64GB"]) assert.equal(title(one).chip, undefined, one);
+  for (const one of ["Octa-core 5 nm", "Octa core 7 nm", "Quad Core 3 GHz", "Octa Core 5 205H", "Core 7 150 GHz"]) assert.equal(chipName(one), null, one);
+  assert.equal(chipName("Intel Core 5"), "Core 5");
+  assert.equal(chipName("Intel Core 5 120U"), "Core 5 120U");
+});
+
+test("memory of a graphics card with any suffix is not RAM", () => {
+  for (const one of ["MacBook Pro 16 2019 i9 1TB Radeon Pro 5500M 4GB", "ASUS TUF A16 Ryzen 7 RX 7600S 8GB 512GB SSD", "ASUS TUF RTX 4070 Ti Super 16GB 1TB SSD", "Acer Arc A370M 4GB 1TB SSD", "MSI laptop RTX 4050 Laptop GPU 6GB 1TB SSD"]) assert.equal(title(one).ram, undefined, one);
+  assert.equal(title("ASUS TUF RTX 4050 RAM 16GB 512GB SSD").ram, "16 GB");
+});
+
+test("a quoted name is not an inch size", () => {
+  for (const one of ['Утас ("iPhone 15") 128GB', 'Ухаалаг утас:"iPhone 15" 256GB']) assert.equal(title(one).screen, undefined, one);
+});
+
+test("DDR before a size says it is RAM", () => {
+  assert.deepEqual(title("Kingston Fury DDR5 64GB kit"), { ram: "64 GB" });
+  assert.deepEqual(title("Corsair Vengeance RAM DDR5 64GB (2x32GB) 6000MHz"), { ram: "64 GB" });
+  assert.deepEqual(memory(title("Lenovo laptop 8GB DDR4 256GB SSD")), ["8 GB", "256 GB"]);
+  assert.deepEqual(memory(title("Lenovo laptop 8GB, DDR4 256GB SSD")), ["8 GB", "256 GB"]);
+});
+
+test("an unknown region is not cut from the chip", () => {
+  assert.equal(chipName("Snapdragon 8 Gen 3 (4 nm) - USA/Canada/China\nExynos 2400 (4 nm) - International"), "Snapdragon 8 Gen 3 (USA/CANADA/CHINA) / Exynos 2400 (INTERNATIONAL)");
+  for (const other of ["USA/Brazil", "USA / Brazil"]) assert.equal(chipName(`Snapdragon 8 Gen 3 (4 nm) - ${other}\nExynos 2400 (4 nm) - International`), null, other);
+});
+
+test("parts and stands get no specs", () => {
+  for (const one of ["Battery MacBook Air 13 M1 2020", "MacBook Air 13 M1 батарей", "MacBook Pro 14 M3 суурь", "Laptop cooling pad 17 inch RGB", "Laptop cooler 17 inch", "iPad Air 11 M2 дэлгэц солих"]) assert.deepEqual(title(one), {}, one);
+});
+
+test("description: system requirements are another product's needs", () => {
+  const needs = "Processor: Intel Core i5\nRAM: 4GB\nStorage: 128GB\nDisplay: 13 inch";
+  for (const head of ["System requirements:", "Minimum requirements", "Системийн шаардлага:"]) assert.deepEqual(text(`${head}\n${needs}`, "Canon printer"), {}, head);
+  assert.deepEqual(shop({ ram: "8GB" }, "Something"), values(readSpecs({ title: "Something", fields: { ram: "8GB" }, description: `System requirements\n${needs}` })));
+});
+
+test("rare texts give the full value or nothing", () => {
+  assert.deepEqual(shop({ display: "14-16 inch" }), {});
+  assert.equal(chipName("Snapdragon 8 Elite (Gen 5)"), "Snapdragon 8 Elite Gen 5");
+  assert.equal(chipName("Quad-core ARM Cortex A9"), null);
 });

@@ -55,7 +55,8 @@ const flat = (text: string) => plain(text.replace(/\n/g, " ")).replace(/ {2,}/g,
 
 // ---------------------------------------------------------------- screen
 
-const INCHES = /(?<![a-zа-яөүё\d./])(?<!\d,)(\d{1,3})(?:\.(\d{1,2})|,(\d))?[\s-]{0,3}(?:"|inch|инч)/g;
+// A two-digit number and a dash before the size is a range ("14-16 inch"), which is not one size.
+const INCHES = /(?<![a-zа-яөүё\d./])(?<!\d,)(?<!(?<![a-z\d])\d{2}(?:\.\d)?-)(\d{1,3})(?:\.(\d{1,2})|,(\d))?[\s-]{0,3}(?:"|inch|инч)/g;
 /** Sizes Apple sells its tablets and laptops by; in those titles the number often has no unit. */
 const APPLE_BARE_SIZE = /(?:\b(?:ipad|macbook)\s(?:air|pro)\s(11|13|14|15|16)|(?<![\d.,a-z/])(7\.9|8\.3|9\.7|10\.2|10\.5|10\.9|12\.9|13\.3|13\.6|14\.2|15\.3|16\.2))(?![\d.,/+-]|\s?(?:gb|tb|gen|th\b|core|[/+]))/g;
 
@@ -74,8 +75,8 @@ function readScreen(text: string, min: number): Reading<string> {
 }
 
 function readTitleScreen(title: string): Reading<string> {
-  // The quotes around a name are not inch marks: `"iPhone 15" утас`.
-  const text = title.replace(/(^|\s)"([^"]{1,80})"/g, "$1$2 ");
+  // The quotes around a name are not inch marks: `"iPhone 15" утас`. An inch mark always follows a digit.
+  const text = title.replace(/(^|\D)"([^"]{1,80})"/g, "$1$2 ");
   const marked = readScreen(text, 4);
   if (marked || !/\b(?:ipad|macbook)\b/.test(text)) return marked;
   return single([...text.matchAll(APPLE_BARE_SIZE)].map((match) => inchText(Number(match[1] ?? match[2]))));
@@ -93,16 +94,23 @@ const KNOWN_GB = new Set([1, 2, 3, 4, 6, 8, 10, 12, 16, 18, 20, 24, 32, 36, 40, 
 const SIZE_RUN = /(?<![a-zа-яөүё\d.])(?<!\d,)\d{1,4}(?:\s{0,3}[gt]b(?![a-zа-яөүё\d]|\/s)|(?![a-zа-яөүё\d]|[.,]\d))(?:\s{0,3}[/+]\s{0,3}\d{1,4}(?:\s{0,3}[gt]b(?![a-zа-яөүё\d]|\/s)|(?![a-zа-яөүё\d]|[.,]\d))){0,4}/g;
 const SIZE = /(\d{1,4})\s{0,3}([gt]b)?/g;
 
-/** Memory of a graphics card. A comma ends it: in "RTX 4060, 16GB" the 16 GB is RAM. */
-const GPU_MEMORY = /\b(?:rtx|gtx|gt|mx|rx|geforce|quadro|arc)\s?[a-z]?\d{3,4}(?:\s?(?:ti|super|xtx?|max-?q))?(?:\s(?:laptop|gpu|graphics|oc)){0,3}[\s(/-]{0,3}\d{1,2}\s?gb(?:\sg\d)?\b(?!\s?(?:ram|ddr|lpddr))|\b\d{1,2}\s?gb\s?(?:gddr\d\w?|vram)\b/g;
-/** Memory sticks inside a total: "24GB (1x16GB + 1x8GB)". */
-const STICKS = /\b\d\s?x\s?\d{1,3}\s?gb\b|\b\d{1,3}\s?gb\s?x\s?\d\b/g;
+/**
+ * Memory of a graphics card: a card name, any letters glued to its number and up to three words before the size.
+ * A comma ends it: in "RTX 4060, 16GB" the 16 GB is RAM.
+ */
+const GPU_MEMORY = /\b(?:rtx|gtx|gt|mx|rx|geforce|quadro|arc|radeon(?:\spro)?)\s?[a-z]?\d{3,4}[a-z]{0,6}(?:\s{1,2}(?!(?:ram|ssd|hdd|ddr|lpddr)(?![a-z]))[a-z]{1,10}(?:-q)?){0,3}[\s(/-]{0,3}\d{1,2}\s?gb(?:\sg\d)?\b(?!\s?(?:ram|ddr|lpddr))|\b\d{1,2}\s?gb\s?(?:gddr\d\w?|vram)\b/g;
+/** Memory sticks, not a size: "(1x16GB + 1x8GB)", "2*8GB", "8GB x 2". Only a total beside them counts. */
+const STICKS = /\b\d\s?[x*×х]\s?\d{1,3}\s?gb\b|\b\d{1,3}\s?gb\s?[x*×х]\s?\d\b/g;
 
 /** "up to 1TB", "1TB хүртэл", "16GB болгох": what the product could have, not what it has. */
-const OPTION_BEFORE = /(?:up\s?to|maximum|max\s?:|expandable|upgrad[a-z]{1,8}|support[a-z]{0,3}|optional|micro\s?sd|sd\scard|icloud)[\s:(-]{0,3}(?:(?:to|up|of)\s){0,2}$/;
-const OPTION_AFTER = /^[\s(,-]{0,3}(?:(?:ssd|hdd|ram|ddr\d)\s)?(?:хүртэл|болгох|нэмэх|нэмж|өргөт|optional|maximum|cloud|icloud)/;
+// "Max" alone is also a model name ("Pro Max"), so before a size it must follow a break or a memory word.
+const OPTION_BEFORE = /(?:up\s?to|maximum|max\s?:|(?<=(?:^|[(,;:+-]|[gt]b\s?\/?|ram|ssd)\s{0,2})max|expandable|өргөтг[а-яөүё]{0,10}|upgrad[a-z]{1,8}|support[a-z]{0,3}|optional|micro\s?sd|sd\s?card|icloud)[\s:(-]{0,3}(?:(?:to|up|of)\s){0,2}$/;
+// In the second group a number after the word means that it speaks of that next size: "128GB microSD 1TB".
+const OPTION_AFTER = /^[\s(,-]{0,3}(?:(?:ssd|hdd|ram|ddr\d|аар|ээр|оор|өөр)\s)?(?:хүртэл|болгох|нэмэх|нэмж|өргөт|optional|maximum|cloud|icloud|(?:expandable|max|micro\s?sd|sd\s?card)(?![a-z])(?![\s:(-]{0,3}(?:(?:up\s?)?to\s)?\d))/;
 
 const RAM_BEFORE = /(?<![a-zа-я])(?:ram|рам)\s?[:=-]?\s?$/;
+/** "DDR5 64GB". Not when the DDR belongs to the size before it: "8GB DDR4 128GB". */
+const DDR_BEFORE = /(?<![a-z])(?<![gt]b[\s,-]{0,3})(?:lp)?ddr[345]x?\s$/;
 const RAM_AFTER = /^[\s(-]{0,3}(?:(?:of|soldered|onboard|unified)\s){0,2}(?:ram\b|(?:lp)?ddr|рам(?![а-я])|unified)/;
 const STORAGE_BEFORE = /(?<![a-zа-я])(?:ssd|hdd|rom|emmc|nvme|storage)\s?[:=-]?\s?$/;
 const STORAGE_AFTER = /^[\s(-]{0,3}(?:(?:pcie|of|internal|gen\s?\d|\d\.\d|x\d)\s){0,4}(?:ssd|hdd|rom|emmc|ufs|nvme|storage)\b/;
@@ -141,6 +149,11 @@ function readMemory(input: string, role: Role = "any"): Memory {
   const storage = new Set<number>();
   const loose = new Set<number>();
   let labelFirst: boolean | undefined;
+  /** Three or more sizes are a list of variants. */
+  let variants = false;
+  /** Two equal modules ("8GB + 8GB"): neither one of them nor a guessed total is sure. */
+  let modules = false;
+  let previous: { size: number; end: number } | undefined;
 
   const add = (size: number, as: Role) => (as === "ram" ? ram : as === "storage" ? storage : loose).add(size);
 
@@ -161,9 +174,25 @@ function readMemory(input: string, role: Role = "any"): Memory {
       return KNOWN_GB.has(part.number) ? part.number : 0;
     };
     const sizes = parts.map(toGb);
-    const firstIsModel = !parts[0].unit && parts.length > 1 && RAM_GB.has(parts[0].number) && maybeModel(parts[0].number, before);
+    // Under a RAM or storage label the numbers are no model name.
+    const firstIsModel = role === "any" && !parts[0].unit && parts.length > 1 && RAM_GB.has(parts[0].number) && maybeModel(parts[0].number, before);
 
-    if (parts.length === 2 && sizes[0] && sizes[1] && (parts[0].unit || RAM_GB.has(sizes[0])) && (parts[1].unit || STORAGE_GB.has(sizes[1])) && fits(sizes[0], sizes[1], false)) {
+    let end = run.index;
+    [...run[0].matchAll(SIZE)].forEach((part, index) => {
+      const size = sizes[index];
+      if (size && previous?.size === size && size < 64 && text.slice(previous.end, run.index + part.index).includes("+")) modules = true;
+      end = run.index + part.index + part[0].length;
+      if (size) previous = { size, end };
+    });
+    // A trailing year joins a run ("/64GB/ 2022"), so only real sizes count.
+    if (role === "any" && sizes.filter((size, index) => size && !(index === 0 && firstIsModel)).length > 2) {
+      variants = true;
+      continue;
+    }
+
+    // A RAM or storage label allows only the plain pair: a small RAM and a big storage.
+    const pair = role === "any" || (sizes[0] <= 12 && sizes[1] >= 64);
+    if (pair && parts.length === 2 && sizes[0] && sizes[1] && (parts[0].unit || RAM_GB.has(sizes[0])) && (parts[1].unit || STORAGE_GB.has(sizes[1])) && fits(sizes[0], sizes[1], false)) {
       if (!firstIsModel) ram.add(sizes[0]);
       storage.add(sizes[1]);
       continue;
@@ -174,7 +203,8 @@ function readMemory(input: string, role: Role = "any"): Memory {
     const labelBefore: Role = RAM_BEFORE.test(near) ? "ram" : STORAGE_BEFORE.test(near) ? "storage" : "any";
     const labelAfter: Role = RAM_AFTER.test(after) ? "ram" : STORAGE_AFTER.test(after) ? "storage" : "any";
     labelFirst ??= labelBefore !== "any" ? true : labelAfter !== "any" ? false : undefined;
-    const label = labelFirst && labelBefore !== "any" ? labelBefore : labelAfter;
+    const ddr = labelAfter === "any" && DDR_BEFORE.test(near) && sizes.every((size) => size <= 192);
+    const label = ddr ? "ram" : labelFirst && labelBefore !== "any" ? labelBefore : labelAfter;
     sizes.forEach((size, index) => {
       if (!size || (index === 0 && firstIsModel)) return;
       add(size, parts.length === 1 ? label : "any");
@@ -185,9 +215,12 @@ function readMemory(input: string, role: Role = "any"): Memory {
   for (const size of ram) if (size > 256) ram.delete(size);
 
   let lone: number | undefined;
-  if (role !== "any" && loose.size === 1) {
+  if (role !== "any") {
+    // The label says what an unnamed size is; two different ones are a conflict.
     for (const size of loose) add(size, role);
-  } else {
+  } else if (loose.size > 2) {
+    variants = true;
+  } else if (!variants) {
     for (const size of [...loose].sort((a, b) => a - b)) {
       if (storage.has(size)) continue;
       const top = Math.max(size, ...storage, ...loose);
@@ -195,11 +228,11 @@ function readMemory(input: string, role: Role = "any"): Memory {
       else if (size >= 64) storage.add(size);
       else if (ram.size) (fits(Math.max(...ram), size, false) ? storage : ram).add(size);
       // Two sizes that do not go together are two variants.
-      else if (size < top) (role === "ram" ? ram : storage).add(size).add(top);
+      else if (size < top) storage.add(size).add(top);
       else lone = size;
     }
   }
-  return { ram: single(ram), storage: single(storage), lone };
+  return { ram: modules ? "conflict" : single(ram), storage: variants ? "conflict" : single(storage), lone };
 }
 
 function memoryText(gb: number) {
@@ -221,7 +254,7 @@ function modelNumber(value: string) {
 }
 
 const EDGE = "(?![a-zа-яөүё0-9]|[.,]\\d)";
-const START = "(?<![a-zа-яөүё0-9]|cortex-)";
+const START = "(?<![a-zа-яөүё0-9]|cortex[\\s-])";
 const rule = (body: string, name: ChipRule["name"]): ChipRule => ({ pattern: new RegExp(`${START}${body}${EDGE}`, "g"), name });
 const numbered = (family: (match: RegExpExecArray) => string, index: number, join = " "): ChipRule["name"] => (match) => {
   const model = modelNumber(match[index]);
@@ -236,12 +269,12 @@ const CHIP_RULES: ChipRule[] = [
   // Without the dash a bare four-digit number can be anything ("i5 1600 x 900").
   rule("i([3579])\\s(\\d{4,5}(?:g\\d|[a-z]{1,2})|\\d{5})", intelI),
   rule("(?:core|intel)\\sultra\\s(x?[579])(?:\\s?-\\s?|\\s)(\\d{3}[a-z]{0,2})(?!\\s?(?:[gt]b|hz))", numbered((match) => `Core Ultra ${upper(match[1])}`, 2)),
-  rule("(?<!\\d[\\s-])core\\s([3579])(?:\\s?-\\s?|\\s)(\\d{3}[a-z]{0,2})(?!\\s?(?:[gt]b|hz))", numbered((match) => `Core ${match[1]}`, 2)),
+  rule("(?<!(?:\\d|dual|quad|hexa|octa|deca)[\\s-])core\\s([3579])(?:\\s?-\\s?|\\s)(\\d{3}[a-z]{0,2})(?!\\s?(?:[gt]b|hz|ghz|nm|\"|-?inch|инч))", numbered((match) => `Core ${match[1]}`, 2)),
   rule("ryzen\\s(ai\\s)?([3579])(?:\\s?-\\s?|\\s)(pro\\s)?(hx\\s)?(\\d{3,4}[a-z]{0,2}|[34]0)(?!\\s?(?:[gt]b|hz|\"|inch|инч|-?core|series))", numbered((match) => words("Ryzen", match[1] && "AI", match[2], match[3] && "PRO", match[4] && "HX"), 5)),
   rule("(celeron|pentium)\\s(silver\\s|gold\\s)?([nj]?\\d{4}[a-z]?)", numbered((match) => words(capital(match[1]), capital(match[2]?.trim())), 3)),
   rule("intel\\s(?:processor\\s)?(n\\d{2,3})", (match) => `Intel ${upper(match[1])}`),
-  rule("snapdragon\\s(\\d(?:cx|c|s)?)(\\+|\\splus)?(\\selite)?\\sgen\\s?(\\d)", (match) => words("Snapdragon", `${match[1]}${match[2] ? "+" : ""}`, match[3] && "Elite", `Gen ${match[4]}`)),
-  rule("snapdragon\\s8\\selite(?!\\sgen)", () => "Snapdragon 8 Elite"),
+  rule("snapdragon\\s(\\d(?:cx|c|s)?)(\\+|\\splus)?(\\selite)?\\s\\(?gen\\s?(\\d)\\)?", (match) => words("Snapdragon", `${match[1]}${match[2] ? "+" : ""}`, match[3] && "Elite", `Gen ${match[4]}`)),
+  rule("snapdragon\\s8\\selite(?!\\s\\(?gen)", () => "Snapdragon 8 Elite"),
   rule("snapdragon\\sx(?:\\s(plus|elite))?", (match) => words("Snapdragon X", capital(match[1]))),
   rule("snapdragon\\s(\\d{3}g?\\+?)", (match) => `Snapdragon ${upper(match[1])}`),
   rule("exynos\\s(w?\\d{3,4})", (match) => `Exynos ${upper(match[1])}`),
@@ -255,7 +288,8 @@ const CHIP_RULES: ChipRule[] = [
 const FAMILY_RULES: ChipRule[] = [
   rule("i([3579])", (match) => `Core i${match[1]}`),
   rule("(?<!\\d[\\s-])core\\sultra\\s(x?[579])", (match) => `Core Ultra ${upper(match[1])}`),
-  rule("(?<!\\d[\\s-])core\\s([3579])", (match) => `Core ${match[1]}`),
+  // Without "intel" a "core 7" is mostly a core count: "Quad Core 7 inch".
+  rule("intel\\score\\s([3579])(?!\\s?(?:ghz|nm|\"|-?inch|инч))", (match) => `Core ${match[1]}`),
   rule("ryzen\\s(ai\\s)?([3579])", (match) => words("Ryzen", match[1] && "AI", match[2])),
 ];
 
@@ -266,8 +300,12 @@ const APPLE_A = new RegExp(`${START}a([89]|1\\d|20)([xz])?(?:\\s(pro|bionic|fusi
 function appleChips({ text, labelled }: ChipContext) {
   const found: { name: string; end: number }[] = [];
   const apple = /\b(?:apple|ipad|iphone|macbook|imac|mac)\b/.test(text);
+  // Intel has its own Core m3 and m5: "Core m3", "m3-6Y30", "m3-8100Y".
+  const intel = /\bintel\b/.test(text);
   for (const match of text.matchAll(APPLE_M)) {
     const after = text.slice(match.index + match[0].length, match.index + match[0].length + 12);
+    if (intel || /core[\s-]?$/.test(text.slice(Math.max(0, match.index - 5), match.index))) continue;
+    if (/^[\s-](?:\dy\d\d|\d{4}y)(?![a-z0-9])/.test(after)) continue;
     if (/^\s(?:ssd|nvme|sata|slot)/.test(after)) continue;
     if (!labelled && !apple && !/^[\s-]{1,2}(?:chip|чип)/.test(after)) continue;
     let suffix = match[2];
@@ -283,8 +321,9 @@ function appleChips({ text, labelled }: ChipContext) {
   return found;
 }
 
-/** " - US/CN", "(3 nm) - ROW", "(ROW)" right after a chip name. */
-const REGION = /^\s{0,2}(?:\(\d{1,2}\s?nm\)\s{0,2})?[-(]\s{0,2}((?:us|usa|cn|china|row|eu|europe|global|int|intl|international|kr|korea|hk|jp|ca|latam)(?:\/(?:us|usa|cn|china|row|eu|europe|global|int|intl|kr|korea|hk|jp|ca|latam)){0,4})(?![a-z])/;
+/** " - US/CN", "(3 nm) - ROW", "(ROW)" right after a chip name. A "/" with an unknown name after it makes it no region. */
+const REGION_NAME = "(?:us|usa|cn|china|row|eu|europe|global|int|intl|international|kr|korea|hk|jp|japan|ca|canada|latam|india)";
+const REGION = new RegExp(`^\\s{0,2}(?:\\(\\d{1,2}\\s?nm\\)\\s{0,2})?[-(]\\s{0,2}(${REGION_NAME}(?:\\/${REGION_NAME}){0,4})(?![a-z]|\\s?\\/(?!\\s?(?:exynos|snapdragon|dimensity|qualcomm|samsung|mediatek)))`);
 /** "i5-1235U/1255U", "M4 Pro/Max": a second variant of the same chip. */
 const SECOND_VARIANT = /^\s?\/\s?(?:(?:pro|max|ultra)\b|\d{4,5}[a-z])/;
 
@@ -352,7 +391,7 @@ export function chipName(text: string): string | null {
 // ---------------------------------------------------------------- title
 
 /** Things sold next to devices that accessories.ts does not know. Their titles name the device they are for. */
-const NOT_A_DEVICE = /\b(?:mouse|mice|backpack|briefcase|power\s?bank|headsets?|headphones?|earphones?|bracket)\b|хулгана|үүргэвч|чихэвч|тавиур|\bfor\s(?:the\s)?(?:apple|ipad|iphone|macbook|samsung|galaxy|xiaomi|redmi|huawei|lenovo|[ma]\d{1,2}\b)/;
+const NOT_A_DEVICE = /\b(?:mouse|mice|backpack|briefcase|power\s?bank|headsets?|headphones?|earphones?|bracket|battery|cooling\s?pad|cooler)\b|хулгана|үүргэвч|чихэвч|тавиур|батарей|суурь|дэлгэц\sсолих|\bfor\s(?:the\s)?(?:apple|ipad|iphone|macbook|samsung|galaxy|xiaomi|redmi|huawei|lenovo|[ma]\d{1,2}\b)/;
 /** They sell only accessories: a Casetify listing called `Macbook Air 13.6" M2(2022)` is a case or a screen film. */
 const ACCESSORY_BRAND = /\b(?:casetify|spigen|belkin|coteci|anank|hoco|acefast|baseus|ugreen|uag|esr)\b/i;
 /** An inch size or a bare "i5" counts only in the title of something with a screen or a processor. */
@@ -410,6 +449,9 @@ const TEXT_LABELS: [Label, string][] = [
 const TEXT_LABEL = new RegExp(`(?<![a-zа-яөүё0-9])(?:${TEXT_LABELS.map(([, body]) => `(${body})`).join("|")})(?![a-zа-яөүё])`, "g");
 const CHIP_MAKER = /^(?:intel|amd|apple|qualcomm|mediatek|samsung|exynos|snapdragon|core|ryzen|dimensity|helio|kirin|unisoc|[am]\d)/;
 
+/** What another product needs, not what this one has. */
+const REQUIREMENTS = /(?:system|minimum)\s{1,3}requirements|системийн\s{1,3}шаардлага/;
+
 const ENTITIES: Record<string, string> = { nbsp: " ", "#160": " ", amp: "&", quot: '"', "#34": '"', "#39": "'", apos: "'", rdquo: "”", ldquo: "“", Prime: "″", "#8243": "″", "#8221": "”", ndash: "-", mdash: "-", reg: "", trade: "" };
 
 /** Lines of plain text. Tags that end a block, and words glued together by removed tags ("128GBProcessor"), start a new line. */
@@ -433,6 +475,7 @@ function descriptionText(description: string) {
  */
 function labelledValues(description: string): [Label, string][] {
   const text = descriptionText(description);
+  if (REQUIREMENTS.test(text)) return [];
   const labels: { label: Label; start: number; valueStart: number }[] = [];
   for (const match of text.matchAll(TEXT_LABEL)) {
     const before = text.slice(Math.max(0, match.index - 6), match.index);
