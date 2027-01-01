@@ -126,20 +126,68 @@ export function offersInOrder(offers: readonly CompareOffer[]): CompareOffer[] {
 export const unbroken = (name: string) => name.replace(/\s+/g, " ").replace(/(\d) (?=[GT]B\b)/g, "$1\u00a0");
 
 /**
- * A careful estimate of the letters in one line of the narrowest column, where a name has 3 lines. Capitals and wide text
- * fit fewer than others. A number that is too low only costs one extra true line.
+ * Letter widths of Golos Text semibold in 1/100 of the font size, measured in Chrome and rounded up. Measure again when
+ * the font, the text size or the padding of the names changes. Too wide only costs one extra true line.
  */
-const LINE_LETTERS = 13;
+const LETTER_WIDTHS: [number, string][] = [
+  [28, "' \u00a0ij"],
+  [34, ".,:;!lI|"],
+  [40, "f-()[]r°t"],
+  [50, "\"*г/1_"],
+  [55, "zт–?7зьs"],
+  [58, "cсчэГakxJLавкх+=evyеёуя"],
+  [60, "uлүhnoF235боп₮"],
+  [64, "ийнөъbdgpqEZ69дрЕЁ48цT0Т®"],
+  [70, "PSЗРЬБBYВҮЧ#ARVАУCKXСХЭЯ&"],
+  [78, "DКGмЛUЪыДПHNOQфИЙНОӨЦю"],
+  [91, "жwш%mщMМФ™Ы"],
+  [103, "ЮWШ@ЖЩ"],
+];
+/** A letter that is not in the list, like an emoji. */
+const UNKNOWN_WIDTH = 140;
+const WIDTH = new Map(LETTER_WIDTHS.flatMap(([width, letters]) => [...letters].map((letter) => [letter, width] as const)));
+const widthOf = (text: string) => [...text].reduce((sum, letter) => sum + (WIDTH.get(letter) ?? UNKNOWN_WIDTH), 0);
 
+/** One line of a name in the narrowest column: 119.5 px at a text size of 14 px, for 2 products on a 320 px phone. */
+const LINE_WIDTH = 853;
+const DOTS_WIDTH = 97;
+
+/** The start of a text that fits in the width, at least one letter. */
+function fitting(letters: string, width: number) {
+  let end = 0;
+  for (const letter of letters) {
+    if (end > 0 && widthOf(letters.slice(0, end) + letter) > width) break;
+    end += letter.length;
+  }
+  return letters.slice(0, end);
+}
+
+/** What is surely visible of a name in 3 lines of the narrowest column. The "…" takes the end of a cut name. */
 function shownName(name: string) {
   const lines = [""];
-  for (const piece of unbroken(name).toLowerCase().split(" ").flatMap((word) => word.match(new RegExp(`.{1,${LINE_LETTERS}}`, "gu")) ?? [])) {
-    const longer = `${lines[lines.length - 1]} ${piece}`.trim();
-    if (longer.length > LINE_LETTERS) lines.push(piece);
-    else lines[lines.length - 1] = longer;
+  for (const word of unbroken(name).trim().split(" ")) {
+    const last = lines.length - 1;
+    const longer = `${lines[last]} ${word}`.trimStart();
+    if (widthOf(longer) <= LINE_WIDTH) {
+      lines[last] = longer;
+      continue;
+    }
+    if (lines[last]) lines.push("");
+    // A word that is longer than a line is broken where the line ends.
+    for (let rest = word; rest; ) {
+      const part = fitting(rest, LINE_WIDTH);
+      lines[lines.length - 1] = part;
+      rest = rest.slice(part.length);
+      if (rest) lines.push("");
+    }
   }
-  return lines.slice(0, 3).join(" ");
+  const text = lines.length > 3 ? [lines[0], lines[1], fitting(lines[2], LINE_WIDTH - DOTS_WIDTH)] : lines;
+  return { text: text.join(" ").toLowerCase(), cut: lines.length > 3 };
 }
+
+/** A cut name is also like one that only goes on where the first one has its "…". */
+const looksAlike = (one: ReturnType<typeof shownName>, two: ReturnType<typeof shownName>) =>
+  one.text === two.text || (one.cut && two.text.startsWith(one.text)) || (two.cut && one.text.startsWith(two.text));
 
 /** One line of a note in the narrowest column. A note is never cut, so a longer text is not used. */
 const MAX_NOTE = 18;
@@ -166,7 +214,7 @@ function priceText({ price }: ViewProduct) {
 export function nameNotes(products: readonly ViewProduct[]): string[] {
   const shown = products.map(({ name }) => shownName(name));
   const notes = products.map((): string[] => []);
-  const alike = products.flatMap((_, one) => products.flatMap((__, two) => (one < two && shown[one] === shown[two] ? [[one, two]] : [])));
+  const alike = products.flatMap((_, one) => products.flatMap((__, two) => (one < two && looksAlike(shown[one], shown[two]) ? [[one, two]] : [])));
 
   const note = (index: number) => notes[index].join(" · ");
 

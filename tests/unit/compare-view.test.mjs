@@ -120,6 +120,14 @@ test("names that the narrowest column may cut before they differ get a note", ()
     ["SAMSUNG GALAXY TAB S10 FE WIFI 128GB GRAY", "SAMSUNG GALAXY TAB S10 FE WIFI 128GB BLUE"],
     ["SAMSUNG GALAXY WATCH ULTRA LTE SM-L705 BLUE", "SAMSUNG GALAXY WATCH ULTRA LTE SM-L705 GRAY"],
     ["Samsung Odyssey G5 Monitor 27 inch WQHD 165Hz", "Samsung Odyssey G5 Monitor 27 inch WQHD 180Hz"],
+    // Seen in the browser at 320 px: capitals are wider than small letters.
+    ["HUAWEI MATEBOOK D16 WINDOWS BLACK", "HUAWEI MATEBOOK D16 WINDOWS WHITE"],
+    ["ТОГООНЫ ШИЛЭН ТАГТАЙ ИЖ БҮРДЭЛ BLACK", "ТОГООНЫ ШИЛЭН ТАГТАЙ ИЖ БҮРДЭЛ WHITE"],
+    ["УГААЛГЫН ШИНЭ ХАТААГЧТАЙ МАШИН 7КГ", "УГААЛГЫН ШИНЭ ХАТААГЧТАЙ МАШИН 9КГ"],
+    ["SAMSUNG SMART MONITOR M8 32 GRAY", "SAMSUNG SMART MONITOR M8 32 SILVER"],
+    // The "…" takes the end of line 3, and a name that ends there looks like one that goes on.
+    ["SAMSUNG MONITOR ODYSSEY G8512 CURVED", "SAMSUNG MONITOR ODYSSEY G8513 CURVED"],
+    ["SAMSUNG MONITOR ODYSSEY G5", "SAMSUNG MONITOR ODYSSEY G5 CURVED EDITION"],
   ]) {
     const [first, second] = nameNotes(names.map((name, index) => priced(name, index + 1)));
     assert.ok(first && second && first !== second, names[0]);
