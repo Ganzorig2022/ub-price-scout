@@ -123,16 +123,22 @@ const CELLULAR = /(?<![a-zа-яөүё0-9])(?:cellular|lte|4g|5g|esim|(?<!\b(?:no
 
 export const saysCellular = (title: string) => CELLULAR.test(title);
 
+/** What the report's rule does not take for an accessory, cheapest first. A used offer is a device too. */
+function devices(listings: Listing[]) {
+  const { exact, used } = splitListings(listings);
+  return [...exact, ...used].sort((a, b) => a.price - b.price);
+}
+
 /** The report's own rule, where too few listings never have an outlier. */
 function demoted(listings: Listing[]) {
-  const kept = new Set(splitListings(listings).exact);
+  const kept = new Set(devices(listings));
   return listings.filter((listing) => listing.match === "exact" && listing.stock !== "out_of_stock" && !kept.has(listing));
 }
 
 /** The same rule for listings of one name. Near and sold-out ones are evidence too, and three copies make two listings enough. */
 function outliers(listings: Listing[]) {
   const sample = listings.map((listing): Listing => ({ ...listing, match: "exact", stock: "unknown" }));
-  const kept = new Set(splitListings([...sample, ...sample, ...sample]).exact);
+  const kept = new Set(devices([...sample, ...sample, ...sample]));
   return listings.filter((_listing, index) => !kept.has(sample[index]));
 }
 
@@ -286,13 +292,14 @@ function modelName(model: SpecModel, { specs, cellular }: Entry) {
 
 function toProduct({ ticked, model, members, cheap }: Group, { query, checkedAt }: SavedReport): CompareProduct {
   // All members are this product, whatever the search called them, so the report's rule sees them as exact.
-  const { exact } = splitListings(members.map(({ listing }): Listing => ({ ...listing, match: "exact" })));
+  // The saved range is the one of new and used offers; the page makes the shown price from it (lib/compare-view.ts).
+  const onSale = devices(members.map(({ listing }): Listing => ({ ...listing, match: "exact" })));
   const { title, price } = ticked.listing;
   return {
     name: model ? modelName(model, ticked) : title,
     title,
     modelId: model?.id ?? null,
-    price: exact.length ? { state: "range", low: exact[0].price, high: exact[exact.length - 1].price } : { state: "sold_out", lastPrice: price },
+    price: onSale.length ? { state: "range", low: onSale[0].price, high: onSale[onSale.length - 1].price } : { state: "sold_out", lastPrice: price },
     offers: members.map(({ listing }) => ({ seller: listing.seller, title: listing.title, price: listing.price, url: listing.url, stock: listing.stock })).sort((a, b) => a.price - b.price),
     specs: compareSpecs(model, members),
     used: model && usedPrice(model.id),

@@ -8,9 +8,11 @@ import type { CompareOffer, CompareSpec } from "../../lib/compare";
 import { httpsUrl, isDifferent, nameNotes, offersInOrder, ulaanbaatarTime, unbroken, type ViewProduct } from "../../lib/compare-view";
 import { columnInches, factText, osState, type DeviceDetails, type DeviceGroup, type FactKey } from "../../lib/spec-lists/details";
 import type { SpecKey } from "../../lib/specs";
+import { saysUsed } from "../../lib/used-title";
 import { DEVICE_COLOR, DeviceDrawing } from "./device-drawing";
 import { dot, surface } from "./styles";
 import { money, relativeTime } from "./types";
+import { UsedBadge } from "./used-badge";
 
 const STOCK = {
   in_stock: { dot: "bg-state-ok", text: "Үлдэгдэлтэй" },
@@ -93,14 +95,21 @@ function PriceCell({ product: { price, checkedAt, maybeAccessory } }: { product:
         </div>
       )}
       {!price && <Unknown />}
-      {price?.state === "range" && <PriceSpan low={price.low} high={price.high} />}
+      {price?.state === "range" && (
+        <>
+          {price.used && <div className="mb-1"><UsedBadge /></div>}
+          <PriceSpan low={price.low} high={price.high} />
+        </>
+      )}
       {price?.state === "sold_out" && (
         <>
           <Badge className="bg-warm-soft text-warm">Дууссан</Badge>
+          {price.used && <> <UsedBadge /></>}
           <div className="mt-1 text-base font-medium whitespace-nowrap text-muted-foreground tabular-nums sm:text-lg">{money(price.lastPrice)}</div>
           <div className={small}>Сүүлд зарж байсан үнэ</div>
         </>
       )}
+      {price?.used && <div className={small}>Шинэ нь одоо зарагдаагүй байна</div>}
       <div className={`mt-1 ${small}`}>{checkedAt ? <>Шалгасан: <span className="whitespace-nowrap tabular-nums">{checkedText(checkedAt)}</span></> : "Шалгасан хугацаа тодорхойгүй"}</div>
     </>
   );
@@ -114,6 +123,8 @@ function OfferRow({ offer }: { offer: CompareOffer }) {
         <b className="min-w-0 font-semibold break-words">{offer.seller}</b>
         {url && <ExternalLink className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" aria-hidden="true" />}
       </span>
+      {/* A line of its own: the narrowest column has no room for it beside the name. */}
+      {saysUsed(offer.title) && <span className="my-0.5 block"><UsedBadge /></span>}
       <span className="block whitespace-nowrap tabular-nums">{money(offer.price)}</span>
       <span className="flex items-baseline gap-1.5 text-xs text-muted-foreground">
         <i className={`${dot} ${STOCK[offer.stock].dot}`} /> {STOCK[offer.stock].text}

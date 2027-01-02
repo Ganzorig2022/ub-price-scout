@@ -580,6 +580,24 @@ test("the compare table shows a shop that can sell before the sold-out ones", as
   assert.match(cells("Дэлгүүрүүд")[0], /^Open 4.*Open 5.*Gone 1.*Бусад 2 санал : One$/);
 });
 
+test("the compare table marks each used offer, and the price when only used ones are on sale", async () => {
+  const offer = (title, price, stock = "in_stock") => ({ seller: "Shop A", title, price, url: "", stock });
+  const { cells, html } = await compareTable([
+    compared("Mixed", { offers: [offer("iPad 9 Used", 1_000_000), offer("iPad 9", 2_000_000), offer("iPad 9 unused", 2_500_000)] }),
+    compared("Only used", { price: { state: "range", low: 1_000_000, high: 1_000_000, used: true }, offers: [offer("iPad 9 /USED/", 1_000_000)] }),
+    compared("Gone", { price: { state: "sold_out", lastPrice: 34_000, used: true }, offers: [offer("used iPad 9", 34_000, "out_of_stock")] }),
+  ]);
+  const [mixed, only, gone] = cells("Дэлгүүрүүд");
+  assert.match(mixed, /^Shop A Хуучин 1.000.000₮ Үлдэгдэлтэй Shop A 2.000.000₮ Үлдэгдэлтэй Shop A 2.500.000₮ Үлдэгдэлтэй$/);
+  assert.match(only, /^Shop A Хуучин 1.000.000₮/);
+  assert.match(gone, /^Shop A Хуучин 34.000₮ Дууссан$/);
+  const [range, used, soldOut] = cells("Үнийн хүрээ");
+  assert.doesNotMatch(range, /Хуучин|Шинэ/);
+  assert.match(used, /^Хуучин 1.000.000₮ Шинэ нь одоо зарагдаагүй байна Шалгасан/);
+  assert.match(soldOut, /^Дууссан Хуучин 34.000₮ Сүүлд зарж байсан үнэ Шинэ нь одоо зарагдаагүй байна Шалгасан/);
+  assert.equal(html.match(/>Хуучин</g).length, 5);
+});
+
 test("long names that look the same when they are cut have their difference below, also for a reader", async () => {
   const long = "Lenovo IdeaPad Slim 3 15AMN8, AMD Ryzen 5 40, AMD Radeon 610M, 15.6 inch";
   const strip = (html) => html.match(/data-slot="compare-names".*?(?=<div[^>]*data-slot="compare-scroller")/s)[0];
@@ -642,6 +660,13 @@ test("the report says that no price was found only when none was found", async (
   assert.doesNotMatch(judged, pricesFound);
 });
 
+test("the report marks a used offer, and no other", async () => {
+  const { html } = await reportScreen({ reportId: "aaaaaaaaaaaa", exact: [offer(3), offer(4, { title: "iPad unused" })], near: [offer(1, { title: "iPad 9 Used", match: "near" }), offer(2, { match: "near" })] });
+  const rows = [...html.matchAll(/<a [^>]*href="https:\/\/shop\.example.*?<\/a>/g)].map(([row]) => row);
+  assert.deepEqual(rows.map((row) => />Хуучин</.test(row)), [false, false, true, false]);
+  assert.deepEqual(rows.map((row) => />Хамгийн хямд</.test(row)), [true, false, false, false]);
+});
+
 test("with 4 picks only the ticked listings can change", async () => {
   const { boxes } = await reportScreen({ reportId: "aaaaaaaaaaaa", picks: [picked(1), ...[5, 6, 7].map((price) => picked(price, "bbbbbbbbbbbb"))], exact: [offer(1), offer(2)], near: [offer(3)] });
   assert.deepEqual(boxes.map(({ checked, disabled }) => [checked, disabled]), [[true, false], [false, true], [false, true]]);
@@ -666,6 +691,14 @@ test("the compare bar shows the picks, and compares from 2", async () => {
   assert.doesNotMatch(compareButton(two), /\sdisabled=""/);
   assert.equal(two.match(/aria-label="Хасах: iPad \d, Shop A"/g).length, 2);
   assert.match(bar([1, 2, 3, 4].map((price) => picked(price))), /Дээд тал нь 4 бараа/);
+});
+
+test("the picks and the results of a search by name mark a used offer", async () => {
+  const [{ createElement }, { renderToStaticMarkup }, { CompareBar }, { AddPanel }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-bar.tsx"), import("../app/components/compare-add-panel.tsx")]);
+  const marked = (html) => [...html.matchAll(/<li.*?<\/li>/g)].map(([row]) => />Хуучин</.test(row));
+  assert.deepEqual(marked(renderToStaticMarkup(createElement(CompareBar, { picks: [picked(1, undefined, { title: "iPad 9 Used" }), picked(2)] }))), [true, false]);
+  const found = { reportId: "aaaaaaaaaaaa", query: "iPad 9", shops: 1, silent: 0, items: [{ ...offer(2), near: false, soldOut: false }, { ...offer(1, { title: "iPad 9 /USED/" }), near: true, soldOut: false }] };
+  assert.deepEqual(marked(renderToStaticMarkup(createElement(AddPanel, { id: "panel", name: "", search: { busy: false, error: "", found, showAll: false }, picks: [], inputRef: null }))), [false, true]);
 });
 
 test("ships persistence, PWA sharing, and a bounded source registry", async () => {
