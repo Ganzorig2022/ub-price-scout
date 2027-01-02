@@ -1,0 +1,648 @@
+{
+ "galaxy-s21": {
+  "inches": 6.2,
+  "width": 71.2,
+  "height": 151.7,
+  "os": "15",
+  "released": [
+   2021,
+   1
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2400,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 169,
+  "camera": 12,
+  "battery": 4000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy_s21?tab=specs",
+   "https://news.samsung.com/global/make-every-day-epic-with-samsung-galaxy-s21-and-galaxy-s21",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung gives mmWave and sub-6 weights; sub-6 taken."
+ },
+ "galaxy-s21-plus": {
+  "inches": 6.7,
+  "width": 75.6,
+  "height": 161.5,
+  "os": "15",
+  "released": [
+   2021,
+   1
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2400,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 200,
+  "camera": 12,
+  "battery": 4800,
+  "water": "IP68",
+  "sources": [
+   "https://news.samsung.com/global/make-every-day-epic-with-samsung-galaxy-s21-and-galaxy-s21",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung gives mmWave and sub-6 weights; sub-6 taken."
+ },
+ "galaxy-s21-ultra": {
+  "inches": 6.8,
+  "width": 75.6,
+  "height": 165.1,
+  "os": "15",
+  "released": [
+   2021,
+   1
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3200,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 227,
+  "camera": 108,
+  "battery": 5000,
+  "water": "IP68",
+  "sources": [
+   "https://news.samsung.com/uk/samsung-galaxy-s21-ultra-5g-the-ultimate-smartphone-experience-designed-to-be-epic-in-every-way",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung gives mmWave and sub-6 weights; sub-6 taken."
+ },
+ "galaxy-s21-fe": {
+  "inches": 6.4,
+  "width": 74.5,
+  "height": 155.7,
+  "os": "16",
+  "released": [
+   2022,
+   1
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 177,
+  "camera": 12,
+  "battery": 4500,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy_s21_fe_5g?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S21",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s22": {
+  "inches": 6.1,
+  "width": 70.6,
+  "height": 146.0,
+  "os": "16",
+  "released": [
+   2022,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 167,
+  "camera": 50,
+  "battery": 3700,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s22?tab=specs",
+   "https://www.samsung.com/ae/mobile-phone-buying-guide/samsung-s21-vs-s22/",
+   "https://www.samsung.com/ca/business/smartphones/galaxy-s22-ultra/models/",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung pages differ: press kit/newsroom 168 g, Samsung sub-6 listing 167 g (as Wikipedia); sub-6 taken."
+ },
+ "galaxy-s22-plus": {
+  "inches": 6.6,
+  "width": 75.8,
+  "height": 157.4,
+  "os": "16",
+  "released": [
+   2022,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 195,
+  "camera": 50,
+  "battery": 4500,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s22-plus?tab=specs",
+   "https://www.samsung.com/ae/mobile-phone-buying-guide/samsung-s21-vs-s22/",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung pages differ: press kit/newsroom 196 g, Samsung sub-6 listing 195 g (as Wikipedia); sub-6 taken."
+ },
+ "galaxy-s22-ultra": {
+  "inches": 6.8,
+  "width": 77.9,
+  "height": 163.3,
+  "os": "16",
+  "released": [
+   2022,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3088,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 228,
+  "camera": 108,
+  "battery": 5000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s22-ultra?tab=specs",
+   "https://www.samsung.com/ca/business/smartphones/galaxy-s22-ultra/models/",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S22",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung pages differ: press kit/newsroom 229 g, Samsung sub-6 listing 228 g (as Wikipedia); sub-6 taken."
+ },
+ "galaxy-s23": {
+  "inches": 6.1,
+  "width": 70.9,
+  "height": 146.3,
+  "os": "17",
+  "released": [
+   2023,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 168,
+  "camera": 50,
+  "battery": 3900,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s23?tab=specs",
+   "https://www.samsung.com/ae/support/mobile-devices/what-is-the-display-size-and-dimension-of-different-s23-series-variants/",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "The Samsung support page gives height 157.8 for the S23 (the S23+ value); press kit and Wikipedia 146.3 taken."
+ },
+ "galaxy-s23-plus": {
+  "inches": 6.6,
+  "width": 76.2,
+  "height": 157.8,
+  "os": "17",
+  "released": [
+   2023,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 195,
+  "camera": 50,
+  "battery": 4700,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s23-plus?tab=specs",
+   "https://www.samsung.com/ae/support/mobile-devices/what-is-the-display-size-and-dimension-of-different-s23-series-variants/",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung pages differ: press kit 196 g, Samsung support page 195 g (as Wikipedia); 195 taken as the non-mmWave weight (the page does not say so)."
+ },
+ "galaxy-s23-ultra": {
+  "inches": 6.8,
+  "width": 78.1,
+  "height": 163.4,
+  "os": "17",
+  "released": [
+   2023,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3088,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 233,
+  "camera": 200,
+  "battery": 5000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s23-ultra?tab=specs",
+   "https://www.samsung.com/ae/support/mobile-devices/what-is-the-display-size-and-dimension-of-different-s23-series-variants/",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung pages differ: press kit 234 g, Samsung support page 233 g (as Wikipedia); 233 taken as the non-mmWave weight (the page does not say so)."
+ },
+ "galaxy-s23-fe": {
+  "inches": 6.4,
+  "width": 76.5,
+  "height": 158.0,
+  "os": "17",
+  "released": [
+   2023,
+   10
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 209,
+  "camera": 50,
+  "battery": 4500,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s23-fe?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S23",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Android 17: a web search summary (Android Authority, 2026-12-23, page not opened: 403) shows only a One UI 9 beta for the S23 FE; 17 is what it gets."
+ },
+ "galaxy-s24": {
+  "inches": 6.2,
+  "width": 70.6,
+  "height": 147.0,
+  "os": "17",
+  "released": [
+   2024,
+   1
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 167,
+  "camera": 50,
+  "battery": 4000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s24?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung sub-6 167 g; Wikipedia 168 g is the mmWave weight."
+ },
+ "galaxy-s24-plus": {
+  "inches": 6.7,
+  "width": 75.9,
+  "height": 158.5,
+  "os": "17",
+  "released": [
+   2024,
+   1
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3120,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 196,
+  "camera": 50,
+  "battery": 4900,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s24-plus?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung sub-6 196 g; Wikipedia 197 g is the mmWave weight."
+ },
+ "galaxy-s24-ultra": {
+  "inches": 6.8,
+  "width": 79.0,
+  "height": 162.3,
+  "os": "17",
+  "released": [
+   2024,
+   1
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3120,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 232,
+  "camera": 200,
+  "battery": 5000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s24-ultra?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung sub-6 232 g; Wikipedia 233 g is the mmWave weight."
+ },
+ "galaxy-s24-fe": {
+  "inches": 6.7,
+  "width": 77.3,
+  "height": 162.0,
+  "os": "17",
+  "released": [
+   2024,
+   10
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 213,
+  "camera": 50,
+  "battery": 4700,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s24-fe?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S24",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s25": {
+  "inches": 6.2,
+  "width": 70.5,
+  "height": 146.9,
+  "os": "17",
+  "released": [
+   2025,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 162,
+  "camera": 50,
+  "battery": 4000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s25?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s25-plus": {
+  "inches": 6.7,
+  "width": 75.8,
+  "height": 158.4,
+  "os": "17",
+  "released": [
+   2025,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3120,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 190,
+  "camera": 50,
+  "battery": 4900,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s25-plus?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s25-ultra": {
+  "inches": 6.9,
+  "width": 77.6,
+  "height": 162.8,
+  "os": "17",
+  "released": [
+   2025,
+   2
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3120,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 218,
+  "camera": 200,
+  "battery": 5000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s25-ultra?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s25-edge": {
+  "inches": 6.7,
+  "width": 75.6,
+  "height": 158.2,
+  "os": "17",
+  "released": [
+   2025,
+   5
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3120,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 163,
+  "camera": 200,
+  "battery": 3900,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s25-edge?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s25-fe": {
+  "inches": 6.7,
+  "width": 76.6,
+  "height": 161.3,
+  "os": "17",
+  "released": [
+   2025,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 190,
+  "camera": 50,
+  "battery": 4900,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s25-fe?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S25",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s26": {
+  "inches": 6.3,
+  "width": 71.7,
+  "height": 149.6,
+  "os": "17",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 167,
+  "camera": 50,
+  "battery": 4300,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s26?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s26-plus": {
+  "inches": 6.7,
+  "width": 75.8,
+  "height": 158.4,
+  "os": "17",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3120,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 190,
+  "camera": 50,
+  "battery": 4900,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s26-plus?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ],
+  "note": "Samsung press page prints width 775.8 mm, a typo; 75.8 (Wikipedia) taken."
+ },
+ "galaxy-s26-ultra": {
+  "inches": 6.9,
+  "width": 78.1,
+  "height": 163.6,
+  "os": "17",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3120,
+   1440
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 214,
+  "camera": 200,
+  "battery": 5000,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s26-ultra?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ },
+ "galaxy-s26-fe": {
+  "inches": 6.7,
+  "width": 76.9,
+  "height": 161.6,
+  "os": "17",
+  "released": [
+   2026,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "USB-C",
+  "unlock": "Хурууны хээ, дэлгэцийн доор",
+  "weight": 193,
+  "camera": 50,
+  "battery": 4900,
+  "water": "IP68",
+  "sources": [
+   "https://www.samsungmobilepress.com/media-assets/galaxy-s26-fe?tab=specs",
+   "https://en.wikipedia.org/wiki/Samsung_Galaxy_S26",
+   "https://en.wikipedia.org/wiki/Android_version_history"
+  ]
+ }
+}
