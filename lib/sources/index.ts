@@ -33,6 +33,10 @@ function withSpecs(listing: Listing, { title, url, raw }: RawCandidate): Listing
   return Object.keys(specs).length ? { ...listing, specs } : listing;
 }
 
+/** "УРЬДЧИЛСАН ЗАХИАЛГА 50%": the price is only the part that is paid now. */
+const DEPOSIT_RE = /урьдчилсан\s{1,3}захиалга[^%]{0,20}\d\s?%|\d\s?%[^%]{0,20}урьдчилсан\s{1,3}захиалга/i;
+const DEPOSIT_NOTE = "Урьдчилгаа төлбөр, бүтэн үнэ биш";
+
 /** Turn raw candidates into matched listings: drop non-matches, accessories, bad prices, and duplicates. */
 export function toListings(candidates: RawCandidate[], seller: string, query: string, fallbackUrl: string): Listing[] {
   const unique = new Map<string, { listing: Listing; candidate: RawCandidate }>();
@@ -46,11 +50,12 @@ export function toListings(candidates: RawCandidate[], seller: string, query: st
     const url = candidate.url || fallbackUrl;
     const key = `${url}|${candidate.price}`;
     if (unique.has(key)) continue;
-    // A title that may be the accessory is never exact; 10 is the bonus an exact match had.
-    const demoted = accessory === "unsure" && comparison.match === "exact";
+    const deposit = DEPOSIT_RE.test(candidate.title);
+    // A title that may be the accessory, or a deposit, is never exact; 10 is the bonus an exact match had.
+    const demoted = (accessory === "unsure" || deposit) && comparison.match === "exact";
     const match = demoted ? "near" : comparison.match;
     const confidence = comparison.confidence - (demoted ? 10 : 0);
-    const listing: Listing = { seller, title: candidate.title.slice(0, 180), price: candidate.price, url, match, confidence, stock: candidate.stock, checkedAt, note: candidate.note };
+    const listing: Listing = { seller, title: candidate.title.slice(0, 180), price: candidate.price, url, match, confidence, stock: candidate.stock, checkedAt, note: deposit ? DEPOSIT_NOTE : candidate.note };
     unique.set(key, { listing, candidate });
   }
   return [...unique.values()]

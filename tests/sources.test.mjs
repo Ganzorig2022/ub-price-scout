@@ -285,6 +285,114 @@ test("registry: a product of an accessory maker is not the device in its title",
   assert.equal(accessoryVerdict("UAG Metropolis SE iPad 10.2'' Black"), "yes");
 });
 
+test("accessories: consoles: a controller, a game or a headset is not the console", async () => {
+  const { accessoryVerdictFor } = await import("../lib/accessories.ts");
+  const verdict = (query, title) => accessoryVerdictFor(query, title);
+  // Real titles of Best Computers, PC Mall, TurboTech and CorePC, 2027-01-02.
+  for (const [query, title] of [
+    ["PlayStation 5", "Sony DualSense Wireless Controller for PlayStation 5, White"],
+    ["PlayStation 5", "Sony Playstation 5 DualSense Wireless Controller - White"],
+    ["PlayStation 4", "Sony PlayStation 5 DualSense Edge Wireless Controller"],
+    ["Nintendo Switch 2", "Nintendo Switch Pro Controller"],
+    ["PS5", "PS5 Game Minecraft "],
+    ["Xbox", "Xbox Game NBA 2K24"],
+    ["PS5", "HyperX Cloud III – Wired Gaming Headset, PC, PS5, Xbox Series X|S, Angled 53mm Drivers"],
+    ["Xbox Series X", "ATK N9 Gaming Headset for Xbox Series X|S, PS5, PC &#38; Detachable Noise-Canceling Mic"],
+    // Made up: the title names the console it is for.
+    ["PlayStation 5", "Wireless Controller for PlayStation 5 Console"],
+    ["PlayStation 4", "PlayStation 4 Controller"],
+    ["PS5", "PS5 Slim DualSense Controller White"],
+    ["PS5", "PS5 Ratchet & Clank Rift Apart Game"],
+    // The 4 is part of a name here, not "4 controllers".
+    ["PlayStation 4", "Sony PlayStation 4 DualShock 4 Controller"],
+    ["PlayStation 4", "PlayStation 5 / PlayStation 4 controller"],
+    ["PS4", "PS5/PS4 удирдлага"],
+  ]) assert.equal(verdict(query, title), "yes", title);
+  // A game with no word for it may also be a special console edition: shown, never exact.
+  for (const title of ["PS5 Gran Turismo 7", "PS5 NBA 2K25", "PS5 Fifa 25", "PS4 It Takes Two"]) assert.equal(verdict("PS5", title), "unsure", title);
+});
+
+test("accessories: consoles: the console stays, also when it is sold with controllers", async () => {
+  const { accessoryVerdictFor } = await import("../lib/accessories.ts");
+  for (const title of [
+    "Sony PlayStation 5 Pro Console, White",
+    "Sony PS5 PlayStation 5 Pro",
+    "Sony PS5 PlayStation 5 Slim Disc edition Double Controllers Bundle",
+    "Sony PS5 Playstation 5 Slim Blu Ray Disc Spider-Man 2 Edition Console",
+    "Playstation 5 Slim Japan Disc Edition Open Box",
+    "Sony PS5 Playstation 5 Blu-Ray Disc Edition Console (CFI-1218A)",
+    "Microsoft XBOX X 1TB SSD Console",
+    "Xbox Series X 1TB SSD",
+    "PlayStation 5 slim",
+    "Nintendo Switch 2 Console Black",
+    "NIntendo Switch (OLED) White Joy-Con",
+    // Made up.
+    "PlayStation 5",
+    "Sony PlayStation 5 Digital Edition with 2 controllers",
+    "PS5 Slim + DualSense",
+    "PlayStation 5 2 удирдлагатай",
+    "PlayStation 5 + 2 удирдлага",
+    "PlayStation 5 Pro + удирдлага",
+    "PlayStation 5 2ш удирдлага",
+    "PlayStation 5 with FIFA 25 game",
+    "Xbox 360",
+    "PlayStation 5 тоглоомын консол",
+    "PlayStation 5 Game Console",
+  ]) assert.equal(accessoryVerdictFor("PlayStation 5", title), "no", title);
+});
+
+test("accessories: consoles: a title that can be read both ways is shown, never exact", async () => {
+  const { accessoryVerdictFor } = await import("../lib/accessories.ts");
+  // Made up by the reviewer. The first group are consoles, so they must not be hidden; the second are goods, so they must not be exact.
+  for (const title of [
+    "PlayStation 5 Slim + EA FC 25 game",
+    "Sony PS5 Slim Disc + 2 games",
+    "PlayStation 5 Slim Digital, Controller 2",
+    "PlayStation 5 Slim, Extra DualSense",
+    "PS5 Game Borderlands 3 Bundle",
+    "PS5 DualSense Controller Astro Bot Limited Edition Bundle",
+    "PS5 DualSense 1TB",
+    "WD Black P10 Game Drive 5TB, Xbox",
+    "PS5 Disc Drive",
+    "Samsung 990 PRO NVMe M.2 SSD 2TB, PS5",
+    "Disc Drive for PS5 Slim",
+    "PS5 Digital Edition Cooling Fan",
+  ]) assert.equal(accessoryVerdictFor("PlayStation 5", title), "unsure", title);
+  for (const title of [
+    "PlayStation 5 Slim 2 ширхэг controller-той",
+    "PlayStation 5 шинэ, баталгаатай",
+    "PS5 Pro ашигласан",
+  ]) assert.equal(accessoryVerdictFor("PlayStation 5", title), "no", title);
+});
+
+test("accessories: consoles: a laptop sold with Xbox Game Pass keeps its specs", async () => {
+  const { accessoryVerdict } = await import("../lib/accessories.ts");
+  // Made up.
+  assert.equal(accessoryVerdict("ASUS ROG Strix G16 RTX4060 16GB 512GB, Xbox Game Pass"), "no");
+});
+
+test("accessories: consoles: a search for the controller or the game still gets it", async () => {
+  const { accessoryVerdictFor } = await import("../lib/accessories.ts");
+  for (const [query, title] of [
+    ["DualSense", "Sony DualSense Wireless Controller for PlayStation 5, White"],
+    ["PS5 controller", "Sony Playstation 5 DualSense Wireless Controller - White"],
+    ["PS5 game", "PS5 Game Minecraft "],
+    ["PS5 Gran Turismo 7", "PS5 Gran Turismo 7"],
+    ["gaming headset", "HyperX Cloud III – Wired Gaming Headset, PC, PS5, Xbox Series X|S"],
+  ]) assert.equal(accessoryVerdictFor(query, title), "no", query);
+});
+
+test("registry: a pre-order deposit is not the price of the device", async () => {
+  const { toListings } = await import("../lib/sources/index.ts");
+  // Real PC Mall listings, 2027-01-02: the first one is half of the price.
+  const raw = [
+    { title: "PlayStation 5 Digital Edition УРЬДЧИЛСАН ЗАХИАЛГА 50%", price: 949950, url: "https://x/1", stock: "in_stock" },
+    { title: "Sony PS5 PlayStation 5 Digital Edition", price: 1999000, url: "https://x/2", stock: "in_stock" },
+  ];
+  const listings = toListings(raw, "PC Mall", "PlayStation 5", "https://x/");
+  assert.deepEqual(listings.map((l) => [l.match, l.price, l.note]), [["exact", 1999000, undefined], ["near", 949950, "Урьдчилгаа төлбөр, бүтэн үнэ биш"]]);
+});
+
 test("accessories: a housing, a charging station and a propeller are not the device", async () => {
   const { looksLikeAccessory } = await import("../lib/accessories.ts");
   // Real listings of TurboTech, PC Mall and Next Electronics, 2027-01-02.
