@@ -79,16 +79,53 @@ function bagVerdict(text: string): AccessoryVerdict {
   return !BAG_RE.test(text) || BAG_INCLUDED_RE.test(text) ? "no" : "unsure";
 }
 
+const CONSOLE_RE = /\b(?:play\s?station(?:\s?[1-5])?|ps\s?[1-5]|xbox|nintendo\s{1,3}switch(?:\s2)?)\b/i;
+/** Sold for a console. "Game console" and "тоглоомын консол" are the console itself. */
+const CONSOLE_GOODS_RE = /\b(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?|games?(?!\s{1,3}console))\b|удирдлага|чихэвч|тоглоом(?!ын)/i;
+/** Surely the console, also next to a goods word. */
+const CONSOLE_SURE_RE = /\b(?:consoles?|bundle)\b|консол|багц|\d\s?(?:gb|tb)\b/i;
+/** Enough when no goods word is there: "PS5 Slim DualSense Controller" is a controller. */
+const CONSOLE_EDITION_RE = /\b(?:slim|dis[ck]|digital(?!\s{1,3}deluxe)|blu-?\s?ray)\b/i;
+/** After the console's name: "with 2 controllers", "+ DualSense", "double controllers", "удирдлагатай". A "&" or "+" before "game" can be part of the game's name. */
+const WITH_GOODS_RE = new RegExp(
+  [
+    /(?:\b(?:with|incl|including|included|double|two)\b|[+&]|\b[2-4]\s?x?)[\s.]{0,3}(?:[a-z\d]{1,15}[\s-]{1,3}){0,3}(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?)\b/,
+    /\b(?:with|incl|including|included)\b[\s.]{0,3}(?:[a-z\d]{1,15}[\s-]{1,3}){0,4}games?\b/,
+    /удирдлагатай|чихэвчтэй|тоглоомтой/,
+  ].map((re) => re.source).join("|"),
+  "i",
+);
+/** Words that say nothing about what is sold. */
+const PLAIN_WORDS = new Set("sony microsoft nintendo pro edition standard series x s one oled new used open box 360 black white red blue neon grey gray silver gold color model version japan eu us uk шинэ хуучин хар цагаан".split(" "));
+
+/** What a title with a console's name sells: the console, goods for it, or words we do not know ("PS5 Gran Turismo 7"). */
+function consoleRole(text: string): "none" | "console" | "goods" | "unsure" {
+  const named = CONSOLE_RE.exec(text);
+  if (!named) return "none";
+  const goods = CONSOLE_GOODS_RE.exec(text);
+  const sure = CONSOLE_SURE_RE.test(text);
+  if (goods) {
+    if (/\bfor\b/i.test(text.slice(goods.index))) return "goods";
+    const joined = goods.index > named.index && WITH_GOODS_RE.test(text.slice(named.index + named[0].length));
+    return sure || joined ? "console" : "goods";
+  }
+  // A Switch game has the maker's name and the same words as a Switch set, so only PlayStation and Xbox titles are checked further.
+  if (sure || CONSOLE_EDITION_RE.test(text) || /nintendo/i.test(named[0])) return "console";
+  const rest = text.replace(new RegExp(CONSOLE_RE, "gi"), " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return rest.every((word) => PLAIN_WORDS.has(word)) ? "console" : "unsure";
+}
+
 /** The strongest answer of the word list and the two rules. `skip` switches off a rule the user's query asks about. */
-function judge(title: string, url: string, skip: { keyboard?: boolean; bag?: boolean; maker?: boolean } = {}, brand = ""): AccessoryVerdict {
+function judge(title: string, url: string, skip: { keyboard?: boolean; bag?: boolean; maker?: boolean; console?: boolean } = {}, brand = ""): AccessoryVerdict {
   const text = `${title} ${decodeURIComponent(url).replace(/[-_/]/g, " ")}`;
   if (ACCESSORY_RE.test(text)) return "yes";
   if (!skip.maker && ACCESSORY_MAKER_RE.test(`${text} ${brand}`) && namesDevice(title) && !DEVICE_SPEC_RE.test(title)) return "yes";
   // The title decides about its own keyboard and bag: an address loses the "+" and the commas.
   const keyboard = skip.keyboard ? "no" : keyboardVerdict(KEYBOARD_RE.test(title) ? title : text);
   const bag = skip.bag ? "no" : bagVerdict(BAG_RE.test(title) ? title : text);
-  if (keyboard === "yes") return "yes";
-  return keyboard === "unsure" || bag === "unsure" ? "unsure" : "no";
+  const sells = skip.console ? "none" : consoleRole(title);
+  if (keyboard === "yes" || sells === "goods") return "yes";
+  return keyboard === "unsure" || bag === "unsure" || sells === "unsure" ? "unsure" : "no";
 }
 
 /** Whether the title (or, if the title says nothing, the product address) is an accessory and not the device it names. */
@@ -110,7 +147,7 @@ export function accessoryVerdictFor(query: string, title: string, url = "", bran
   const bag = BAG_RE.test(query);
   // A search for earbuds also wants the ones "for iPhone".
   const maker = role !== "none" || bag || ASKS_FOR_OTHER_RE.test(query) || ACCESSORY_MAKER_RE.test(query) || !namesDevice(query);
-  return judge(title, url, { keyboard, bag, maker }, brand);
+  return judge(title, url, { keyboard, bag, maker, console: consoleRole(query) !== "console" }, brand);
 }
 
 /** An accessory the query did not ask for. */
