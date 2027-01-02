@@ -1,0 +1,1355 @@
+{
+ "macbook-air-13-m1": {
+  "inches": 13.3,
+  "width": 11.97,
+  "depth": 8.36,
+  "os": "27",
+  "released": [
+   2020,
+   11
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2560,
+   1600
+  ],
+  "port": "2 x USB-C (Thunderbolt 3)",
+  "unlock": "Touch ID",
+  "weight": 1290,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    7,
+    8
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/111883",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-13-m2": {
+  "inches": 13.6,
+  "width": 11.97,
+  "depth": 8.46,
+  "os": "27",
+  "released": [
+   2022,
+   7
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2560,
+   1664
+  ],
+  "port": "2 x USB-C (Thunderbolt 3), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1240,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    8,
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/111867",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-15-m2": {
+  "inches": 15.3,
+  "width": 13.4,
+  "depth": 9.35,
+  "os": "27",
+  "released": [
+   2023,
+   6
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2880,
+   1864
+  ],
+  "port": "2 x USB-C (Thunderbolt 3), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1510,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/111346",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-13-m3": {
+  "inches": 13.6,
+  "width": 11.97,
+  "depth": 8.46,
+  "os": "27",
+  "released": [
+   2024,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2560,
+   1664
+  ],
+  "port": "2 x USB-C (Thunderbolt 3), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1240,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    8,
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/118551",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-15-m3": {
+  "inches": 15.3,
+  "width": 13.4,
+  "depth": 9.35,
+  "os": "27",
+  "released": [
+   2024,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2880,
+   1864
+  ],
+  "port": "2 x USB-C (Thunderbolt 3), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1510,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/118552",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-13-m4": {
+  "inches": 13.6,
+  "width": 11.97,
+  "depth": 8.46,
+  "os": "27",
+  "released": [
+   2025,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2560,
+   1664
+  ],
+  "port": "2 x USB-C (Thunderbolt 4), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1240,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    8,
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/122209",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-15-m4": {
+  "inches": 15.3,
+  "width": 13.4,
+  "depth": 9.35,
+  "os": "27",
+  "released": [
+   2025,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2880,
+   1864
+  ],
+  "port": "2 x USB-C (Thunderbolt 4), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1510,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/122210",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-13-m5": {
+  "inches": 13.6,
+  "width": 11.97,
+  "depth": 8.46,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2560,
+   1664
+  ],
+  "port": "2 x USB-C (Thunderbolt 4), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1230,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    8,
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/126320",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-air-15-m5": {
+  "inches": 15.3,
+  "width": 13.4,
+  "depth": 9.35,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2880,
+   1864
+  ],
+  "port": "2 x USB-C (Thunderbolt 4), MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1510,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/126321",
+   "https://en.wikipedia.org/wiki/MacBook_Air_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-neo-13-a18-pro": {
+  "inches": 13.0,
+  "width": 11.71,
+  "depth": 8.12,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2408,
+   1506
+  ],
+  "port": "2 x USB-C",
+  "unlock": "Touch ID (512 GB)",
+  "weight": 1230,
+  "battery-hours": 16,
+  "cores": {
+   "cpu": [
+    6
+   ],
+   "gpu": [
+    5
+   ]
+  },
+  "fan": false,
+  "sources": [
+   "https://support.apple.com/en-us/126322",
+   "https://en.wikipedia.org/wiki/MacBook_Neo",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-13-m1": {
+  "inches": 13.3,
+  "width": 11.97,
+  "depth": 8.36,
+  "os": "27",
+  "released": [
+   2020,
+   11
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2560,
+   1600
+  ],
+  "port": "2 x USB-C (Thunderbolt 3)",
+  "unlock": "Touch ID",
+  "weight": 1400,
+  "battery-hours": 20,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    8
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111893",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-13-m2": {
+  "inches": 13.3,
+  "width": 11.97,
+  "depth": 8.36,
+  "os": "27",
+  "released": [
+   2022,
+   6
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   2560,
+   1600
+  ],
+  "port": "2 x USB-C (Thunderbolt 3)",
+  "unlock": "Touch ID",
+  "weight": 1400,
+  "battery-hours": 20,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111869",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m1-pro": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2021,
+   10
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1600,
+  "battery-hours": 17,
+  "cores": {
+   "cpu": [
+    8,
+    10
+   ],
+   "gpu": [
+    14,
+    16
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111902",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m1-max": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2021,
+   10
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1600,
+  "battery-hours": 17,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    24,
+    32
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111902",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m1-pro": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2021,
+   10
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2100,
+  "battery-hours": 21,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    16
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111901",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m1-max": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2021,
+   10
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2200,
+  "battery-hours": 21,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    24,
+    32
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111901",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m2-pro": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2023,
+   1
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1600,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    10,
+    12
+   ],
+   "gpu": [
+    16,
+    19
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111340",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m2-max": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2023,
+   1
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1630,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    12
+   ],
+   "gpu": [
+    30,
+    38
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111340",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m2-pro": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2023,
+   1
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2150,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    12
+   ],
+   "gpu": [
+    19
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111838",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m2-max": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2023,
+   1
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2160,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    12
+   ],
+   "gpu": [
+    30,
+    38
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/111838",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m3": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2023,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "2 x USB-C (Thunderbolt 3), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1550,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    8
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/117735",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m3-pro": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2023,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1610,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    11,
+    12
+   ],
+   "gpu": [
+    14,
+    18
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/117736",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m3-max": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2023,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1620,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    14,
+    16
+   ],
+   "gpu": [
+    30,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/117736",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m3-pro": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2023,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2140,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    12
+   ],
+   "gpu": [
+    18
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/117737",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m3-max": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2023,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2160,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    14,
+    16
+   ],
+   "gpu": [
+    30,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/117737",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m4": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2024,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1550,
+  "battery-hours": 24,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/121552",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m4-pro": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2024,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1600,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    12,
+    14
+   ],
+   "gpu": [
+    16,
+    20
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/121553",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m4-max": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2024,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1620,
+  "battery-hours": 18,
+  "cores": {
+   "cpu": [
+    14,
+    16
+   ],
+   "gpu": [
+    32,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/121553",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m4-pro": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2024,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2140,
+  "battery-hours": 24,
+  "cores": {
+   "cpu": [
+    14
+   ],
+   "gpu": [
+    20
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/121554",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m4-max": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2024,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2150,
+  "battery-hours": 21,
+  "cores": {
+   "cpu": [
+    14,
+    16
+   ],
+   "gpu": [
+    32,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/121554",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m5": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2025,
+   10
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1550,
+  "battery-hours": 24,
+  "cores": {
+   "cpu": [
+    10
+   ],
+   "gpu": [
+    10
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/125405",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m5-pro": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1600,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    15,
+    18
+   ],
+   "gpu": [
+    16,
+    20
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/126318",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m5-max": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1620,
+  "battery-hours": 20,
+  "cores": {
+   "cpu": [
+    18
+   ],
+   "gpu": [
+    32,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/126318",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m5-pro": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2140,
+  "battery-hours": 24,
+  "cores": {
+   "cpu": [
+    18
+   ],
+   "gpu": [
+    20
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/126319",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m5-max": {
+  "inches": 16.2,
+  "width": 14.01,
+  "depth": 9.77,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3456,
+   2234
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 2150,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    18
+   ],
+   "gpu": [
+    32,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/126319",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m5-pro-proled": {
+  "inches": 14.2,
+  "width": 12.24,
+  "depth": 8.52,
+  "os": "27",
+  "released": [
+   2026,
+   11
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3024,
+   1986
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1380,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    15,
+    18
+   ],
+   "gpu": [
+    16,
+    20
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/148301",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m5-max-proled": {
+  "inches": 14.2,
+  "width": 12.24,
+  "depth": 8.52,
+  "os": "27",
+  "released": [
+   2026,
+   11
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3024,
+   1986
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1400,
+  "battery-hours": 20,
+  "cores": {
+   "cpu": [
+    18
+   ],
+   "gpu": [
+    32,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/148301",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m5-pro-proled": {
+  "inches": 16.3,
+  "width": 14.0,
+  "depth": 9.62,
+  "os": "27",
+  "released": [
+   2026,
+   11
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3472,
+   2266
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1820,
+  "battery-hours": 24,
+  "cores": {
+   "cpu": [
+    18
+   ],
+   "gpu": [
+    20
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/148302",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-16-m5-max-proled": {
+  "inches": 16.3,
+  "width": 14.0,
+  "depth": 9.62,
+  "os": "27",
+  "released": [
+   2026,
+   11
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   3472,
+   2266
+  ],
+  "port": "3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1840,
+  "battery-hours": 22,
+  "cores": {
+   "cpu": [
+    18
+   ],
+   "gpu": [
+    32,
+    40
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/148302",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ },
+ "macbook-pro-14-m6": {
+  "inches": 14.2,
+  "width": 12.31,
+  "depth": 8.71,
+  "os": "27",
+  "released": [
+   2026,
+   11
+  ],
+  "screen-type": "mini-LED, 120 Hz",
+  "resolution": [
+   3024,
+   1964
+  ],
+  "port": "3 x USB-C (Thunderbolt 4), HDMI, SDXC, MagSafe",
+  "unlock": "Touch ID",
+  "weight": 1550,
+  "battery-hours": 24,
+  "cores": {
+   "cpu": [
+    12
+   ],
+   "gpu": [
+    12
+   ]
+  },
+  "fan": true,
+  "sources": [
+   "https://support.apple.com/en-us/148300",
+   "https://en.wikipedia.org/wiki/MacBook_Pro_(Apple_silicon)",
+   "https://en.wikipedia.org/wiki/MacOS_Golden_Gate"
+  ]
+ }
+}
