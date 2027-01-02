@@ -4,9 +4,11 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ChevronUp, LoaderCircle, Plus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MIN_PICKS, NO_ANSWER, SERVICE_FAILED, compareBody, pickKey, pickNote, readCompareAnswer, removePick, stillWrong, type Pick, type PickError } from "../../lib/compare-picks";
+import { saysUsed } from "../../lib/used-title";
 import { AddPanel, useNameSearch } from "./compare-add-panel";
 import type { UpdatePicks } from "./compare-store";
 import { money } from "./types";
+import { UsedBadge } from "./used-badge";
 
 const TIMEOUT_MS = 20_000;
 
@@ -73,7 +75,7 @@ function PickList({ picks, wrong, onRemove, onClear }: PickListProps) {
               <span className="min-w-0 flex-1 py-1.5">
                 <span className="line-clamp-2 text-[13px] leading-snug font-medium break-words">{pick.title}</span>
                 <span className="block truncate text-xs text-muted-foreground tabular-nums">
-                  {isWrong && <b className="font-semibold text-destructive">Энэ барааг шалгана уу · </b>}{money(pick.price)} · {pick.seller}
+                  {isWrong && <b className="font-semibold text-destructive">Энэ барааг шалгана уу · </b>}{saysUsed(pick.title) && <><UsedBadge /> </>}{money(pick.price)} · {pick.seller}
                 </span>
               </span>
               <Button className="size-10" variant="ghost" size="icon" onClick={() => remove(index)} aria-label={`Хасах: ${pick.title}, ${pick.seller}`}>

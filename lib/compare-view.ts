@@ -2,13 +2,15 @@ import type { CompareOffer, CompareProduct, CompareSpec, ShopValue } from "./com
 import { deviceDetails, type DeviceDetails } from "./spec-lists/details.ts";
 import type { SpecKey } from "./specs.ts";
 import type { UsedPrice } from "./used-prices/ipad.ts";
+import { saysUsed } from "./used-title.ts";
 
 /**
  * What the compare page shows. A saved compare can be of any age and holds text that shops wrote, so every field is
  * checked: a broken one is left out (null), and an answer that is not a compare at all is null.
  */
 export type ViewProduct = Omit<CompareProduct, "modelId" | "price" | "specs" | "used"> & {
-  price: CompareProduct["price"] | null;
+  /** The price of the new offers. `used`: only used ones are on sale, or the last price was a used one. */
+  price: (CompareProduct["price"] & { used?: true }) | null;
   specs: Record<SpecKey, CompareSpec | null>;
   used: Omit<UsedPrice, "modelId"> | null;
   /** From today's list and not from the saved compare: an old link shows it too. Null for every other product. */
@@ -20,7 +22,7 @@ const list = (value: unknown): unknown[] => (Array.isArray(value) ? value : []);
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 const isPrice = (value: unknown): value is number => typeof value === "number" && Number.isFinite(value) && value > 0;
 
-function readPrice(raw: unknown): ViewProduct["price"] {
+function readPrice(raw: unknown): CompareProduct["price"] | null {
   if (!isRecord(raw)) return null;
   if (raw.state === "range" && isPrice(raw.low) && isPrice(raw.high)) return { state: "range", low: raw.low, high: raw.high };
   return raw.state === "sold_out" && isPrice(raw.lastPrice) ? { state: "sold_out", lastPrice: raw.lastPrice } : null;
@@ -52,6 +54,19 @@ function readOffer(raw: unknown): CompareOffer[] {
   return [{ seller: text(raw.seller), title: text(raw.title), price: raw.price, url: text(raw.url), stock }];
 }
 
+/**
+ * The saved range is the one of all offers, new and used. The shown one is made here from the saved offers, so that a link
+ * of any age is right. An offer outside of the saved range was taken for an accessory, so it does not count here either.
+ */
+function shownPrice(price: CompareProduct["price"] | null, offers: readonly CompareOffer[], title: string): ViewProduct["price"] {
+  if (!price) return null;
+  if (price.state === "sold_out") return saysUsed(title) ? { ...price, used: true } : price;
+  const onSale = offers.filter((offer) => offer.stock !== "out_of_stock" && offer.price >= price.low && offer.price <= price.high);
+  const fresh = onSale.filter((offer) => !saysUsed(offer.title)).map((offer) => offer.price);
+  if (fresh.length === onSale.length) return price;
+  return fresh.length ? { state: "range", low: Math.min(...fresh), high: Math.max(...fresh) } : { ...price, used: true };
+}
+
 function readUsed(raw: unknown): ViewProduct["used"] {
   if (!isRecord(raw) || !isPrice(raw.low) || !isPrice(raw.high)) return null;
   return { low: raw.low, high: raw.high, checkedAt: text(raw.checkedAt), note: text(raw.note) };
@@ -60,11 +75,13 @@ function readUsed(raw: unknown): ViewProduct["used"] {
 function readProduct(raw: unknown): ViewProduct | null {
   if (!isRecord(raw) || !text(raw.name)) return null;
   const specs = isRecord(raw.specs) ? raw.specs : {};
+  const title = text(raw.title) || text(raw.name);
+  const offers = list(raw.offers).flatMap(readOffer);
   return {
     name: text(raw.name),
-    title: text(raw.title) || text(raw.name),
-    price: readPrice(raw.price),
-    offers: list(raw.offers).flatMap(readOffer),
+    title,
+    price: shownPrice(readPrice(raw.price), offers, title),
+    offers,
     specs: { screen: readSpec(specs.screen), ram: readSpec(specs.ram), storage: readSpec(specs.storage), chip: readSpec(specs.chip) },
     used: readUsed(raw.used),
     device: deviceDetails(text(raw.modelId)),
@@ -151,8 +168,9 @@ const money = (value: number) => `${new Intl.NumberFormat("mn-MN").format(value)
 
 function priceText({ price }: ViewProduct) {
   if (!price) return null;
-  if (price.state === "sold_out") return `Дууссан ${money(price.lastPrice)}`;
-  return price.low === price.high ? money(price.low) : `${money(price.low)} - ${money(price.high)}`;
+  const used = price.used ? "Хуучин " : "";
+  if (price.state === "sold_out") return `Дууссан ${price.used ? "· " : ""}${used}${money(price.lastPrice)}`;
+  return used + (price.low === price.high ? money(price.low) : `${money(price.low)} - ${money(price.high)}`);
 }
 
 /**

@@ -1,7 +1,9 @@
 import { ExternalLink } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { saysUsed } from "../../lib/used-title";
 import { dot } from "./styles";
 import { money, type Listing } from "./types";
+import { UsedBadge } from "./used-badge";
 
 const STOCK_DOT = { in_stock: "bg-state-ok", out_of_stock: "bg-state-bad", unknown: "bg-state-unknown" } as const;
 // `scroll-mb`: a row that gets the keyboard focus must not stop behind the compare bar.
@@ -31,6 +33,7 @@ export function ListingRow({ item, rank, pick, cheapest = false }: { item: Listi
         <span className={`flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 ${nameCell}`}>
           <b className="min-w-0 text-[15px] font-semibold break-words">{item.seller}</b>
           {cheapest && <Badge className="bg-primary-soft text-primary">Хамгийн хямд</Badge>}
+          {saysUsed(item.title) && <UsedBadge />}
         </span>
         <span className={`line-clamp-2 text-[13px] break-words text-muted-foreground ${titleCell}`}>{item.title}</span>
         <small className={`flex items-center gap-1.5 text-xs text-muted-foreground ${stockCell}`}>

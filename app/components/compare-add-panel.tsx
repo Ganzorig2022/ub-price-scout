@@ -6,9 +6,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { MAX_PICKS, NO_ANSWER, NO_SEARCH, SERVICE_FAILED, errorText, nothingFoundLines, pickKey, readFound, searchStep, toPick, togglePick, type Found, type Pick } from "../../lib/compare-picks";
+import { saysUsed } from "../../lib/used-title";
 import type { UpdatePicks } from "./compare-store";
 import { fieldLabel } from "./styles";
 import { money } from "./types";
+import { UsedBadge } from "./used-badge";
 
 const FIRST_ITEMS = 5;
 const MIN_NAME = 3;
@@ -70,6 +72,7 @@ function FoundList({ found: { reportId, items }, picks, update, showAll, setShow
                   <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-muted-foreground">
                     {item.seller}
                     {item.soldOut && <span className="text-warm">Дууссан</span>}
+                    {saysUsed(item.title) && <UsedBadge />}
                     {item.near && <Badge variant="secondary">Төстэй</Badge>}
                   </span>
                 </span>
