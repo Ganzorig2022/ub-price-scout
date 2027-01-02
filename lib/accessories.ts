@@ -3,10 +3,19 @@
  * The rule works on a title alone; a product address and the user's query are optional extras.
  * Casetify makes only accessories: Gadget.mn writes it as "ctf" in the address, often with just the device's name as the title.
  */
-const ACCESSORY_RE = /\b(?:case|cover|protector|screen|glass|film|tempered|skin|sleeve|bag|stand|strap|band|charger|cable|adapter|dock|hub|mount|holder|pencil|stylus|casetify|ctf)\b|наалт|гэр|хайрцаг|цэнэглэгч|tseneglegch|кабель|хамгаалалт|бүрээс|оосор|дагалдах/i;
+const ACCESSORY_RE = /\b(?:case|cover|protector|screen|glass|film|tempered|skin|sleeve|bag|stand|strap|band|charger|cable|adapter|dock|docking|hub|mount|holder|pencil|stylus|housing|charging station|propellers?|casetify|ctf)\b|наалт|гэр|хайрцаг|цэнэглэгч|tseneglegch|кабель|хамгаалалт|бүрээс|оосор|дагалдах/i;
 
 /** The shop's own brand field, for a title and an address that both say nothing. */
 const ACCESSORY_BRAND_RE = /\bcasetify\b/i;
+
+/**
+ * Makers that build no phone, tablet, laptop or console: with a device's name in the title, the product is made for that device.
+ * The name alone is not enough, because they also sell earbuds and speakers.
+ */
+const ACCESSORY_MAKER_RE = /\b(?:uag|wiwu|hoco|coteci|byeasy)\b/i;
+/** Only for a query that asks for these: in a title a pen can be part of the device ("Galaxy S24 Ultra with S Pen"). */
+const ASKS_FOR_OTHER_RE = /\b(?:pen|earbuds?|earphones?|headphones?)\b|үзэг|чихэвч/i;
+const OTHER_DEVICE_RE = /\b(?:iphone|galaxy|airpods|apple watch|playstation|ps[45])\b/i;
 
 const BAG_RE = /цүнх/i;
 /**
@@ -34,6 +43,10 @@ const JOINED_AFTER_RE = /^[\s-]{0,3}(?:той|тай|тэй|(?:ийн\s{1,3})?х
 
 /** "unsure": the listing may be the accessory or the device, so it is shown but never as exact. */
 export type AccessoryVerdict = "yes" | "unsure" | "no";
+
+function namesDevice(text: string) {
+  return TABLET_RE.test(text) || LAPTOP_RE.test(text) || OTHER_DEVICE_RE.test(text);
+}
 
 /** What a keyboard is in this text: the thing sold, maybe the thing sold, a part of the device sold, or there with no device we know. */
 function keyboardRole(text: string): "none" | "sold" | "unsure" | "included" | "alone" {
@@ -67,9 +80,10 @@ function bagVerdict(text: string): AccessoryVerdict {
 }
 
 /** The strongest answer of the word list and the two rules. `skip` switches off a rule the user's query asks about. */
-function judge(title: string, url: string, skip: { keyboard?: boolean; bag?: boolean } = {}): AccessoryVerdict {
+function judge(title: string, url: string, skip: { keyboard?: boolean; bag?: boolean; maker?: boolean } = {}, brand = ""): AccessoryVerdict {
   const text = `${title} ${decodeURIComponent(url).replace(/[-_/]/g, " ")}`;
   if (ACCESSORY_RE.test(text)) return "yes";
+  if (!skip.maker && ACCESSORY_MAKER_RE.test(`${text} ${brand}`) && namesDevice(title)) return "yes";
   // The title decides about its own keyboard and bag: an address loses the "+" and the commas.
   const keyboard = skip.keyboard ? "no" : keyboardVerdict(KEYBOARD_RE.test(title) ? title : text);
   const bag = skip.bag ? "no" : bagVerdict(BAG_RE.test(title) ? title : text);
@@ -91,8 +105,12 @@ export function isAccessory(title: string, url = "") {
 export function accessoryVerdictFor(query: string, title: string, url = "", brand = ""): AccessoryVerdict {
   if (ACCESSORY_RE.test(query)) return "no";
   if (ACCESSORY_BRAND_RE.test(brand)) return "yes";
-  const keyboard = keyboardRole(query);
-  return judge(title, url, { keyboard: keyboard === "sold" || keyboard === "unsure" || keyboard === "alone", bag: BAG_RE.test(query) });
+  const role = keyboardRole(query);
+  const keyboard = role === "sold" || role === "unsure" || role === "alone";
+  const bag = BAG_RE.test(query);
+  // A search for earbuds also wants the ones "for iPhone".
+  const maker = keyboard || bag || ASKS_FOR_OTHER_RE.test(query) || ACCESSORY_MAKER_RE.test(query) || !namesDevice(query);
+  return judge(title, url, { keyboard, bag, maker }, brand);
 }
 
 /** An accessory the query did not ask for. */
