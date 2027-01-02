@@ -6,6 +6,7 @@ import type { DeviceDetails, DeviceFamily } from "./details.ts";
  * the title reader does not belong in the page's JavaScript.
  * Source: Wikipedia, "List of iPad models" (https://en.wikipedia.org/wiki/List_of_iPad_models), read on DETAILS_CHECKED.
  * The weights were read there on 2027-01-02: grams of the Wi-Fi model.
+ * Only the iPad 3 is from Apple, 652 g (https://support.apple.com/en-us/111992). Wikipedia rounds it to 650 g.
  */
 const DETAILS_CHECKED = "2027-01-01";
 
@@ -75,7 +76,7 @@ const ROWS: Record<DeviceFamily, readonly Row[]> = {
     ["ipad-6", S_9_7, 2018, 3, LCD, LIGHTNING, TOUCH_HOME, PENCIL_1, "17.7", 469],
     ["ipad-5", S_9_7, 2017, 3, LCD, LIGHTNING, TOUCH_HOME, NO_PENCIL, "16.7", 469],
     ["ipad-4", S_9_7, 2012, 11, LCD, LIGHTNING, CODE_ONLY, NO_PENCIL, "10.3", 652],
-    ["ipad-3", S_9_7, 2012, 3, LCD, PIN_30, CODE_ONLY, NO_PENCIL, "9.3", 650],
+    ["ipad-3", S_9_7, 2012, 3, LCD, PIN_30, CODE_ONLY, NO_PENCIL, "9.3", 652],
     ["ipad-2", S_9_7_OLD, 2011, 3, LCD, PIN_30, CODE_ONLY, NO_PENCIL, "9.3", 601],
     ["ipad-1", S_9_7_OLD, 2010, 4, LCD, PIN_30, CODE_ONLY, NO_PENCIL, "5.1", 680],
   ],

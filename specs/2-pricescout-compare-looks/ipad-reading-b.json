@@ -1,0 +1,187 @@
+{
+ "ipad-a16": {
+  "weight": 477,
+  "source": "https://support.apple.com/en-us/122240"
+ },
+ "ipad-10": {
+  "weight": 477,
+  "source": "https://support.apple.com/en-us/111840"
+ },
+ "ipad-9": {
+  "weight": 487,
+  "source": "https://support.apple.com/en-us/111898"
+ },
+ "ipad-8": {
+  "weight": 490,
+  "source": "https://support.apple.com/en-us/118451"
+ },
+ "ipad-7": {
+  "weight": 483,
+  "source": "https://support.apple.com/en-us/111911"
+ },
+ "ipad-6": {
+  "weight": 469,
+  "source": "https://support.apple.com/en-us/111957"
+ },
+ "ipad-5": {
+  "weight": 469,
+  "source": "https://support.apple.com/en-us/111960"
+ },
+ "ipad-4": {
+  "weight": 652,
+  "source": "https://support.apple.com/en-us/111993"
+ },
+ "ipad-3": {
+  "weight": 652,
+  "source": "https://support.apple.com/en-us/111992"
+ },
+ "ipad-2": {
+  "weight": 601,
+  "source": "https://support.apple.com/en-us/111990"
+ },
+ "ipad-1": {
+  "weight": 680,
+  "source": "https://support.apple.com/en-us/112438",
+  "note": "Apple gives no grams: \"1.5 pounds (0.68 kg) Wi-Fi model\", written as 680."
+ },
+ "ipad-air-11-m4": {
+  "weight": 464,
+  "source": "https://support.apple.com/en-us/126471"
+ },
+ "ipad-air-13-m4": {
+  "weight": 616,
+  "source": "https://support.apple.com/en-us/126472"
+ },
+ "ipad-air-11-m3": {
+  "weight": 460,
+  "source": "https://support.apple.com/en-us/122241"
+ },
+ "ipad-air-13-m3": {
+  "weight": 616,
+  "source": "https://support.apple.com/en-us/122242"
+ },
+ "ipad-air-11-m2": {
+  "weight": 462,
+  "source": "https://support.apple.com/en-us/119894"
+ },
+ "ipad-air-13-m2": {
+  "weight": 617,
+  "source": "https://support.apple.com/en-us/119893"
+ },
+ "ipad-air-5": {
+  "weight": 461,
+  "source": "https://support.apple.com/en-us/111887"
+ },
+ "ipad-air-4": {
+  "weight": 458,
+  "source": "https://support.apple.com/en-us/111905"
+ },
+ "ipad-air-3": {
+  "weight": 456,
+  "source": "https://support.apple.com/en-us/111939"
+ },
+ "ipad-air-2": {
+  "weight": 437,
+  "source": "https://support.apple.com/en-us/112017"
+ },
+ "ipad-air-1": {
+  "weight": 469,
+  "source": "https://support.apple.com/en-us/112020"
+ },
+ "ipad-pro-11-m5": {
+  "weight": 444,
+  "source": "https://support.apple.com/en-us/125406"
+ },
+ "ipad-pro-13-m5": {
+  "weight": 579,
+  "source": "https://support.apple.com/en-us/125407"
+ },
+ "ipad-pro-11-m4": {
+  "weight": 444,
+  "source": "https://support.apple.com/en-us/119892"
+ },
+ "ipad-pro-13-m4": {
+  "weight": 579,
+  "source": "https://support.apple.com/en-us/119891"
+ },
+ "ipad-pro-11-m2": {
+  "weight": 466,
+  "source": "https://support.apple.com/en-us/111842"
+ },
+ "ipad-pro-12-9-m2": {
+  "weight": 682,
+  "source": "https://support.apple.com/en-us/111841"
+ },
+ "ipad-pro-11-m1": {
+  "weight": 466,
+  "source": "https://support.apple.com/en-us/111897"
+ },
+ "ipad-pro-12-9-m1": {
+  "weight": 682,
+  "source": "https://support.apple.com/en-us/111896"
+ },
+ "ipad-pro-11-2020": {
+  "weight": 471,
+  "source": "https://support.apple.com/en-us/118452"
+ },
+ "ipad-pro-12-9-2020": {
+  "weight": 641,
+  "source": "https://support.apple.com/en-us/111977"
+ },
+ "ipad-pro-11-2018": {
+  "weight": 468,
+  "source": "https://support.apple.com/en-us/111974"
+ },
+ "ipad-pro-12-9-2018": {
+  "weight": 631,
+  "source": "https://support.apple.com/en-us/111979"
+ },
+ "ipad-pro-10-5-2017": {
+  "weight": 469,
+  "source": "https://support.apple.com/en-us/111927"
+ },
+ "ipad-pro-12-9-2017": {
+  "weight": 677,
+  "source": "https://support.apple.com/en-us/111964"
+ },
+ "ipad-pro-9-7": {
+  "weight": 437,
+  "source": "https://support.apple.com/en-us/111965"
+ },
+ "ipad-pro-12-9-2015": {
+  "weight": 713,
+  "source": "https://support.apple.com/en-us/112024"
+ },
+ "ipad-mini-a20-pro": {
+  "weight": 255,
+  "source": "https://support.apple.com/en-us/149482"
+ },
+ "ipad-mini-a17-pro": {
+  "weight": 293,
+  "source": "https://support.apple.com/en-us/121456"
+ },
+ "ipad-mini-6": {
+  "weight": 293,
+  "source": "https://support.apple.com/en-us/111886"
+ },
+ "ipad-mini-5": {
+  "weight": 300.5,
+  "source": "https://support.apple.com/en-us/111904"
+ },
+ "ipad-mini-4": {
+  "weight": 298.8,
+  "source": "https://support.apple.com/en-us/112002"
+ },
+ "ipad-mini-3": {
+  "weight": 331,
+  "source": "https://support.apple.com/en-us/112018"
+ },
+ "ipad-mini-2": {
+  "weight": 331,
+  "source": "https://support.apple.com/en-us/112019"
+ },
+ "ipad-mini-1": {
+  "weight": 308,
+  "source": "https://support.apple.com/en-us/111978"
+ }
+}
