@@ -33,12 +33,20 @@ test("one iPad in the shape of all devices", () => {
     group: "ipad",
     family: "air",
     inches: 10.5,
-    facts: { released: "2019 оны 3-р сар", "screen-type": "LCD, laminated", resolution: "2224 x 1668", port: "Lightning", unlock: "Touch ID, Home товч", pencil: "1-р үе" },
+    facts: { released: "2019 оны 3-р сар", "screen-type": "LCD, laminated", resolution: "2224 x 1668", port: "Lightning", unlock: "Touch ID, Home товч", pencil: "1-р үе", weight: 456 },
     os: { name: "iPadOS", version: "26.7", newest: 27 },
     checked: "2027-01-01",
   });
   // A 3:4 screen of 6.3 x 8.4 inches with 0.35 of frame on each side.
   assert.deepEqual([body.width.toFixed(2), body.height.toFixed(2)], ["7.00", "9.10"]);
+});
+
+test("every saved iPad has a weight, in grams", () => {
+  for (const { id } of models) {
+    const { weight } = deviceDetails(id).facts;
+    // The smallest mini is about 250 g, the first 13-inch Pro about 710 g. One digit too many or too few is outside.
+    assert.ok(typeof weight === "number" && weight >= 250 && weight <= 750, `${id}: ${weight}`);
+  }
 });
 
 // Read from https://en.wikipedia.org/wiki/List_of_iPad_models on 2027-01-01.
