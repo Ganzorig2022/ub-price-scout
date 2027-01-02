@@ -261,7 +261,13 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
     return row(own, heading, ({ device }) => {
       const text = device && ownText(device, own);
       if (!text) return <Unknown />;
-      return own === "os" ? <OsCell device={device} version={text} /> : <span className={different ? "font-semibold" : "font-medium"}>{text}</span>;
+      if (own === "os") return <OsCell device={device} version={text} />;
+      return (
+        <>
+          <span className={different ? "font-semibold" : "font-medium"}>{text}</span>
+          {own === "screen-type" && text.includes("laminated") && <div className={small}>Шил ба дэлгэцийн хооронд зайгүй</div>}
+        </>
+      );
     }, { different });
   };
 
@@ -270,26 +276,33 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
     return row(key, label, ({ specs }) => <SpecCell spec={specs[key]} strong={different} />, { different });
   };
 
+  const nameCells = products.map((product, index) => ({
+    color: product.device ? DEVICE_COLOR[product.device.family] : "",
+    content: (
+      <>
+        <div className="line-clamp-3 text-sm leading-snug font-semibold break-words">{unbroken(product.name)}</div>
+        {/* For names that start the same: this line is never cut. */}
+        {notes[index] && <div className="mt-0.5 text-xs leading-snug font-medium break-words" data-slot="compare-note">{notes[index]}</div>}
+      </>
+    ),
+  }));
+
   return (
     // The card must not clip: with `overflow: hidden` the names would stick to the card and not to the page.
     <Card className={`${surface} overflow-visible`}>
       {/* A box that scrolls sideways also catches `position: sticky`, so the names are outside of it and follow its scroll. Readers get them from the table head. */}
-      <div className="sticky top-0 z-10 -mx-px -mt-px bg-background" aria-hidden="true">
+      <div className="sticky top-0 z-10 -mx-px -mt-px bg-background print:hidden" aria-hidden="true">
         <div className="overflow-hidden rounded-t-xl border border-border bg-card" data-slot="compare-names" ref={names}>
           <div className="grid" style={{ ...columns, gridTemplateColumns: `repeat(${products.length}, minmax(0, 1fr))` }}>
-            {products.map((product, index) => (
-              <div className={`min-w-0 border-l border-border px-3 py-2.5 first:border-l-0 ${product.device ? DEVICE_COLOR[product.device.family] : ""}`} key={index}>
-                <div className="line-clamp-3 text-sm leading-snug font-semibold break-words">{unbroken(product.name)}</div>
-                {/* For names that start the same: this line is never cut. */}
-                {notes[index] && <div className="mt-0.5 text-xs leading-snug font-medium break-words" data-slot="compare-note">{notes[index]}</div>}
-              </div>
+            {nameCells.map(({ color, content }, index) => (
+              <div className={`min-w-0 border-l border-border px-3 py-2.5 first:border-l-0 ${color}`} key={index}>{content}</div>
             ))}
           </div>
         </div>
       </div>
       {/* `relative` keeps the hidden reader texts in this box: without it they make the page itself scroll sideways. */}
       <div
-        className="relative overflow-x-auto overscroll-x-none rounded-b-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+        className="relative overflow-x-auto overscroll-x-none rounded-b-xl print:overflow-visible focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
         data-slot="compare-scroller"
         onScroll={(event) => { if (names.current) names.current.scrollLeft = event.currentTarget.scrollLeft; }}
         // With 3 or 4 products the arrow keys scroll it.
@@ -297,7 +310,8 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
       >
         <table className="w-full table-fixed border-separate border-spacing-0 text-sm" style={columns}>
           <caption className="sr-only">Барааны үнэ, дэлгүүр, үзүүлэлтийн харьцуулалт</caption>
-          <thead>
+          {/* On paper the names are the head. Chrome repeats a head on each page only when it is low and `break-inside` is `avoid`, so the drawings and titles print as normal rows. */}
+          <thead className="print:table-row-group">
             {/* Inside the table, so that a swipe on a drawing moves the table. Readers get the size from its row. */}
             {devices.length > 0 && (
               <tr aria-hidden="true" data-slot="compare-drawings">
@@ -318,6 +332,13 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
               })}
             </tr>
           </thead>
+          <tbody className="hidden print:table-header-group print:break-inside-avoid" aria-hidden="true" data-slot="compare-print-names">
+            <tr>
+              {nameCells.map(({ color, content }, index) => (
+                <td className={`border-b border-l border-border px-3 py-2.5 align-top first:border-l-0 ${color}`} key={index}>{content}</td>
+              ))}
+            </tr>
+          </tbody>
           {row("price", "Үнийн хүрээ", (product) => <PriceCell product={product} />)}
           {row("shops", "Дэлгүүрүүд", (product) => <OffersCell product={product} />, { padded: false })}
           {ROWS.map((item) => ("own" in item ? ownRows.has(item.own) && ownRow(item) : specRow(item)))}

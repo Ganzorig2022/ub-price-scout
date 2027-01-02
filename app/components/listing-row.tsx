@@ -11,13 +11,14 @@ export type RowPick = { checked: boolean; disabled: boolean; noteId: string; onT
 
 /**
  * On a phone the parts are cells of one grid: the name and the price are side by side, the title and the stock below them.
- * Under 360 px the two do not fit side by side, so the price gets a line of its own. The two ranges never overlap:
+ * Under 360 px the two do not fit side by side, so the price gets a line of its own. `max-[360px]` is "narrower than 360",
+ * so the two ranges never overlap and leave no width out:
  * which of two rules wins is the order that Tailwind writes them in, and `max-sm` comes last.
  */
-const nameCell = "max-sm:col-start-2 max-sm:row-start-1 max-[359px]:col-span-2";
-const priceCell = "max-[359px]:col-start-2 max-[359px]:row-start-2 min-[360px]:max-sm:col-start-3 min-[360px]:max-sm:row-start-1";
-const titleCell = "max-sm:col-span-3 max-sm:col-start-2 max-[359px]:row-start-3 min-[360px]:max-sm:row-start-2";
-const stockCell = "max-sm:col-span-3 max-sm:col-start-2 max-[359px]:row-start-4 min-[360px]:max-sm:row-start-3";
+const nameCell = "max-sm:col-start-2 max-sm:row-start-1 max-[360px]:col-span-2";
+const priceCell = "max-[360px]:col-start-2 max-[360px]:row-start-2 min-[360px]:max-sm:col-start-3 min-[360px]:max-sm:row-start-1";
+const titleCell = "max-sm:col-span-3 max-sm:col-start-2 max-[360px]:row-start-3 min-[360px]:max-sm:row-start-2";
+const stockCell = "max-sm:col-span-3 max-sm:col-start-2 max-[360px]:row-start-4 min-[360px]:max-sm:row-start-3";
 
 /** One store offer. `cheapest` marks the first exact match (the list is already sorted by price). The checkbox is beside the link, so a tap on it never opens the shop. */
 export function ListingRow({ item, rank, pick, cheapest = false }: { item: Listing; rank: number; pick: RowPick; cheapest?: boolean }) {

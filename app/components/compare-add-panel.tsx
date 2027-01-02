@@ -123,7 +123,7 @@ export function AddPanel({ id, inputRef, picks, update, onClose, name, setName, 
             className="h-11 min-w-0 flex-1 bg-card px-3 text-base md:text-base"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            placeholder="Samsung Galaxy Tab S10"
+            placeholder="Жишээ: iPad Air"
             autoComplete="off"
             enterKeyHint="search"
             maxLength={180}

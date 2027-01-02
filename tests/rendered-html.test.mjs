@@ -296,7 +296,7 @@ test("an iPad has its drawing, its color and seven more rows, and the product ne
   ]);
   const none = "Мэдээлэл алга";
   assert.deepEqual(cells("Гарсан хугацаа Ялгаатай"), ["2022 оны 3-р сар", "2019 оны 3-р сар", none]);
-  assert.deepEqual(cells("Дэлгэцийн төрөл"), ["LCD, laminated", "LCD, laminated", none]);
+  assert.deepEqual(cells("Дэлгэцийн төрөл"), ["LCD, laminated Шил ба дэлгэцийн хооронд зайгүй", "LCD, laminated Шил ба дэлгэцийн хооронд зайгүй", none]);
   assert.deepEqual(cells("Дэлгэцийн нягтрал Ялгаатай"), ["2360 x 1640", "2048 x 1536", none]);
   assert.deepEqual(cells("Порт Ялгаатай"), ["USB-C", "Lightning", none]);
   assert.deepEqual(cells("iPadOS хувилбар Ялгаатай"), ["27 Хамгийн шинэ Шалгасан: 2027-01-01", "26.7 26 дээр зогссон Шалгасан: 2027-01-01", none]);
@@ -507,6 +507,35 @@ test("the size text has room in every drawing, also in the narrowest column", as
   assert.deepEqual(tight, []);
 });
 
+test("the word laminated is explained below each screen type that has it, and the badge stays as it was", async () => {
+  const explained = "Шил ба дэлгэцийн хооронд зайгүй";
+  const { cells } = await compareTable([await savedDevice("Air", "ipad-air-5"), await savedDevice("Pro", "ipad-pro-11-m1"), await savedDevice("OLED", "ipad-pro-13-m5"), compared("Galaxy Tab")]);
+  assert.deepEqual(cells("Дэлгэцийн төрөл Ялгаатай"), [`LCD, laminated ${explained}`, `LCD, laminated, 120 Hz ${explained}`, "OLED, 120 Hz", none]);
+  const { html, rows } = await compareTable([await savedDevice("Air", "ipad-air-5"), await savedDevice("Air", "ipad-air-11-m4")]);
+  assert.ok(rows.has("Дэлгэцийн төрөл"));
+  assert.match(html, new RegExp(`<div class="text-xs leading-relaxed text-muted-foreground">${explained}</div>`));
+});
+
+test("on paper the names are a table head of their own, which Chrome repeats on each page", async () => {
+  const long = "Lenovo IdeaPad Slim 3 15AMN8, AMD Ryzen 5 40, AMD Radeon 610M, 15.6 inch";
+  const { html, text } = await compareTable([await savedDevice("iPad Air 5", "ipad-air-5"), compared(`${long} No OS`), compared(`${long} Win 11`)]);
+  const classes = (pattern) => html.match(pattern)[1].split(" ");
+  // Not on the screen, and not for a reader, who has the names in the normal head.
+  const [print, attributes] = html.match(/<tbody([^>]*data-slot="compare-print-names"[^>]*)>.*?<\/tbody>/s);
+  assert.match(attributes, /aria-hidden="true"/);
+  // Chrome repeats a head only with `break-inside: avoid`, which just a real <thead> has by itself.
+  assert.match(attributes, /class="hidden print:table-header-group print:break-inside-avoid"/);
+  assert.deepEqual(print.split("<td").slice(1).map((cell) => text(`<td${cell}`)), ["iPad Air 5", `${long} No OS 2-р бараа`, `${long} Win 11 3-р бараа`]);
+  assert.match(print, /bg-ipad-air/);
+  // Chrome does not repeat a tall head, so the drawings and the titles print as normal rows. The strip would be a second set of names.
+  assert.ok(classes(/<thead class="([^"]*)"/).includes("print:table-row-group"));
+  assert.ok(classes(/<div class="([^"]*)" aria-hidden="true"><div[^>]*data-slot="compare-names"/).includes("print:hidden"));
+  // A box that scrolls would cut the last columns on small paper.
+  assert.ok(classes(/<div class="([^"]*)" data-slot="compare-scroller"/).includes("print:overflow-visible"));
+  // The page shows this button only after it has its data, which a render on the server never has.
+  assert.match(await readFile(new URL("../app/compare/page.tsx", import.meta.url), "utf8"), /function ShareButton.*?<div className="shrink-0 print:hidden">/s);
+});
+
 test("an old iPad says that it gets no more updates", async () => {
   const { cells } = await compareTable([await savedDevice("iPad Air 2", "ipad-air-2"), await savedDevice("iPad 1", "ipad-1")]);
   assert.deepEqual(cells("iPadOS хувилбар Ялгаатай"), ["15.8", "5.1"].map((os) => `${os} Хуучирсан, шинэчлэлт авахгүй Шалгасан: 2027-01-01`));
@@ -673,17 +702,30 @@ test("on a narrow phone the notes under the prices wrap, and the price of a shop
   assert.ok(!note.includes("truncate") && note.includes("sm:truncate"));
   const row = html.match(/<a [^>]*href="https:\/\/shop\.example.*?<\/a>/)[0];
   const price = row.match(/<strong class="([^"]*)"/)[1].split(" ");
-  assert.ok(price.includes("max-[359px]:row-start-2") && price.includes("max-[359px]:col-start-2"));
+  assert.ok(price.includes("max-[360px]:row-start-2") && price.includes("max-[360px]:col-start-2"));
+  // `max-[360px]` is "narrower than 360", so together with `min-[360px]` it leaves no width without a rule.
+  assert.ok(price.includes("min-[360px]:max-sm:row-start-1"));
+  assert.doesNotMatch(row, /max-\[359px\]/);
   // Tailwind writes the `max-sm` rules last, so one without a lower limit wins under 360 px too and puts the texts on top of each other.
   for (const [, classes] of row.matchAll(/class="([^"]*)"/g)) {
     const places = (range) => classes.split(" ").filter((name) => name.startsWith(`${range}:`)).map((name) => name.slice(range.length + 1).replace(/-\d+$/, ""));
-    assert.deepEqual(places("max-[359px]").filter((place) => places("max-sm").includes(place)), [], classes);
+    assert.deepEqual(places("max-[360px]").filter((place) => places("max-sm").includes(place)), [], classes);
   }
-  assert.match(row, /max-\[359px\]:row-start-3[^>]*>[^<]*iPad/);
+  assert.match(row, /max-\[360px\]:row-start-3[^>]*>[^<]*iPad/);
 });
 
 test("the close button of the add panel stays inside the panel", async () => {
   const [{ createElement }, { renderToStaticMarkup }, { AddPanel }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-add-panel.tsx")]);
   const html = renderToStaticMarkup(createElement(AddPanel, { id: "panel", search: { name: "", busy: false }, picks: [], inputRef: null }));
   assert.doesNotMatch(html.match(/<button[^>]*aria-label="Нэрээр нэмэх хэсгийг хаах"[^>]*>/)[0], /[" ]-m[rx]-/);
+});
+
+test("the name box of the add panel has a label, and an example that fits a 320 px phone", async () => {
+  const [{ createElement }, { renderToStaticMarkup }, { AddPanel }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-add-panel.tsx")]);
+  const html = renderToStaticMarkup(createElement(AddPanel, { id: "panel", search: { name: "", busy: false }, picks: [], inputRef: null }));
+  const input = html.match(/<input[^>]*>/)[0];
+  assert.match(html, new RegExp(`<label[^>]* for="${input.match(/ id="([^"]+)"/)[1]}"[^>]*>Нэмэх барааны нэр</label>`));
+  // Measured in the browser: at 320 px "Жишээ: iPad Air" (15 characters) has room, "Samsung Galaxy Tab S10" (22) was cut.
+  const example = input.match(/ placeholder="([^"]+)"/)[1];
+  assert.ok(example.length <= 15, example);
 });
