@@ -266,7 +266,17 @@ test("registry: a product of an accessory maker is not the device in its title",
   assert.equal(accessoryVerdictFor("earbuds", "Wiwu Earbuds 302", "", "WIWU"), "no");
   assert.equal(accessoryVerdictFor("headphones", "Hoco W35 headphones for iPhone", "", "hoco"), "no");
   assert.equal(accessoryVerdictFor("uag ipad", "UAG Metropolis SE iPad 10.2'' Black", "", "Uag"), "no");
-  // Asked for by what it is: kept.
+  // Asked for by what it is: kept. These titles are made up.
+  for (const [query, title] of [
+    ["MacBook keyboard", "Wiwu MacBook Keyboard"],
+    ["iPad mouse", "Wiwu Wireless Mouse for iPad"],
+    ["iPhone power bank", "Hoco Power Bank 10000mAh for iPhone"],
+    ["iPhone speaker", "Hoco BT Speaker for iPhone"],
+    ["iPhone headset", "Hoco Headset for iPhone"],
+  ]) assert.equal(accessoryVerdictFor(query, title), "no", query);
+  // Memory in the title: the device itself, sold with the maker's product.
+  assert.equal(accessoryVerdictFor("MacBook Air M3", "MacBook Air 13 M3 256GB Wiwu цүнхтэй"), "no");
+  assert.equal(accessoryVerdictFor("iPhone 15", "iPhone 15 128GB + Hoco чихэвч бэлэг"), "no");
   assert.equal(accessoryVerdictFor("iPad pen", "GM107 Smooth series magnetic rechargeable capacitive pen for iPAD", "", "hoco"), "no");
   assert.equal(accessoryVerdictFor("iPhone чихэвч", "Hoco W35 headphones for iPhone", "", "hoco"), "no");
   assert.equal(accessoryVerdictFor("Surface Pro 9 docking station", "Byeasy Surface Pro 9 Docking Station"), "no");

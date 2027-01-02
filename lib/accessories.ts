@@ -10,11 +10,11 @@ const ACCESSORY_BRAND_RE = /\bcasetify\b/i;
 
 /**
  * Makers that build no phone, tablet, laptop or console: with a device's name in the title, the product is made for that device.
- * The name alone is not enough, because they also sell earbuds and speakers.
+ * The name alone is not enough, because they also sell earbuds and speakers. Memory in the title means the device, sold with a gift.
  */
 const ACCESSORY_MAKER_RE = /\b(?:uag|wiwu|hoco|coteci|byeasy)\b/i;
 /** Only for a query that asks for these: in a title a pen can be part of the device ("Galaxy S24 Ultra with S Pen"). */
-const ASKS_FOR_OTHER_RE = /\b(?:pen|earbuds?|earphones?|headphones?)\b|үзэг|чихэвч/i;
+const ASKS_FOR_OTHER_RE = /\b(?:pen|earbuds?|earphones?|headphones?|headsets?|mouse|speakers?|power\s?bank)\b|үзэг|чихэвч|хулгана|чанга яригч/i;
 const OTHER_DEVICE_RE = /\b(?:iphone|galaxy|airpods|apple watch|playstation|ps[45])\b/i;
 
 const BAG_RE = /цүнх/i;
@@ -83,7 +83,7 @@ function bagVerdict(text: string): AccessoryVerdict {
 function judge(title: string, url: string, skip: { keyboard?: boolean; bag?: boolean; maker?: boolean } = {}, brand = ""): AccessoryVerdict {
   const text = `${title} ${decodeURIComponent(url).replace(/[-_/]/g, " ")}`;
   if (ACCESSORY_RE.test(text)) return "yes";
-  if (!skip.maker && ACCESSORY_MAKER_RE.test(`${text} ${brand}`) && namesDevice(title)) return "yes";
+  if (!skip.maker && ACCESSORY_MAKER_RE.test(`${text} ${brand}`) && namesDevice(title) && !DEVICE_SPEC_RE.test(title)) return "yes";
   // The title decides about its own keyboard and bag: an address loses the "+" and the commas.
   const keyboard = skip.keyboard ? "no" : keyboardVerdict(KEYBOARD_RE.test(title) ? title : text);
   const bag = skip.bag ? "no" : bagVerdict(BAG_RE.test(title) ? title : text);
@@ -109,7 +109,7 @@ export function accessoryVerdictFor(query: string, title: string, url = "", bran
   const keyboard = role === "sold" || role === "unsure" || role === "alone";
   const bag = BAG_RE.test(query);
   // A search for earbuds also wants the ones "for iPhone".
-  const maker = keyboard || bag || ASKS_FOR_OTHER_RE.test(query) || ACCESSORY_MAKER_RE.test(query) || !namesDevice(query);
+  const maker = role !== "none" || bag || ASKS_FOR_OTHER_RE.test(query) || ACCESSORY_MAKER_RE.test(query) || !namesDevice(query);
   return judge(title, url, { keyboard, bag, maker }, brand);
 }
 
