@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { MAX_PICKS, pickKey, toPick, togglePick, type Pick } from "../../lib/compare-picks";
 import type { CollectedLead } from "../../lib/facebook-collect";
+import { onlyUsedOnSale, readSources } from "../../lib/used-only";
 import type { UpdatePicks } from "./compare-store";
 import { ListingRow } from "./listing-row";
 import { SecondHandBand } from "./second-hand-band";
@@ -20,8 +21,9 @@ type ReportViewProps = {
   sourceStats: SourceStats;
   copied: boolean;
   shareReport: () => Promise<void>;
-  showNear: boolean;
-  setShowNear: Dispatch<SetStateAction<boolean>>;
+  /** Null until the visitor opens or closes the block. */
+  showNear: boolean | null;
+  setShowNear: Dispatch<SetStateAction<boolean | null>>;
   leads: CollectedLead[];
   reset: () => void;
   picks: readonly Pick[];
@@ -42,6 +44,9 @@ function StatTile({ label, value, note }: { label: string; value: string; note: 
 
 export function ReportView({ report, reportId, sourceStats, copied, shareReport, showNear, setShowNear, leads, reset, picks, updatePicks }: ReportViewProps) {
   const ticked = new Set(picks.map(pickKey));
+  // Then the block of similar offers holds all there is to see, so it starts open.
+  const usedOnly = onlyUsedOnSale(report);
+  const nearOpen = showNear ?? usedOnly;
   const rowPick = (item: Listing) => {
     const pick = toPick(reportId, item);
     const checked = !!pick && ticked.has(pickKey(pick));
@@ -113,9 +118,11 @@ export function ReportView({ report, reportId, sourceStats, copied, shareReport,
             <Card className={`${surface} mt-3 flex-row items-start gap-4 p-4 sm:p-5`}>
               <div className="grid size-10 shrink-0 place-items-center rounded-full bg-muted text-lg font-semibold text-muted-foreground">?</div>
               <div>
-                <h3 className="text-base font-semibold">Баталгаатай, яг ижил бараа олдсонгүй</h3>
+                <h3 className="text-base font-semibold">{usedOnly ? "Шинэ бараа олдсонгүй, хуучин нь байна" : "Баталгаатай, яг ижил бараа олдсонгүй"}</h3>
                 <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                  Зарим дэлгүүр бараагаа скриптийн цаана нуух эсвэл автомат хандалтыг хаах боломжтой. Аль эх сурвалж хариу өгснийг баруун талын жагсаалтаас харна уу. Загварын нэрийг товчлох эсвэл доорх Facebook сэжмүүдийг нээгээрэй.
+                  {usedOnly
+                    ? "Хуучин санал доорх «Төстэй бараа» хэсэгт байна. Үнийн дүгнэлтэд ороогүй."
+                    : "Зарим дэлгүүр бараагаа скриптийн цаана нуух эсвэл автомат хандалтыг хаах боломжтой. Аль эх сурвалж хариу өгснийг баруун талын жагсаалтаас харна уу. Загварын нэрийг товчлох эсвэл доорх Facebook сэжмүүдийг нээгээрэй."}
                 </p>
               </div>
             </Card>
@@ -125,8 +132,8 @@ export function ReportView({ report, reportId, sourceStats, copied, shareReport,
             <Card className={`${surface} mt-6`}>
               <button
                 className="group flex w-full items-center justify-between gap-3 px-4 py-3.5 text-left text-sm focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none focus-visible:ring-inset"
-                onClick={() => setShowNear((value) => !value)}
-                aria-expanded={showNear}
+                onClick={() => setShowNear(!nearOpen)}
+                aria-expanded={nearOpen}
                 aria-controls="near-match-results"
               >
                 <span>
@@ -136,7 +143,7 @@ export function ReportView({ report, reportId, sourceStats, copied, shareReport,
                   {report.near.length} <ChevronDown className="size-5 transition-transform group-aria-expanded:rotate-180" aria-hidden="true" />
                 </span>
               </button>
-              {showNear && (
+              {nearOpen && (
                 <div className="divide-y divide-border border-t border-border" id="near-match-results">
                   {report.near.map((item, index) => (
                     <ListingRow item={item} key={`${item.url}-${index}`} rank={index + 1} pick={rowPick(item)} />
@@ -151,7 +158,7 @@ export function ReportView({ report, reportId, sourceStats, copied, shareReport,
           {!!report.facebookLeads?.length && <FacebookLeads leads={report.facebookLeads} />}
         </div>
 
-        <SourceList sources={report.sources} />
+        <SourceList sources={readSources(report.sources)} />
       </div>
 
       <footer className="mt-10 flex flex-col gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between">

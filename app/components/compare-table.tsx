@@ -109,7 +109,7 @@ function PriceCell({ product: { price, checkedAt, maybeAccessory } }: { product:
           <div className={small}>Сүүлд зарж байсан үнэ</div>
         </>
       )}
-      {price?.used && <div className={small}>Шинэ нь одоо зарагдаагүй байна</div>}
+      {price?.used && <div className={small}>Энд зөвхөн хуучин санал байна</div>}
       <div className={`mt-1 ${small}`}>{checkedAt ? <>Шалгасан: <span className="whitespace-nowrap tabular-nums">{checkedText(checkedAt)}</span></> : "Шалгасан хугацаа тодорхойгүй"}</div>
     </>
   );

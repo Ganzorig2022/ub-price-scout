@@ -593,8 +593,8 @@ test("the compare table marks each used offer, and the price when only used ones
   assert.match(gone, /^Shop A Хуучин 34.000₮ Дууссан$/);
   const [range, used, soldOut] = cells("Үнийн хүрээ");
   assert.doesNotMatch(range, /Хуучин|Шинэ/);
-  assert.match(used, /^Хуучин 1.000.000₮ Шинэ нь одоо зарагдаагүй байна Шалгасан/);
-  assert.match(soldOut, /^Дууссан Хуучин 34.000₮ Сүүлд зарж байсан үнэ Шинэ нь одоо зарагдаагүй байна Шалгасан/);
+  assert.match(used, /^Хуучин 1.000.000₮ Энд зөвхөн хуучин санал байна Шалгасан/);
+  assert.match(soldOut, /^Дууссан Хуучин 34.000₮ Сүүлд зарж байсан үнэ Энд зөвхөн хуучин санал байна Шалгасан/);
   assert.equal(html.match(/>Хуучин</g).length, 5);
 });
 
@@ -761,4 +761,50 @@ test("the name box of the add panel has a label, and an example that fits a 320 
   // Measured in the browser: at 320 px "Жишээ: iPad Air" (15 characters) has room, "Samsung Galaxy Tab S10" (22) was cut.
   const example = input.match(/ placeholder="([^"]+)"/)[1];
   assert.ok(example.length <= 15, example);
+});
+
+/** The report screen as a visitor gets it: `showNear` is null until they press the block. */
+async function savedScreen(report, showNear = null) {
+  const [{ createElement }, { renderToStaticMarkup }, { ReportView }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/report-view.tsx")]);
+  const html = renderToStaticMarkup(createElement(ReportView, { report, reportId: "aaaaaaaaaaaa", sourceStats: { checked: 0, reached: 0, blocked: 0, unreadable: 0 }, copied: false, showNear, leads: [], picks: [] }));
+  return { html, open: /aria-expanded="true" aria-controls="near-match-results"/.test(html), says: /Шинэ бараа олдсонгүй, хуучин нь байна/.test(html), old: /Баталгаатай, яг ижил бараа олдсонгүй/.test(html) };
+}
+
+const savedReport = ({ exact = [], near = [], sources }) => ({ query: "iPad", targetPrice: null, listingUrl: null, verdict: "insufficient", median: null, low: null, high: null, exact, near, sources, checkedAt: "2027-01-01T05:00:00.000Z" });
+const shop = (...listings) => ({ seller: "Shop A", searchUrl: "https://shop.example/search", state: "found", listings });
+const usedReport = (extra = {}, found = {}) => {
+  const used = offer(1, { title: "iPad 9 Used", ...extra });
+  return savedReport({ near: [{ ...used, match: "near" }], sources: [shop({ ...used, ...found })] });
+};
+
+test("a report with used offers only says so and starts with the block open", async () => {
+  const screen = await savedScreen(usedReport());
+  assert.deepEqual([screen.open, screen.says, screen.old], [true, true, false]);
+  assert.match(screen.html, /Хуучин санал доорх «Төстэй бараа» хэсэгт байна\. Үнийн дүгнэлтэд ороогүй\./);
+  assert.match(screen.html, /href="https:\/\/shop\.example\/1"/);
+  const closed = await savedScreen(usedReport(), false);
+  assert.deepEqual([closed.open, closed.says], [false, true]);
+});
+
+test("every other report starts with the block closed and the old text", async () => {
+  const fresh = offer(2);
+  const used = offer(1, { title: "iPad 9 Used" });
+  const cases = [
+    ["sold out", usedReport({ stock: "out_of_stock" }), true],
+    ["the shop search called it near", usedReport({}, { match: "near" }), true],
+    ["no used offer", savedReport({ near: [offer(2, { match: "near" })], sources: [shop(offer(2, { match: "near" }))] }), true],
+    ["an exact new offer", savedReport({ exact: [fresh], near: [{ ...used, match: "near" }], sources: [shop(fresh, used)] }), false],
+  ];
+  for (const [name, report, old] of cases) {
+    const screen = await savedScreen(report);
+    assert.deepEqual([screen.open, screen.says, screen.old], [false, false, old], name);
+  }
+  assert.equal((await savedScreen(cases[2][1], true)).open, true);
+});
+
+test("a saved report with broken or missing sources is still shown", async () => {
+  for (const sources of [undefined, null, "x", [null], [{ state: "found" }]]) {
+    const screen = await savedScreen({ ...usedReport(), sources });
+    assert.deepEqual([screen.open, screen.says, screen.old], [false, false, true], JSON.stringify(sources));
+  }
 });
