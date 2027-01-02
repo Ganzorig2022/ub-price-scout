@@ -7,6 +7,7 @@ import type { DeviceDetails, DeviceFamily, PhoneFacts } from "./details.ts";
  * First sale and battery (Apple gives no mAh): the Wikipedia page of the model, such as https://en.wikipedia.org/wiki/IPhone_16.
  * The 60 Hz of a screen that Apple does not name: https://en.wikipedia.org/wiki/List_of_iPhone_models.
  * iPhone 17 Pro, 17 Pro Max, 18 Pro and 18 Pro Max: the version with a physical SIM. The eSIM only one has a bigger battery.
+ * The US page of the 17 Pro and 17 Pro Max gives the weight of the eSIM only one (206 and 233 g), so theirs is from .../en-gb/<number>.
  * Wikipedia gives other weights than Apple for iPhone 12 (162 g), 12 mini (133 g), 13 (173-174 g) and 13 mini (140-141 g): Apple's are here.
  */
 const DETAILS_CHECKED = "2027-01-02";
@@ -75,9 +76,9 @@ const ROWS: Record<DeviceFamily, readonly Row[]> = {
     // 121032
     ["iphone-16-pro-max", 6.9, [77.6, 163], "27", { released: [2024, 9], "screen-type": OLED_120, resolution: [2868, 1320], port: USB_C, unlock: FACE, camera: 48, battery: 4685, weight: 227, water: "IP68" }],
     // 125090
-    ["iphone-17-pro", 6.3, [71.9, 150], "27", { released: [2025, 9], "screen-type": OLED_120, resolution: [2622, 1206], port: USB_C, unlock: FACE, camera: 48, battery: 3988, weight: 206, water: "IP68" }],
+    ["iphone-17-pro", 6.3, [71.9, 150], "27", { released: [2025, 9], "screen-type": OLED_120, resolution: [2622, 1206], port: USB_C, unlock: FACE, camera: 48, battery: 3988, weight: 204, water: "IP68" }],
     // 125091
-    ["iphone-17-pro-max", 6.9, [78, 163.4], "27", { released: [2025, 9], "screen-type": OLED_120, resolution: [2868, 1320], port: USB_C, unlock: FACE, camera: 48, battery: 4823, weight: 233, water: "IP68" }],
+    ["iphone-17-pro-max", 6.9, [78, 163.4], "27", { released: [2025, 9], "screen-type": OLED_120, resolution: [2868, 1320], port: USB_C, unlock: FACE, camera: 48, battery: 4823, weight: 231, water: "IP68" }],
     // 148590
     ["iphone-18-pro", 6.3, [71.9, 150], "27", { released: [2026, 9], "screen-type": OLED_120, resolution: [2622, 1206], port: USB_C, unlock: FACE, camera: 48, battery: 4056, weight: 211, water: "IP68" }],
     // 148591
