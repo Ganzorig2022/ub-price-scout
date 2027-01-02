@@ -8,7 +8,10 @@ import type { DeviceDetails, DeviceFamily, PhoneFacts } from "./details.ts";
  * The 60 Hz of a screen that Apple does not name: https://en.wikipedia.org/wiki/List_of_iPhone_models.
  * iPhone 17 Pro, 17 Pro Max, 18 Pro and 18 Pro Max: the version with a physical SIM. The eSIM only one has a bigger battery.
  * The US page of the 17 Pro and 17 Pro Max gives the weight of the eSIM only one (206 and 233 g), so theirs is from .../en-gb/<number>.
- * Wikipedia gives other weights than Apple for iPhone 12 (162 g), 12 mini (133 g), 13 (173-174 g) and 13 mini (140-141 g): Apple's are here.
+ * The US pages of the iPhone 12 and 13 models give the weight with mmWave, which only the US has, so theirs is from .../fr-fr/<number>.
+ * There Apple gives 174 g for the iPhone 13, the same as with mmWave. Its en-gb and ja-jp pages give 173 g, which is here.
+ * Other differences: the iPhone 17e is 169 g in en-us and ja-jp (here), 170 g in en-gb, de-de and fr-fr. The battery of the iPhone 13 is
+ * 3227 mAh on its own Wikipedia page and in the list (here), 3240 mAh on the page of the iPhone 14.
  */
 const DETAILS_CHECKED = "2027-01-02";
 
@@ -32,9 +35,9 @@ type Row = [id: string, inches: number, size: [width: number, height: number], o
 const ROWS: Record<DeviceFamily, readonly Row[]> = {
   base: [
     // 111876
-    ["iphone-12", 6.1, [71.5, 146.7], "27", { released: [2020, 10], "screen-type": OLED_60, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2815, weight: 164, water: "IP68" }],
+    ["iphone-12", 6.1, [71.5, 146.7], "27", { released: [2020, 10], "screen-type": OLED_60, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2815, weight: 162, water: "IP68" }],
     // 111872
-    ["iphone-13", 6.1, [71.5, 146.7], "27", { released: [2021, 9], "screen-type": OLED_60, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 3227, weight: 174, water: "IP68" }],
+    ["iphone-13", 6.1, [71.5, 146.7], "27", { released: [2021, 9], "screen-type": OLED_60, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 3227, weight: 173, water: "IP68" }],
     // 111850
     ["iphone-14", 6.1, [71.5, 146.7], "27", { released: [2022, 9], "screen-type": OLED_60, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 3279, weight: 172, water: "IP68" }],
     // 111854
@@ -56,13 +59,13 @@ const ROWS: Record<DeviceFamily, readonly Row[]> = {
   ],
   pro: [
     // 111875
-    ["iphone-12-pro", 6.1, [71.5, 146.7], "27", { released: [2020, 10], "screen-type": OLED_60, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2815, weight: 189, water: "IP68" }],
+    ["iphone-12-pro", 6.1, [71.5, 146.7], "27", { released: [2020, 10], "screen-type": OLED_60, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2815, weight: 187, water: "IP68" }],
     // 111874
-    ["iphone-12-pro-max", 6.7, [78.1, 160.8], "27", { released: [2020, 11], "screen-type": OLED_60, resolution: [2778, 1284], port: LIGHTNING, unlock: FACE, camera: 12, battery: 3687, weight: 228, water: "IP68" }],
+    ["iphone-12-pro-max", 6.7, [78.1, 160.8], "27", { released: [2020, 11], "screen-type": OLED_60, resolution: [2778, 1284], port: LIGHTNING, unlock: FACE, camera: 12, battery: 3687, weight: 226, water: "IP68" }],
     // 111871
-    ["iphone-13-pro", 6.1, [71.5, 146.7], "27", { released: [2021, 9], "screen-type": OLED_120, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 3095, weight: 204, water: "IP68" }],
+    ["iphone-13-pro", 6.1, [71.5, 146.7], "27", { released: [2021, 9], "screen-type": OLED_120, resolution: [2532, 1170], port: LIGHTNING, unlock: FACE, camera: 12, battery: 3095, weight: 203, water: "IP68" }],
     // 111870
-    ["iphone-13-pro-max", 6.7, [78.1, 160.8], "27", { released: [2021, 9], "screen-type": OLED_120, resolution: [2778, 1284], port: LIGHTNING, unlock: FACE, camera: 12, battery: 4352, weight: 240, water: "IP68" }],
+    ["iphone-13-pro-max", 6.7, [78.1, 160.8], "27", { released: [2021, 9], "screen-type": OLED_120, resolution: [2778, 1284], port: LIGHTNING, unlock: FACE, camera: 12, battery: 4352, weight: 238, water: "IP68" }],
     // 111849
     ["iphone-14-pro", 6.1, [71.5, 147.5], "27", { released: [2022, 9], "screen-type": OLED_120, resolution: [2556, 1179], port: LIGHTNING, unlock: FACE, camera: 48, battery: 3200, weight: 206, water: "IP68" }],
     // 111846
@@ -88,9 +91,9 @@ const ROWS: Record<DeviceFamily, readonly Row[]> = {
   ],
   mini: [
     // 111877
-    ["iphone-12-mini", 5.4, [64.2, 131.5], "27", { released: [2020, 11], "screen-type": OLED_60, resolution: [2340, 1080], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2227, weight: 135, water: "IP68" }],
+    ["iphone-12-mini", 5.4, [64.2, 131.5], "27", { released: [2020, 11], "screen-type": OLED_60, resolution: [2340, 1080], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2227, weight: 133, water: "IP68" }],
     // 111873
-    ["iphone-13-mini", 5.4, [64.2, 131.5], "27", { released: [2021, 9], "screen-type": OLED_60, resolution: [2340, 1080], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2406, weight: 141, water: "IP68" }],
+    ["iphone-13-mini", 5.4, [64.2, 131.5], "27", { released: [2021, 9], "screen-type": OLED_60, resolution: [2340, 1080], port: LIGHTNING, unlock: FACE, camera: 12, battery: 2406, weight: 140, water: "IP68" }],
     // 111866
     ["iphone-se-2022", 4.7, [67.3, 138.4], "27", { released: [2022, 3], "screen-type": LCD, resolution: [1334, 750], port: LIGHTNING, unlock: TOUCH_HOME, camera: 12, battery: 2018, weight: 144, water: "IP67" }],
     // 122208

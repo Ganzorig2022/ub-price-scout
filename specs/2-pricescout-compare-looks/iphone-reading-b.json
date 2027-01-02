@@ -15,17 +15,18 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 135,
+  "weight": 133,
   "camera": 12,
   "battery": 2227,
   "water": "IP68",
   "pencil": false,
-  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display.",
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
   "sources": [
    "https://support.apple.com/en-us/111877",
    "https://en.wikipedia.org/wiki/iPhone_12",
    "https://en.wikipedia.org/wiki/IOS_27",
-   "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111877"
   ]
  },
  "iphone-12": {
@@ -44,17 +45,18 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 164,
+  "weight": 162,
   "camera": 12,
   "battery": 2815,
   "water": "IP68",
   "pencil": false,
-  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display.",
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
   "sources": [
    "https://support.apple.com/en-us/111876",
    "https://en.wikipedia.org/wiki/iPhone_12",
    "https://en.wikipedia.org/wiki/IOS_27",
-   "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111876"
   ]
  },
  "iphone-12-pro": {
@@ -73,17 +75,18 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 189,
+  "weight": 187,
   "camera": 12,
   "battery": 2815,
   "water": "IP68",
   "pencil": false,
-  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display.",
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
   "sources": [
    "https://support.apple.com/en-us/111875",
    "https://en.wikipedia.org/wiki/iPhone_12_Pro",
    "https://en.wikipedia.org/wiki/IOS_27",
-   "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111875"
   ]
  },
  "iphone-12-pro-max": {
@@ -102,17 +105,18 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 228,
+  "weight": 226,
   "camera": 12,
   "battery": 3687,
   "water": "IP68",
   "pencil": false,
-  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display.",
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
   "sources": [
    "https://support.apple.com/en-us/111874",
    "https://en.wikipedia.org/wiki/iPhone_12_Pro",
    "https://en.wikipedia.org/wiki/IOS_27",
-   "https://en.wikipedia.org/wiki/iPhone_13_Pro"
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111874"
   ]
  },
  "iphone-13-mini": {
@@ -131,7 +135,7 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 141,
+  "weight": 140,
   "camera": 12,
   "battery": 2406,
   "water": "IP68",
@@ -139,8 +143,10 @@
   "sources": [
    "https://support.apple.com/en-us/111873",
    "https://en.wikipedia.org/wiki/iPhone_13",
-   "https://en.wikipedia.org/wiki/IOS_27"
-  ]
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/fr-fr/111873"
+  ],
+  "note": "Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page."
  },
  "iphone-13": {
   "inches": 6.1,
@@ -158,16 +164,17 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 174,
+  "weight": 173,
   "camera": 12,
   "battery": 3227,
   "water": "IP68",
   "pencil": false,
-  "note": "Battery: the iPhone 13 Wikipedia page says 3227 mAh, the iPhone 14 page says 3240 mAh for the 13; the model page is taken.",
+  "note": "Battery: the iPhone 13 Wikipedia page says 3227 mAh, the iPhone 14 page says 3240 mAh for the 13; the model page is taken. Weight: corrected after the review, from the en-gb page without mmWave. This reader first took the US page.",
   "sources": [
    "https://support.apple.com/en-us/111872",
    "https://en.wikipedia.org/wiki/iPhone_13",
-   "https://en.wikipedia.org/wiki/IOS_27"
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/en-gb/111872"
   ]
  },
  "iphone-13-pro": {
@@ -186,7 +193,7 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 204,
+  "weight": 203,
   "camera": 12,
   "battery": 3095,
   "water": "IP68",
@@ -194,8 +201,10 @@
   "sources": [
    "https://support.apple.com/en-us/111871",
    "https://en.wikipedia.org/wiki/iPhone_13_Pro",
-   "https://en.wikipedia.org/wiki/IOS_27"
-  ]
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/fr-fr/111871"
+  ],
+  "note": "Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page."
  },
  "iphone-13-pro-max": {
   "inches": 6.7,
@@ -213,7 +222,7 @@
   ],
   "port": "Lightning",
   "unlock": "Face ID",
-  "weight": 240,
+  "weight": 238,
   "camera": 12,
   "battery": 4352,
   "water": "IP68",
@@ -221,8 +230,10 @@
   "sources": [
    "https://support.apple.com/en-us/111870",
    "https://en.wikipedia.org/wiki/iPhone_13_Pro",
-   "https://en.wikipedia.org/wiki/IOS_27"
-  ]
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/fr-fr/111870"
+  ],
+  "note": "Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page."
  },
  "iphone-se-2022": {
   "inches": 4.7,

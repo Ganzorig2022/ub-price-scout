@@ -71,3 +71,18 @@ test("details of iPhones that are easy to mix up", () => {
   };
   for (const [id, expected] of Object.entries(table)) assert.deepEqual(facts(id), expected, id);
 });
+
+// The US pages of Apple give 1 to 2 g more, because only the US phones have mmWave.
+test("the weight of the iPhone 12 and 13 is the one without mmWave", () => {
+  const table = {
+    "iphone-12-mini": 133,
+    "iphone-12": 162,
+    "iphone-12-pro": 187,
+    "iphone-12-pro-max": 226,
+    "iphone-13-mini": 140,
+    "iphone-13": 173,
+    "iphone-13-pro": 203,
+    "iphone-13-pro-max": 238,
+  };
+  for (const [id, weight] of Object.entries(table)) assert.equal(deviceDetails(id).facts.weight, weight, id);
+});
