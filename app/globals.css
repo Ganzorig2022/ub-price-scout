@@ -135,4 +135,8 @@
   a {
     break-inside: avoid;
   }
+  /* A row of the compare table: its label must not stay alone at the end of a page. */
+  tbody {
+    break-inside: avoid;
+  }
 }

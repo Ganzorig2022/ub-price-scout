@@ -1,5 +1,5 @@
 <div data-slot="card" data-size="default" class="group/card flex flex-col text-sm text-card-foreground ring-foreground/10 [--card-spacing:--spacing(4)] has-data-[slot=card-footer]:pb-0 has-[&gt;img:first-child]:pt-0 data-[size=sm]:[--card-spacing:--spacing(3)] data-[size=sm]:has-data-[slot=card-footer]:pb-0 *:[img:first-child]:rounded-t-xl *:[img:last-child]:rounded-b-xl gap-0 rounded-xl border border-border bg-card py-0 shadow-soft ring-0 overflow-visible">
-<div class="sticky top-0 z-10 -mx-px -mt-px bg-background" aria-hidden="true">
+<div class="sticky top-0 z-10 -mx-px -mt-px bg-background print:hidden" aria-hidden="true">
 <div class="overflow-hidden rounded-t-xl border border-border bg-card" data-slot="compare-names">
 <div class="grid" style="min-width:38rem;grid-template-columns:repeat(4, minmax(0, 1fr))">
 <div class="min-w-0 border-l border-border px-3 py-2.5 first:border-l-0 bg-ipad-pro text-white [print-color-adjust:exact]">
@@ -17,10 +17,10 @@
 </div>
 </div>
 </div>
-<div class="relative overflow-x-auto overscroll-x-none rounded-b-xl focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" data-slot="compare-scroller" role="region" aria-label="Харьцуулалтын хүснэгт, хажуу тийш гүйлгэнэ" tabindex="0">
+<div class="relative overflow-x-auto overscroll-x-none rounded-b-xl print:overflow-visible focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none" data-slot="compare-scroller" role="region" aria-label="Харьцуулалтын хүснэгт, хажуу тийш гүйлгэнэ" tabindex="0">
 <table class="w-full table-fixed border-separate border-spacing-0 text-sm" style="min-width:38rem">
 <caption class="sr-only">Барааны үнэ, дэлгүүр, үзүүлэлтийн харьцуулалт</caption>
-<thead>
+<thead class="print:table-row-group">
 <tr aria-hidden="true" data-slot="compare-drawings">
 <td class="border-b border-l border-border bg-muted px-3 py-4 align-bottom first:border-l-0">
 <div class="mx-auto max-w-44">
@@ -70,6 +70,22 @@
 </th>
 </tr>
 </thead>
+<tbody class="hidden print:table-header-group print:break-inside-avoid" aria-hidden="true" data-slot="compare-print-names">
+<tr>
+<td class="border-b border-l border-border px-3 py-2.5 align-top first:border-l-0 bg-ipad-pro text-white [print-color-adjust:exact]">
+<div class="line-clamp-3 text-sm leading-snug font-semibold break-words">iPad Pro 13 M5 256 GB</div>
+</td>
+<td class="border-b border-l border-border px-3 py-2.5 align-top first:border-l-0 bg-ipad-air text-white [print-color-adjust:exact]">
+<div class="line-clamp-3 text-sm leading-snug font-semibold break-words">iPad Air 11 M4 128 GB</div>
+</td>
+<td class="border-b border-l border-border px-3 py-2.5 align-top first:border-l-0 bg-ipad-mini text-white [print-color-adjust:exact]">
+<div class="line-clamp-3 text-sm leading-snug font-semibold break-words">iPad mini 5 64 GB</div>
+</td>
+<td class="border-b border-l border-border px-3 py-2.5 align-top first:border-l-0 bg-ipad-base text-foreground [print-color-adjust:exact]">
+<div class="line-clamp-3 text-sm leading-snug font-semibold break-words">iPad 2 16 GB</div>
+</td>
+</tr>
+</tbody>
 <tbody>
 <tr>
 <th class="border-y border-border bg-muted/60 p-0 text-left" colSpan="4" id="_R_0_-price" scope="colgroup">
@@ -314,9 +330,11 @@
 </td>
 <td class="border-l border-border align-top break-words first:border-l-0 px-3 py-3" headers="_R_0_-1 _R_0_-screen-type">
 <span class="font-semibold">LCD, laminated</span>
+<div class="text-xs leading-relaxed text-muted-foreground">Шил ба дэлгэц хооронд зайгүй</div>
 </td>
 <td class="border-l border-border align-top break-words first:border-l-0 px-3 py-3" headers="_R_0_-2 _R_0_-screen-type">
 <span class="font-semibold">LCD, laminated</span>
+<div class="text-xs leading-relaxed text-muted-foreground">Шил ба дэлгэц хооронд зайгүй</div>
 </td>
 <td class="border-l border-border align-top break-words first:border-l-0 px-3 py-3" headers="_R_0_-3 _R_0_-screen-type">
 <span class="font-semibold">LCD</span>

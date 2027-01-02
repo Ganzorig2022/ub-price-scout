@@ -48,7 +48,7 @@ function ShareButton({ id, count }: { id: string; count: number }) {
   }
 
   return (
-    <div className="shrink-0">
+    <div className="shrink-0 print:hidden">
       <Button className="h-10 bg-card px-3" variant="outline" onClick={share}>
         <Share2 aria-hidden="true" />
         <span aria-live="polite">{copied ? "Холбоос хууллаа ✓" : "Харьцуулалт хуваалцах"}</span>
@@ -79,7 +79,7 @@ export default function ComparePage() {
   return (
     <main className="min-h-screen">
       <TopBar hasReport={state.status === "ready"} onReset={() => window.location.assign("/")} />
-      <section className="mx-auto w-full max-w-[1100px] px-4 py-6 sm:py-10">
+      <section className="mx-auto w-full max-w-[1100px] px-4 py-6 sm:py-10 print:pb-0">
         {state.status === "loading" && (
           <div className="flex flex-col items-center py-16 text-center" role="status">
             <LoaderCircle className="size-8 animate-spin text-primary" aria-hidden="true" />
