@@ -360,8 +360,8 @@ const labels = (rows) => [...rows.keys()].map((label) => label.replace(" Ялг�
 const cellsOf = (cells, label) => cells(label) ?? cells(`${label} Ялгаатай`);
 const none = "Мэдээлэл алга";
 const TODAY = "Шалгасан: 2027-01-01";
-/** The MacBooks were read one day later than the other groups. */
-const MACBOOK_TODAY = "Шалгасан: 2027-01-02";
+/** The iPhones and MacBooks were read one day later than the iPads. */
+const NEXT_DAY = "Шалгасан: 2027-01-02";
 
 test("phones are drawn as phones, the open iPhone Duo fills its column, and they have their own rows", async () => {
   const { html, rows, cells } = await compareTable(await Promise.all(["iphone-duo", "iphone-16", "galaxy-s26-ultra", "galaxy-s24"].map((id) => savedDevice(id, id))));
@@ -379,7 +379,7 @@ test("phones are drawn as phones, the open iPhone Duo fills its column, and they
     "Дэлгэцийн нягтрал": ["2670 x 1878", "2556 x 1179", "3120 x 1440", "2340 x 1080"],
     "Порт": ["USB-C", "USB-C", "USB-C", "USB-C"],
     "Түгжээ тайлах": ["Touch ID, хажуугийн товч", "Face ID", "Хурууны хээ, дэлгэцийн доор", "Хурууны хээ, дэлгэцийн доор"],
-    "Системийн хувилбар": ["iOS 27", "iOS 27", "Android 17", "Android 17"].map((os) => `${os} Хамгийн шинэ ${TODAY}`),
+    "Системийн хувилбар": ["iOS 27", "iOS 27", "Android 17", "Android 17"].map((os) => `${os} Хамгийн шинэ ${os.startsWith("iOS") ? NEXT_DAY : TODAY}`),
     "Үндсэн камер": ["48 MP", "48 MP", "200 MP", "50 MP"],
     "Батарейн багтаамж": ["4883 мАч", "3561 мАч", "5000 мАч", "4000 мАч"],
     "Жин": ["254 г", "170 г", "214 г", "167 г"],
@@ -407,7 +407,7 @@ test("MacBooks are drawn as laptops, a 16 inch one fills its column, and they ha
     "Дэлгэцийн нягтрал": ["3456 x 2234", "2560 x 1664"],
     "Порт": ["3 x USB-C (Thunderbolt 5), HDMI, SDXC, MagSafe", "2 x USB-C (Thunderbolt 4), MagSafe"],
     "Түгжээ тайлах": ["Touch ID", "Touch ID"],
-    "macOS хувилбар": [`27 Хамгийн шинэ ${MACBOOK_TODAY}`, `27 Хамгийн шинэ ${MACBOOK_TODAY}`],
+    "macOS хувилбар": [`27 Хамгийн шинэ ${NEXT_DAY}`, `27 Хамгийн шинэ ${NEXT_DAY}`],
     "Батарейн ажиллах хугацаа": ["22 цаг хүртэл", "18 цаг хүртэл"],
     "Жин": ["2.15 кг", "1.24 кг"],
     "CPU / GPU цөм": ["18 / 32-40", "10 / 8-10"],
@@ -439,7 +439,7 @@ test("a mixed compare has the rows of every group, and each device answers with 
     // True for the whole group, so it is an answer.
     "Apple Pencil": ["Дэмжихгүй", "Pro, USB-C", "Дэмжихгүй"],
     "Хөргөлтийн сэнс": ["Сэнсгүй", "Сэнсгүй", "Сэнсгүй"],
-    "Системийн хувилбар": [["macOS 27", MACBOOK_TODAY], ["iPadOS 27", TODAY], ["iOS 27", TODAY]].map(([os, checked]) => `${os} Хамгийн шинэ ${checked}`),
+    "Системийн хувилбар": [["macOS 27", NEXT_DAY], ["iPadOS 27", TODAY], ["iOS 27", NEXT_DAY]].map(([os, checked]) => `${os} Хамгийн шинэ ${checked}`),
     "Жин": ["1.24 кг", "579 г", "170 г"],
     // Nobody saved these.
     "Үндсэн камер": [none, none, "48 MP"],
@@ -475,7 +475,7 @@ test("the system row: its label, and the color and text of each age", async () =
   const galaxies = await compareTable([await device("galaxy-s24", "15"), await device("galaxy-s26-ultra", "17"), compared("Galaxy Tab")]);
   assert.deepEqual(galaxies.cells("Android хувилбар Ялгаатай"), [`15 15 дээр зогссон ${TODAY}`, `17 Хамгийн шинэ ${TODAY}`, none]);
   const iphones = await compareTable([await device("iphone-16", "26.7"), await device("iphone-duo", "27")]);
-  assert.deepEqual(iphones.cells("iOS хувилбар Ялгаатай"), [`26.7 26 дээр зогссон ${TODAY}`, `27 Хамгийн шинэ ${TODAY}`]);
+  assert.deepEqual(iphones.cells("iOS хувилбар Ялгаатай"), [`26.7 26 дээр зогссон ${NEXT_DAY}`, `27 Хамгийн шинэ ${NEXT_DAY}`]);
 });
 
 test("the size text has room in every drawing, also in the narrowest column", async () => {

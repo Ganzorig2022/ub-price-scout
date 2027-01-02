@@ -1,0 +1,842 @@
+{
+ "iphone-12-mini": {
+  "inches": 5.4,
+  "width": 64.2,
+  "height": 131.5,
+  "os": "27",
+  "released": [
+   2020,
+   11
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 133,
+  "camera": 12,
+  "battery": 2227,
+  "water": "IP68",
+  "pencil": false,
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
+  "sources": [
+   "https://support.apple.com/en-us/111877",
+   "https://en.wikipedia.org/wiki/iPhone_12",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111877"
+  ]
+ },
+ "iphone-12": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 146.7,
+  "os": "27",
+  "released": [
+   2020,
+   10
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2532,
+   1170
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 162,
+  "camera": 12,
+  "battery": 2815,
+  "water": "IP68",
+  "pencil": false,
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
+  "sources": [
+   "https://support.apple.com/en-us/111876",
+   "https://en.wikipedia.org/wiki/iPhone_12",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111876"
+  ]
+ },
+ "iphone-12-pro": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 146.7,
+  "os": "27",
+  "released": [
+   2020,
+   10
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2532,
+   1170
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 187,
+  "camera": 12,
+  "battery": 2815,
+  "water": "IP68",
+  "pencil": false,
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
+  "sources": [
+   "https://support.apple.com/en-us/111875",
+   "https://en.wikipedia.org/wiki/iPhone_12_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111875"
+  ]
+ },
+ "iphone-12-pro-max": {
+  "inches": 6.7,
+  "width": 78.1,
+  "height": 160.8,
+  "os": "27",
+  "released": [
+   2020,
+   11
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2778,
+   1284
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 226,
+  "camera": 12,
+  "battery": 3687,
+  "water": "IP68",
+  "pencil": false,
+  "note": "60 Hz: not stated on the model page or by Apple; taken from the Wikipedia iPhone 13 Pro page, which says the 13 Pro and Pro Max were the first with a 120 Hz display. Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page.",
+  "sources": [
+   "https://support.apple.com/en-us/111874",
+   "https://en.wikipedia.org/wiki/iPhone_12_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://support.apple.com/fr-fr/111874"
+  ]
+ },
+ "iphone-13-mini": {
+  "inches": 5.4,
+  "width": 64.2,
+  "height": 131.5,
+  "os": "27",
+  "released": [
+   2021,
+   9
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2340,
+   1080
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 140,
+  "camera": 12,
+  "battery": 2406,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111873",
+   "https://en.wikipedia.org/wiki/iPhone_13",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/fr-fr/111873"
+  ],
+  "note": "Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page."
+ },
+ "iphone-13": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 146.7,
+  "os": "27",
+  "released": [
+   2021,
+   9
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2532,
+   1170
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 173,
+  "camera": 12,
+  "battery": 3227,
+  "water": "IP68",
+  "pencil": false,
+  "note": "Battery: the iPhone 13 Wikipedia page says 3227 mAh, the iPhone 14 page says 3240 mAh for the 13; the model page is taken. Weight: corrected after the review, from the en-gb page without mmWave. This reader first took the US page.",
+  "sources": [
+   "https://support.apple.com/en-us/111872",
+   "https://en.wikipedia.org/wiki/iPhone_13",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/en-gb/111872"
+  ]
+ },
+ "iphone-13-pro": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 146.7,
+  "os": "27",
+  "released": [
+   2021,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2532,
+   1170
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 203,
+  "camera": 12,
+  "battery": 3095,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111871",
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/fr-fr/111871"
+  ],
+  "note": "Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page."
+ },
+ "iphone-13-pro-max": {
+  "inches": 6.7,
+  "width": 78.1,
+  "height": 160.8,
+  "os": "27",
+  "released": [
+   2021,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2778,
+   1284
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 238,
+  "camera": 12,
+  "battery": 4352,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111870",
+   "https://en.wikipedia.org/wiki/iPhone_13_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/fr-fr/111870"
+  ],
+  "note": "Weight: corrected after the review, from the fr-fr page without mmWave. This reader first took the US page."
+ },
+ "iphone-se-2022": {
+  "inches": 4.7,
+  "width": 67.3,
+  "height": 138.4,
+  "os": "27",
+  "released": [
+   2022,
+   3
+  ],
+  "screen-type": "LCD",
+  "resolution": [
+   1334,
+   750
+  ],
+  "port": "Lightning",
+  "unlock": "Touch ID, Home товч",
+  "weight": 144,
+  "camera": 12,
+  "battery": 2018,
+  "water": "IP67",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111866",
+   "https://en.wikipedia.org/wiki/iPhone_SE_(3rd_generation)",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-14": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 146.7,
+  "os": "27",
+  "released": [
+   2022,
+   9
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2532,
+   1170
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 172,
+  "camera": 12,
+  "battery": 3279,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111850",
+   "https://en.wikipedia.org/wiki/iPhone_14",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-14-plus": {
+  "inches": 6.7,
+  "width": 78.1,
+  "height": 160.8,
+  "os": "27",
+  "released": [
+   2022,
+   10
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2778,
+   1284
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 203,
+  "camera": 12,
+  "battery": 4325,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111854",
+   "https://en.wikipedia.org/wiki/iPhone_14",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-14-pro": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 147.5,
+  "os": "27",
+  "released": [
+   2022,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2556,
+   1179
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 206,
+  "camera": 48,
+  "battery": 3200,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111849",
+   "https://en.wikipedia.org/wiki/iPhone_14_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-14-pro-max": {
+  "inches": 6.7,
+  "width": 77.6,
+  "height": 160.7,
+  "os": "27",
+  "released": [
+   2022,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2796,
+   1290
+  ],
+  "port": "Lightning",
+  "unlock": "Face ID",
+  "weight": 240,
+  "camera": 48,
+  "battery": 4323,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111846",
+   "https://en.wikipedia.org/wiki/iPhone_14_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-15": {
+  "inches": 6.1,
+  "width": 71.6,
+  "height": 147.6,
+  "os": "27",
+  "released": [
+   2023,
+   9
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2556,
+   1179
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 171,
+  "camera": 48,
+  "battery": 3349,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111831",
+   "https://en.wikipedia.org/wiki/iPhone_15",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-15-plus": {
+  "inches": 6.7,
+  "width": 77.8,
+  "height": 160.9,
+  "os": "27",
+  "released": [
+   2023,
+   9
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2796,
+   1290
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 201,
+  "camera": 48,
+  "battery": 4383,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111830",
+   "https://en.wikipedia.org/wiki/iPhone_15",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-15-pro": {
+  "inches": 6.1,
+  "width": 70.6,
+  "height": 146.6,
+  "os": "27",
+  "released": [
+   2023,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2556,
+   1179
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 187,
+  "camera": 48,
+  "battery": 3274,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111829",
+   "https://en.wikipedia.org/wiki/iPhone_15_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-15-pro-max": {
+  "inches": 6.7,
+  "width": 76.7,
+  "height": 159.9,
+  "os": "27",
+  "released": [
+   2023,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2796,
+   1290
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 221,
+  "camera": 48,
+  "battery": 4422,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/111828",
+   "https://en.wikipedia.org/wiki/iPhone_15_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-16": {
+  "inches": 6.1,
+  "width": 71.6,
+  "height": 147.6,
+  "os": "27",
+  "released": [
+   2024,
+   9
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2556,
+   1179
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 170,
+  "camera": 48,
+  "battery": 3561,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/121029",
+   "https://en.wikipedia.org/wiki/iPhone_16",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-16-plus": {
+  "inches": 6.7,
+  "width": 77.8,
+  "height": 160.9,
+  "os": "27",
+  "released": [
+   2024,
+   9
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2796,
+   1290
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 199,
+  "camera": 48,
+  "battery": 4674,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/121030",
+   "https://en.wikipedia.org/wiki/iPhone_16",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-16-pro": {
+  "inches": 6.3,
+  "width": 71.5,
+  "height": 149.6,
+  "os": "27",
+  "released": [
+   2024,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2622,
+   1206
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 199,
+  "camera": 48,
+  "battery": 3582,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/121031",
+   "https://en.wikipedia.org/wiki/iPhone_16_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-16-pro-max": {
+  "inches": 6.9,
+  "width": 77.6,
+  "height": 163.0,
+  "os": "27",
+  "released": [
+   2024,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2868,
+   1320
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 227,
+  "camera": 48,
+  "battery": 4685,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/121032",
+   "https://en.wikipedia.org/wiki/iPhone_16_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-16e": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 146.7,
+  "os": "27",
+  "released": [
+   2025,
+   2
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2532,
+   1170
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 167,
+  "camera": 48,
+  "battery": 4005,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/122208",
+   "https://en.wikipedia.org/wiki/iPhone_16e",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-17": {
+  "inches": 6.3,
+  "width": 71.5,
+  "height": 149.6,
+  "os": "27",
+  "released": [
+   2025,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2622,
+   1206
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 177,
+  "camera": 48,
+  "battery": 3692,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/125089",
+   "https://en.wikipedia.org/wiki/iPhone_17",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-air": {
+  "inches": 6.5,
+  "width": 74.7,
+  "height": 156.2,
+  "os": "27",
+  "released": [
+   2025,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2736,
+   1260
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 165,
+  "camera": 48,
+  "battery": 3149,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/125092",
+   "https://en.wikipedia.org/wiki/iPhone_Air",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ },
+ "iphone-17-pro": {
+  "inches": 6.3,
+  "width": 71.9,
+  "height": 150.0,
+  "os": "27",
+  "released": [
+   2025,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2622,
+   1206
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 204,
+  "camera": 48,
+  "battery": 3988,
+  "water": "IP68",
+  "pencil": false,
+  "note": "Physical SIM version: weight from Apple UK (204 g); the Apple US page (eSIM only) says 206 g.",
+  "sources": [
+   "https://support.apple.com/en-us/125090",
+   "https://en.wikipedia.org/wiki/iPhone_17_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/en-gb/125090"
+  ]
+ },
+ "iphone-17-pro-max": {
+  "inches": 6.9,
+  "width": 78.0,
+  "height": 163.4,
+  "os": "27",
+  "released": [
+   2025,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2868,
+   1320
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 231,
+  "camera": 48,
+  "battery": 4823,
+  "water": "IP68",
+  "pencil": false,
+  "note": "Physical SIM version: weight from Apple UK (231 g); the Apple US page (eSIM only) says 233 g.",
+  "sources": [
+   "https://support.apple.com/en-us/125091",
+   "https://en.wikipedia.org/wiki/iPhone_17_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/en-gb/125091"
+  ]
+ },
+ "iphone-17e": {
+  "inches": 6.1,
+  "width": 71.5,
+  "height": 146.7,
+  "os": "27",
+  "released": [
+   2026,
+   3
+  ],
+  "screen-type": "OLED, 60 Hz",
+  "resolution": [
+   2532,
+   1170
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 169,
+  "camera": 48,
+  "battery": 4005,
+  "water": "IP68",
+  "pencil": false,
+  "sources": [
+   "https://support.apple.com/en-us/126470",
+   "https://en.wikipedia.org/wiki/iPhone_17e",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://en.wikipedia.org/wiki/List_of_iPhone_models"
+  ]
+ },
+ "iphone-18-pro": {
+  "inches": 6.3,
+  "width": 71.9,
+  "height": 150.0,
+  "os": "27",
+  "released": [
+   2026,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2622,
+   1206
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 211,
+  "camera": 48,
+  "battery": 4056,
+  "water": "IP68",
+  "pencil": false,
+  "note": "Apple UK (nano-SIM) and Apple US (eSIM only) give the same weight, 211 g. Battery is the physical SIM one.",
+  "sources": [
+   "https://support.apple.com/en-us/148590",
+   "https://en.wikipedia.org/wiki/iPhone_18_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/en-gb/148590"
+  ]
+ },
+ "iphone-18-pro-max": {
+  "inches": 6.9,
+  "width": 78.0,
+  "height": 163.4,
+  "os": "27",
+  "released": [
+   2026,
+   9
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2868,
+   1320
+  ],
+  "port": "USB-C",
+  "unlock": "Face ID",
+  "weight": 249,
+  "camera": 48,
+  "battery": 5391,
+  "water": "IP68",
+  "pencil": false,
+  "note": "Apple UK (nano-SIM) and Apple US (eSIM only) give the same weight, 249 g. Battery is the physical SIM one.",
+  "sources": [
+   "https://support.apple.com/en-us/148591",
+   "https://en.wikipedia.org/wiki/iPhone_18_Pro",
+   "https://en.wikipedia.org/wiki/IOS_27",
+   "https://support.apple.com/en-gb/148591"
+  ]
+ },
+ "iphone-duo": {
+  "inches": 7.6,
+  "width": 164.6,
+  "height": 117.8,
+  "os": "27",
+  "released": [
+   2026,
+   10
+  ],
+  "screen-type": "OLED, 120 Hz",
+  "resolution": [
+   2670,
+   1878
+  ],
+  "port": "USB-C",
+  "unlock": "Touch ID, хажуугийн товч",
+  "weight": 254,
+  "camera": 48,
+  "battery": 4883,
+  "water": "IP68",
+  "pencil": "USB-C",
+  "note": "Battery 4883 mAh: Wikipedia cites the EU EPREL label and does not say typical or rated.",
+  "sources": [
+   "https://support.apple.com/en-us/148588",
+   "https://en.wikipedia.org/wiki/iPhone_Duo",
+   "https://en.wikipedia.org/wiki/IOS_27"
+  ]
+ }
+}
