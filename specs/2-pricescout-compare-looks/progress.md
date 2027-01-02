@@ -42,7 +42,6 @@ PRs merged: #21 (a522f78) #22 (0574fc0) #23 (3977e4e) #24 (966ae34) #25 (e31212e
 - T011 not fixed: LOW compare-table.tsx:112, "Энд зөвхөн хуучин санал байна" can stand above a sold-out new offer
 - T011 not fixed: MEDIUM app/page.tsx:118, shop entries with no `listings` are left out of the list and counts, outside the spec, the reviewer calls it safe
 - T011 Not verified: a live search with only used offers (none found), real iPhone, print → reviews/T011-react-reviewer.md
-- T010 not fixed: MEDIUM unconfirmed compare-bar.tsx:78, the price of a used pick in the error state may be cut at 360 px
 - T010 not fixed: LOW unconfirmed report.ts:36, "Used" after letter 180 of a title is not seen
 - T010 react-reviewer Not verified (1 long line): no browser, page JavaScript not opened, no live search → reviews/T010-react-reviewer.md
 - T007 smoke, not fixed: MacBook Neo 256 GB says "Touch ID (512 GB)" · many "Мэдээлэл алга" in a mixed compare · phone 26x53 px beside a MacBook · 4 phones print a last page with one row

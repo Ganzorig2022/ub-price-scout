@@ -51,7 +51,7 @@ function useCompare(picks: readonly Pick[]) {
 
 type PickListProps = { picks: readonly Pick[]; wrong: readonly string[]; onRemove: (key: string) => void; onClear: () => void };
 
-function PickList({ picks, wrong, onRemove, onClear }: PickListProps) {
+export function PickList({ picks, wrong, onRemove, onClear }: PickListProps) {
   const list = useRef<HTMLUListElement>(null);
 
   function remove(index: number) {
@@ -74,8 +74,9 @@ function PickList({ picks, wrong, onRemove, onClear }: PickListProps) {
             <li className={`flex min-w-0 items-center rounded-lg border pl-3 ${isWrong ? "border-destructive bg-destructive/10" : "border-border"}`} key={pickKey(pick)}>
               <span className="min-w-0 flex-1 py-1.5">
                 <span className="line-clamp-2 text-[13px] leading-snug font-medium break-words">{pick.title}</span>
+                {isWrong && <span className="block text-xs font-semibold text-destructive">Энэ барааг шалгана уу</span>}
                 <span className="block truncate text-xs text-muted-foreground tabular-nums">
-                  {isWrong && <b className="font-semibold text-destructive">Энэ барааг шалгана уу · </b>}{saysUsed(pick.title) && <><UsedBadge /> </>}{money(pick.price)} · {pick.seller}
+                  {saysUsed(pick.title) && <><UsedBadge /> </>}{money(pick.price)} · {pick.seller}
                 </span>
               </span>
               <Button className="size-10" variant="ghost" size="icon" onClick={() => remove(index)} aria-label={`Хасах: ${pick.title}, ${pick.seller}`}>
