@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { parseCollectedLeads, type CollectedLead } from "../lib/facebook-collect";
 import { extractIntakeDraft, extractSharedIntake, extractSharedPayload, facebookListingUrl, type IntakeDraft } from "../lib/intake";
+import { readSources } from "../lib/used-only";
 import { Collector } from "./components/collector";
 import { CompareBar } from "./components/compare-bar";
 import { useComparePicks } from "./components/compare-store";
@@ -38,7 +39,8 @@ export default function Home() {
   const [report, setReport] = useState<Report | null>(null);
   const [reportId, setReportId] = useState("");
   const [copied, setCopied] = useState(false);
-  const [showNear, setShowNear] = useState(false);
+  // Null until the visitor presses the block: then the report decides whether it is open.
+  const [showNear, setShowNear] = useState<boolean | null>(null);
   const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [leads, setLeads] = useState<CollectedLead[]>([]);
   // Not part of the report: a new search takes the report away and keeps the picks.
@@ -113,11 +115,12 @@ export default function Home() {
 
   const sourceStats = useMemo(() => {
     if (!report) return { checked: 0, reached: 0, blocked: 0, unreadable: 0 };
+    const sources = readSources(report.sources);
     return {
-      checked: report.sources.length,
-      reached: report.sources.filter((source) => source.state === "found" || source.state === "no_match").length,
-      blocked: report.sources.filter((source) => source.state === "blocked" || source.state === "timed_out").length,
-      unreadable: report.sources.filter((source) => source.state === "unreadable").length,
+      checked: sources.length,
+      reached: sources.filter((source) => source.state === "found" || source.state === "no_match").length,
+      blocked: sources.filter((source) => source.state === "blocked" || source.state === "timed_out").length,
+      unreadable: sources.filter((source) => source.state === "unreadable").length,
     };
   }, [report]);
 
@@ -188,7 +191,7 @@ export default function Home() {
     if (mode === "facebook_link") {
       if (!facebookListingUrl(listingUrl)) { setError("Нийтэд нээлттэй Facebook https холбоосыг бүтнээр нь оруулна уу."); return; }
     }
-    setLoading(true); setError(""); setReport(null); setCopied(false);
+    setLoading(true); setError(""); setReport(null); setCopied(false); setShowNear(null);
     try {
       const numericPrice = Number(targetPrice.replace(/[^\d]/g, ""));
       const response = await fetch("/api/scan", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query: cleanQuery, targetPrice: numericPrice > 0 ? numericPrice : null, listingUrl: mode === "facebook_link" ? listingUrl.trim() : null }) });
@@ -228,7 +231,7 @@ export default function Home() {
   }
 
   function reset() {
-    setReport(null); setReportId(""); setError(""); setShowNear(false); setDraftReady(mode === "details");
+    setReport(null); setReportId(""); setError(""); setShowNear(null); setDraftReady(mode === "details");
     window.history.replaceState({}, "", window.location.pathname);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
