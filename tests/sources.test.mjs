@@ -243,6 +243,60 @@ test("registry: a Casetify case with only the device's name in its title is not 
   assert.equal(looksLikeAccessory("casetify macbook air", laptopCase.title, laptopCase.url), false);
 });
 
+test("registry: a product of an accessory maker is not the device in its title", async () => {
+  const { accessoryVerdict, accessoryVerdictFor } = await import("../lib/accessories.ts");
+  const { toListings } = await import("../lib/sources/index.ts");
+  const shown = (query, title, brand) =>
+    toListings([{ title, price: 50000, url: "https://turbotech.mn/mn/product/x", stock: "in_stock", raw: { fields: brand ? { brand } : {} } }], "TurboTech", query, "").length;
+  // Real listings of TurboTech and Gadget.mn, 2027-01-02.
+  for (const [query, title, brand] of [
+    ["MacBook", "Wiwu Macbook Mate One Stop Solution Black", "WIWU"],
+    ["iPad 10.2", "UAG Metropolis SE iPad 10.2'' Black", "Uag"],
+    ["iPad 10.9", 'UAG Metropolise SE Refined Protection iPad 10.9" 10th', "Uag"],
+    ["iPad 9", 'UAG Metropolise SE Refined Protection iPad 12.9" Gen 4th, 5th', "Uag"],
+    ["Surface Pro 9", "Byeasy Surface Pro 9 Docking Station"],
+    ["Surface Pro 7", "Byeasy Surface Pro 7 Docking Station"],
+    // Only the shop's brand field names the maker.
+    ["iPad", "GM107 Smooth series magnetic rechargeable capacitive pen for iPAD", "hoco"],
+  ]) assert.equal(shown(query, title, brand), 0, title);
+  // The real device stays, also when a word only looks like a maker.
+  assert.equal(shown("iPad 10.2", 'Apple iPad 10.2" 9th Gen 64GB Wi-Fi Space Gray', "Apple"), 1);
+  assert.equal(shown("MacBook", "Apple MacBook Air 13 M3 16GB 256GB", "Apple"), 1);
+  // The maker's own products stay: no device in the title, none in the search, or the maker asked for by name.
+  assert.equal(accessoryVerdictFor("earbuds", "Wiwu Earbuds 302", "", "WIWU"), "no");
+  assert.equal(accessoryVerdictFor("headphones", "Hoco W35 headphones for iPhone", "", "hoco"), "no");
+  assert.equal(accessoryVerdictFor("uag ipad", "UAG Metropolis SE iPad 10.2'' Black", "", "Uag"), "no");
+  // Asked for by what it is: kept. These titles are made up.
+  for (const [query, title] of [
+    ["MacBook keyboard", "Wiwu MacBook Keyboard"],
+    ["iPad mouse", "Wiwu Wireless Mouse for iPad"],
+    ["iPhone power bank", "Hoco Power Bank 10000mAh for iPhone"],
+    ["iPhone speaker", "Hoco BT Speaker for iPhone"],
+    ["iPhone headset", "Hoco Headset for iPhone"],
+  ]) assert.equal(accessoryVerdictFor(query, title), "no", query);
+  // Memory in the title: the device itself, sold with the maker's product.
+  assert.equal(accessoryVerdictFor("MacBook Air M3", "MacBook Air 13 M3 256GB Wiwu цүнхтэй"), "no");
+  assert.equal(accessoryVerdictFor("iPhone 15", "iPhone 15 128GB + Hoco чихэвч бэлэг"), "no");
+  assert.equal(accessoryVerdictFor("iPad pen", "GM107 Smooth series magnetic rechargeable capacitive pen for iPAD", "", "hoco"), "no");
+  assert.equal(accessoryVerdictFor("iPhone чихэвч", "Hoco W35 headphones for iPhone", "", "hoco"), "no");
+  assert.equal(accessoryVerdictFor("Surface Pro 9 docking station", "Byeasy Surface Pro 9 Docking Station"), "no");
+  assert.equal(accessoryVerdictFor("iPad keyboard", "Coteci Wireless Keyboard for iPad", "", "Coteci"), "no");
+  // Without a search (the compare table) the title decides.
+  assert.equal(accessoryVerdict("UAG Metropolis SE iPad 10.2'' Black"), "yes");
+});
+
+test("accessories: a housing, a charging station and a propeller are not the device", async () => {
+  const { looksLikeAccessory } = await import("../lib/accessories.ts");
+  // Real listings of TurboTech, PC Mall and Next Electronics, 2027-01-02.
+  for (const [query, title] of [
+    ["PlayStation 5", "Playstation 5 Transparent Clear Housing Shell"],
+    ["PlayStation 5", "Sony Playstation 5 Dualsense Controller Charging Station"],
+    ["DJI Mini 5 Pro", "DJI Mini 5 Pro Propeller"],
+  ]) assert.equal(looksLikeAccessory(query, title), true, title);
+  assert.equal(looksLikeAccessory("DJI Mini 5 Pro propeller", "DJI Mini 5 Pro Propeller"), false);
+  assert.equal(looksLikeAccessory("PlayStation 5", "Sony PlayStation 5 Slim 1TB"), false);
+});
+
 test("accessories: keyboard: an accessory when it is the thing sold", async () => {
   const { isAccessory } = await import("../lib/accessories.ts");
   for (const title of [
