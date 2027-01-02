@@ -39,7 +39,7 @@ export function toListings(candidates: RawCandidate[], seller: string, query: st
   const checkedAt = new Date().toISOString();
   for (const candidate of candidates) {
     if (!plausiblePrice(candidate.price)) continue;
-    const accessory = accessoryVerdictFor(query, candidate.title, candidate.url);
+    const accessory = accessoryVerdictFor(query, candidate.title, candidate.url, candidate.raw?.fields?.brand);
     if (accessory === "yes") continue;
     const comparison = compareProductTitle(query, candidate.title);
     if (!comparison) continue;
