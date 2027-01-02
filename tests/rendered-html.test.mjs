@@ -693,6 +693,18 @@ test("the compare bar shows the picks, and compares from 2", async () => {
   assert.match(bar([1, 2, 3, 4].map((price) => picked(price))), /Дээд тал нь 4 бараа/);
 });
 
+test("a wrong pick has its error text on its own line, so that a phone of 360 px shows the whole price", async () => {
+  const [{ createElement }, { renderToStaticMarkup }, { PickList }, { pickKey }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-bar.tsx"), import("../lib/compare-picks.ts")]);
+  const picks = [picked(1, undefined, { title: "iPad 9 Used" }), picked(2)];
+  const html = renderToStaticMarkup(createElement(PickList, { picks, wrong: [pickKey(picks[0])] }));
+  // The line that is cut at its end: from its opening tag to the price.
+  const priceLines = [...html.matchAll(/<span class="[^"]*\btruncate\b[^"]*">.*?₮/g)].map(([line]) => line);
+  assert.equal(priceLines.length, 2);
+  assert.match(priceLines[0], />Хуучин</);
+  for (const line of priceLines) assert.doesNotMatch(line, /шалгана уу/);
+  assert.equal(html.match(/<span class="block [^"]*text-destructive[^"]*">Энэ барааг шалгана уу<\/span>/g)?.length, 1);
+});
+
 test("the picks and the results of a search by name mark a used offer", async () => {
   const [{ createElement }, { renderToStaticMarkup }, { CompareBar }, { AddPanel }] = await Promise.all([import("react"), import("react-dom/server"), import("../app/components/compare-bar.tsx"), import("../app/components/compare-add-panel.tsx")]);
   const marked = (html) => [...html.matchAll(/<li.*?<\/li>/g)].map(([row]) => />Хуучин</.test(row));
