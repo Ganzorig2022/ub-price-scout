@@ -1,8 +1,12 @@
 /**
  * Accessories are often titled after the device they fit ("Macbook Air 13.6 M2" for a screen protector).
  * The rule works on a title alone; a product address and the user's query are optional extras.
+ * Casetify makes only accessories: Gadget.mn writes it as "ctf" in the address, often with just the device's name as the title.
  */
-const ACCESSORY_RE = /\b(?:case|cover|protector|screen|glass|film|tempered|skin|sleeve|bag|stand|strap|band|charger|cable|adapter|dock|hub|mount|holder|pencil|stylus)\b|наалт|гэр|хайрцаг|цэнэглэгч|tseneglegch|кабель|хамгаалалт|бүрээс|оосор|дагалдах/i;
+const ACCESSORY_RE = /\b(?:case|cover|protector|screen|glass|film|tempered|skin|sleeve|bag|stand|strap|band|charger|cable|adapter|dock|hub|mount|holder|pencil|stylus|casetify|ctf)\b|наалт|гэр|хайрцаг|цэнэглэгч|tseneglegch|кабель|хамгаалалт|бүрээс|оосор|дагалдах/i;
+
+/** The shop's own brand field, for a title and an address that both say nothing. */
+const ACCESSORY_BRAND_RE = /\bcasetify\b/i;
 
 const BAG_RE = /цүнх/i;
 /**
@@ -84,8 +88,9 @@ export function isAccessory(title: string, url = "") {
 }
 
 /** The verdict for a search: a query that asks for an accessory itself switches its rule off. */
-export function accessoryVerdictFor(query: string, title: string, url = ""): AccessoryVerdict {
+export function accessoryVerdictFor(query: string, title: string, url = "", brand = ""): AccessoryVerdict {
   if (ACCESSORY_RE.test(query)) return "no";
+  if (ACCESSORY_BRAND_RE.test(brand)) return "yes";
   const keyboard = keyboardRole(query);
   return judge(title, url, { keyboard: keyboard === "sold" || keyboard === "unsure" || keyboard === "alone", bag: BAG_RE.test(query) });
 }

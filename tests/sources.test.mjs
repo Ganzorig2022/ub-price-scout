@@ -226,6 +226,23 @@ test("registry: accessories titled after a device are dropped unless asked for",
   assert.deepEqual(listings, []);
 });
 
+test("registry: a Casetify case with only the device's name in its title is not that device", async () => {
+  const { looksLikeAccessory, toListings } = await import("../lib/sources/index.ts");
+  const shop = (slug) => `https://gadget.mn/product/${slug}`;
+  // Real Gadget.mn listings, 2027-01-02. In the first one only the link has the brand, in the shop's short form.
+  const laptopCase = { title: 'Macbook Air 13.6" M2(2022)', price: 255920, url: shop("ctf-macbook-air-13.6-2022-m2"), stock: "in_stock" };
+  const laptop = { title: "Apple MacBook Air 13.6inch M2-Chip 8C 16GB 256GB", price: 4599900, url: "https://pcmall.cody.mn/mn/product/apple-macbook-air", stock: "in_stock" };
+  assert.deepEqual(toListings([laptopCase, laptop], "Gadget.mn", "MacBook Air M2", shop("")).map(({ price }) => price), [4599900]);
+  assert.equal(looksLikeAccessory("iPhone 16 Pro Max", "Casetify iPhone 16 Pro Max Ripple "), true);
+  // Here only the shop's brand field says it.
+  const gem = { title: "iPhone 15 Pro / 15 Pro Max Camera Lens Gem - Silver", price: 34950, url: shop("iphone-15-pro-15-pro-max-camera-lens-gem-silver"), stock: "in_stock", raw: { fields: { brand: "CASETIFY" } } };
+  assert.deepEqual(toListings([gem], "Gadget.mn", "iPhone 15 Pro", shop("")), []);
+  assert.equal(toListings([{ ...gem, raw: { fields: { brand: "Apple" } } }], "Gadget.mn", "iPhone 15 Pro", shop("")).length, 1);
+  assert.equal(toListings([gem], "Gadget.mn", "iPhone 15 Pro camera lens casetify", shop("")).length, 1);
+  // Asked for by name: kept.
+  assert.equal(looksLikeAccessory("casetify macbook air", laptopCase.title, laptopCase.url), false);
+});
+
 test("accessories: keyboard: an accessory when it is the thing sold", async () => {
   const { isAccessory } = await import("../lib/accessories.ts");
   for (const title of [
