@@ -24,7 +24,7 @@ test("a phone and a MacBook have details that agree with the saved list", () => 
     assert.ok(details, id);
     assert.deepEqual([details.group, details.family, `${details.inches}"`], [group, family, models.find((model) => model.id === id).screen], id);
     assert.deepEqual([details.body.width, details.body.height].map((inches) => inches.toFixed(2)), [width, height].map((inches) => inches.toFixed(2)), id);
-    assert.deepEqual([details.os.name, details.os.version, details.os.newest, details.checked], [system, String(newest), newest, group === "macbook" || group === "iphone" ? "2027-01-02" : "2027-01-01"], id);
+    assert.deepEqual([details.os.name, details.os.version, details.os.newest, details.checked], [system, String(newest), newest, "2027-01-02"], id);
   }
 });
 

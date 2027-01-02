@@ -360,7 +360,7 @@ const labels = (rows) => [...rows.keys()].map((label) => label.replace(" Ялг�
 const cellsOf = (cells, label) => cells(label) ?? cells(`${label} Ялгаатай`);
 const none = "Мэдээлэл алга";
 const TODAY = "Шалгасан: 2027-01-01";
-/** The iPhones and MacBooks were read one day later than the iPads. */
+/** The phones and MacBooks were read one day later than the iPads. */
 const NEXT_DAY = "Шалгасан: 2027-01-02";
 
 test("phones are drawn as phones, the open iPhone Duo fills its column, and they have their own rows", async () => {
@@ -379,7 +379,7 @@ test("phones are drawn as phones, the open iPhone Duo fills its column, and they
     "Дэлгэцийн нягтрал": ["2670 x 1878", "2556 x 1179", "3120 x 1440", "2340 x 1080"],
     "Порт": ["USB-C", "USB-C", "USB-C", "USB-C"],
     "Түгжээ тайлах": ["Touch ID, хажуугийн товч", "Face ID", "Хурууны хээ, дэлгэцийн доор", "Хурууны хээ, дэлгэцийн доор"],
-    "Системийн хувилбар": ["iOS 27", "iOS 27", "Android 17", "Android 17"].map((os) => `${os} Хамгийн шинэ ${os.startsWith("iOS") ? NEXT_DAY : TODAY}`),
+    "Системийн хувилбар": ["iOS 27", "iOS 27", "Android 17", "Android 17"].map((os) => `${os} Хамгийн шинэ ${NEXT_DAY}`),
     "Үндсэн камер": ["48 MP", "48 MP", "200 MP", "50 MP"],
     "Батарейн багтаамж": ["4883 мАч", "3561 мАч", "5000 мАч", "4000 мАч"],
     "Жин": ["254 г", "170 г", "214 г", "167 г"],
@@ -465,15 +465,15 @@ test("the system row: its label, and the color and text of each age", async () =
 
   const phones = await compareTable([await device("galaxy-s24", "17"), await device("galaxy-s24", "16"), await device("galaxy-s24", "14"), await device("iphone-16", "18.7", "2027-02-03")]);
   assert.deepEqual(phones.cells("Системийн хувилбар Ялгаатай"), [
-    `Android 17 Хамгийн шинэ ${TODAY}`, `Android 16 16 дээр зогссон ${TODAY}`,
+    `Android 17 Хамгийн шинэ ${NEXT_DAY}`, `Android 16 16 дээр зогссон ${NEXT_DAY}`,
     // It can still get security updates, so it is not called "no more updates". The date is that of its own group.
-    `Android 14 14 дээр зогссон ${TODAY}`, "iOS 18.7 Хуучирсан, шинэчлэлт авахгүй Шалгасан: 2027-02-03",
+    `Android 14 14 дээр зогссон ${NEXT_DAY}`, "iOS 18.7 Хуучирсан, шинэчлэлт авахгүй Шалгасан: 2027-02-03",
   ]);
   assert.deepEqual(badges(phones, "Системийн хувилбар Ялгаатай"), ["primary-soft", "caution-soft", "muted", "muted"]);
 
   // One system: the label names it and the badge has only the number. A product without details does not change that.
   const galaxies = await compareTable([await device("galaxy-s24", "15"), await device("galaxy-s26-ultra", "17"), compared("Galaxy Tab")]);
-  assert.deepEqual(galaxies.cells("Android хувилбар Ялгаатай"), [`15 15 дээр зогссон ${TODAY}`, `17 Хамгийн шинэ ${TODAY}`, none]);
+  assert.deepEqual(galaxies.cells("Android хувилбар Ялгаатай"), [`15 15 дээр зогссон ${NEXT_DAY}`, `17 Хамгийн шинэ ${NEXT_DAY}`, none]);
   const iphones = await compareTable([await device("iphone-16", "26.7"), await device("iphone-duo", "27")]);
   assert.deepEqual(iphones.cells("iOS хувилбар Ялгаатай"), [`26.7 26 дээр зогссон ${NEXT_DAY}`, `27 Хамгийн шинэ ${NEXT_DAY}`]);
 });
