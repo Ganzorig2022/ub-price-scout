@@ -334,6 +334,31 @@ test("accessories: consoles: the console stays, also when it is sold with contro
   ]) assert.equal(accessoryVerdictFor("PlayStation 5", title), "no", title);
 });
 
+test("accessories: consoles: a title that can be read both ways is shown, never exact", async () => {
+  const { accessoryVerdictFor } = await import("../lib/accessories.ts");
+  // Made up by the reviewer. The first group are consoles, so they must not be hidden; the second are goods, so they must not be exact.
+  for (const title of [
+    "PlayStation 5 Slim + EA FC 25 game",
+    "Sony PS5 Slim Disc + 2 games",
+    "PlayStation 5 Slim 2ш удирдлага",
+    "PlayStation 5 Slim Digital, Controller 2",
+    "PlayStation 5 Slim, Extra DualSense",
+    "PS5 Game Borderlands 3 Bundle",
+    "PS5 DualSense Controller Astro Bot Limited Edition Bundle",
+    "PS5 DualSense 1TB",
+    "WD Black P10 Game Drive 5TB, Xbox",
+    "PS5 Disc Drive",
+    "Samsung 990 PRO NVMe M.2 SSD 2TB, PS5",
+    "Disc Drive for PS5 Slim",
+    "PS5 Digital Edition Cooling Fan",
+  ]) assert.equal(accessoryVerdictFor("PlayStation 5", title), "unsure", title);
+  for (const title of [
+    "PlayStation 5 Slim 2 ширхэг controller-той",
+    "PlayStation 5 шинэ, баталгаатай",
+    "PS5 Pro ашигласан",
+  ]) assert.equal(accessoryVerdictFor("PlayStation 5", title), "no", title);
+});
+
 test("accessories: consoles: a search for the controller or the game still gets it", async () => {
   const { accessoryVerdictFor } = await import("../lib/accessories.ts");
   for (const [query, title] of [

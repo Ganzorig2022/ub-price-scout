@@ -83,35 +83,46 @@ const CONSOLE_RE = /\b(?:play\s?station(?:\s?[1-5])?|ps\s?[1-5]|xbox|nintendo\s{
 /** Sold for a console. "Game console" and "тоглоомын консол" are the console itself. */
 const CONSOLE_GOODS_RE = /\b(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?|games?(?!\s{1,3}console))\b|удирдлага|чихэвч|тоглоом(?!ын)/i;
 /** Surely the console, also next to a goods word. */
-const CONSOLE_SURE_RE = /\b(?:consoles?|bundle)\b|консол|багц|\d\s?(?:gb|tb)\b/i;
+const CONSOLE_WORD_RE = /\bconsoles?\b|консол/i;
+/** Enough for the console only when no goods word is there: "PS5 Game Borderlands 3 Bundle" is a game. */
+const CONSOLE_SET_RE = /\bbundle\b|багц|\d\s?(?:gb|tb)\b/i;
 /** Enough when no goods word is there: "PS5 Slim DualSense Controller" is a controller. */
 const CONSOLE_EDITION_RE = /\b(?:slim|dis[ck]|digital(?!\s{1,3}deluxe)|blu-?\s?ray)\b/i;
+/** Next to an edition word these can mean a set: "PS5 Slim + 2 games", "Slim 2ш удирдлага", "Slim, Extra DualSense". */
+const EXTRA_RE = /[+&]|\bextra\b|нэмэлт|\b[2-4]x?\b/i;
+/** Parts for a console that a console's own title can name too: "PS5 Slim with Disc Drive". */
+const CONSOLE_PART_RE = /\b(?:drives?|fans?|cooler|cooling|nvme|m\.2|heat\s?sink)\b/i;
 /** After the console's name: "with 2 controllers", "+ DualSense", "double controllers", "удирдлагатай". A "&" or "+" before "game" can be part of the game's name. */
 const WITH_GOODS_RE = new RegExp(
   [
     /(?:\b(?:with|incl|including|included|double|two)\b|[+&]|\b[2-4]\s?x?)[\s.]{0,3}(?:[a-z\d]{1,15}[\s-]{1,3}){0,3}(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?)\b/,
     /\b(?:with|incl|including|included)\b[\s.]{0,3}(?:[a-z\d]{1,15}[\s-]{1,3}){0,4}games?\b/,
-    /удирдлагатай|чихэвчтэй|тоглоомтой/,
+    /удирдлагатай|чихэвчтэй|тоглоомтой|(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?|games?)\s?-?\s?т[оаэ]й/,
   ].map((re) => re.source).join("|"),
   "i",
 );
 /** Words that say nothing about what is sold. */
-const PLAIN_WORDS = new Set("sony microsoft nintendo pro edition standard series x s one oled new used open box 360 black white red blue neon grey gray silver gold color model version japan eu us uk шинэ хуучин хар цагаан".split(" "));
+const PLAIN_WORDS = new Set("sony microsoft nintendo pro edition standard series x s one oled new used open box 360 black white red blue neon grey gray silver gold color model version japan eu us uk шинэ хуучин баталгаатай ашигласан хар цагаан".split(" "));
 
 /** What a title with a console's name sells: the console, goods for it, or words we do not know ("PS5 Gran Turismo 7"). */
 function consoleRole(text: string): "none" | "console" | "goods" | "unsure" {
   const named = CONSOLE_RE.exec(text);
   if (!named) return "none";
   const goods = CONSOLE_GOODS_RE.exec(text);
-  const sure = CONSOLE_SURE_RE.test(text);
+  const set = CONSOLE_SET_RE.test(text);
+  const edition = CONSOLE_EDITION_RE.test(text);
+  const others = text.replace(new RegExp(CONSOLE_RE, "gi"), " ");
   if (goods) {
     if (/\bfor\b/i.test(text.slice(goods.index))) return "goods";
     const joined = goods.index > named.index && WITH_GOODS_RE.test(text.slice(named.index + named[0].length));
-    return sure || joined ? "console" : "goods";
+    if (joined || CONSOLE_WORD_RE.test(text)) return "console";
+    return set || (edition && EXTRA_RE.test(others)) ? "unsure" : "goods";
   }
+  if (CONSOLE_WORD_RE.test(text)) return "console";
+  if (CONSOLE_PART_RE.test(text)) return "unsure";
   // A Switch game has the maker's name and the same words as a Switch set, so only PlayStation and Xbox titles are checked further.
-  if (sure || CONSOLE_EDITION_RE.test(text) || /nintendo/i.test(named[0])) return "console";
-  const rest = text.replace(new RegExp(CONSOLE_RE, "gi"), " ").toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  if (set || edition || /nintendo/i.test(named[0])) return "console";
+  const rest = others.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
   return rest.every((word) => PLAIN_WORDS.has(word)) ? "console" : "unsure";
 }
 
