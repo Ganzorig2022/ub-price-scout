@@ -296,7 +296,7 @@ test("an iPad has its drawing, its color and seven more rows, and the product ne
   ]);
   const none = "Мэдээлэл алга";
   assert.deepEqual(cells("Гарсан хугацаа Ялгаатай"), ["2022 оны 3-р сар", "2019 оны 3-р сар", none]);
-  assert.deepEqual(cells("Дэлгэцийн төрөл"), ["LCD, laminated Шил ба дэлгэц хооронд зайгүй", "LCD, laminated Шил ба дэлгэц хооронд зайгүй", none]);
+  assert.deepEqual(cells("Дэлгэцийн төрөл"), ["LCD, laminated Шил ба дэлгэцийн хооронд зайгүй", "LCD, laminated Шил ба дэлгэцийн хооронд зайгүй", none]);
   assert.deepEqual(cells("Дэлгэцийн нягтрал Ялгаатай"), ["2360 x 1640", "2048 x 1536", none]);
   assert.deepEqual(cells("Порт Ялгаатай"), ["USB-C", "Lightning", none]);
   assert.deepEqual(cells("iPadOS хувилбар Ялгаатай"), ["27 Хамгийн шинэ Шалгасан: 2027-01-01", "26.7 26 дээр зогссон Шалгасан: 2027-01-01", none]);
@@ -508,7 +508,7 @@ test("the size text has room in every drawing, also in the narrowest column", as
 });
 
 test("the word laminated is explained below each screen type that has it, and the badge stays as it was", async () => {
-  const explained = "Шил ба дэлгэц хооронд зайгүй";
+  const explained = "Шил ба дэлгэцийн хооронд зайгүй";
   const { cells } = await compareTable([await savedDevice("Air", "ipad-air-5"), await savedDevice("Pro", "ipad-pro-11-m1"), await savedDevice("OLED", "ipad-pro-13-m5"), compared("Galaxy Tab")]);
   assert.deepEqual(cells("Дэлгэцийн төрөл Ялгаатай"), [`LCD, laminated ${explained}`, `LCD, laminated, 120 Hz ${explained}`, "OLED, 120 Hz", none]);
   const { html, rows } = await compareTable([await savedDevice("Air", "ipad-air-5"), await savedDevice("Air", "ipad-air-11-m4")]);

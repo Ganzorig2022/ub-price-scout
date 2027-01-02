@@ -265,7 +265,7 @@ export function CompareTable({ products }: { products: ViewProduct[] }) {
       return (
         <>
           <span className={different ? "font-semibold" : "font-medium"}>{text}</span>
-          {own === "screen-type" && text.includes("laminated") && <div className={small}>Шил ба дэлгэц хооронд зайгүй</div>}
+          {own === "screen-type" && text.includes("laminated") && <div className={small}>Шил ба дэлгэцийн хооронд зайгүй</div>}
         </>
       );
     }, { different });
