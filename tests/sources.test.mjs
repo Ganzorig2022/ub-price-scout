@@ -303,6 +303,10 @@ test("accessories: consoles: a controller, a game or a headset is not the consol
     ["PlayStation 4", "PlayStation 4 Controller"],
     ["PS5", "PS5 Slim DualSense Controller White"],
     ["PS5", "PS5 Ratchet & Clank Rift Apart Game"],
+    // The 4 is part of a name here, not "4 controllers".
+    ["PlayStation 4", "Sony PlayStation 4 DualShock 4 Controller"],
+    ["PlayStation 4", "PlayStation 5 / PlayStation 4 controller"],
+    ["PS4", "PS5/PS4 удирдлага"],
   ]) assert.equal(verdict(query, title), "yes", title);
   // A game with no word for it may also be a special console edition: shown, never exact.
   for (const title of ["PS5 Gran Turismo 7", "PS5 NBA 2K25", "PS5 Fifa 25", "PS4 It Takes Two"]) assert.equal(verdict("PS5", title), "unsure", title);
@@ -327,6 +331,9 @@ test("accessories: consoles: the console stays, also when it is sold with contro
     "Sony PlayStation 5 Digital Edition with 2 controllers",
     "PS5 Slim + DualSense",
     "PlayStation 5 2 удирдлагатай",
+    "PlayStation 5 + 2 удирдлага",
+    "PlayStation 5 Pro + удирдлага",
+    "PlayStation 5 2ш удирдлага",
     "PlayStation 5 with FIFA 25 game",
     "Xbox 360",
     "PlayStation 5 тоглоомын консол",
@@ -340,7 +347,6 @@ test("accessories: consoles: a title that can be read both ways is shown, never 
   for (const title of [
     "PlayStation 5 Slim + EA FC 25 game",
     "Sony PS5 Slim Disc + 2 games",
-    "PlayStation 5 Slim 2ш удирдлага",
     "PlayStation 5 Slim Digital, Controller 2",
     "PlayStation 5 Slim, Extra DualSense",
     "PS5 Game Borderlands 3 Bundle",
@@ -357,6 +363,12 @@ test("accessories: consoles: a title that can be read both ways is shown, never 
     "PlayStation 5 шинэ, баталгаатай",
     "PS5 Pro ашигласан",
   ]) assert.equal(accessoryVerdictFor("PlayStation 5", title), "no", title);
+});
+
+test("accessories: consoles: a laptop sold with Xbox Game Pass keeps its specs", async () => {
+  const { accessoryVerdict } = await import("../lib/accessories.ts");
+  // Made up.
+  assert.equal(accessoryVerdict("ASUS ROG Strix G16 RTX4060 16GB 512GB, Xbox Game Pass"), "no");
 });
 
 test("accessories: consoles: a search for the controller or the game still gets it", async () => {

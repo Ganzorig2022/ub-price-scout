@@ -80,15 +80,15 @@ function bagVerdict(text: string): AccessoryVerdict {
 }
 
 const CONSOLE_RE = /\b(?:play\s?station(?:\s?[1-5])?|ps\s?[1-5]|xbox|nintendo\s{1,3}switch(?:\s2)?)\b/i;
-/** Sold for a console. "Game console" and "тоглоомын консол" are the console itself. */
-const CONSOLE_GOODS_RE = /\b(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?|games?(?!\s{1,3}console))\b|удирдлага|чихэвч|тоглоом(?!ын)/i;
+/** Sold for a console. "Game console" and "тоглоомын консол" are the console itself, and "Game Pass" is a gift with one. */
+const CONSOLE_GOODS_RE = /\b(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?|games?(?!\s{1,3}(?:console|pass)\b))\b|удирдлага|чихэвч|тоглоом(?!ын)/i;
 /** Surely the console, also next to a goods word. */
 const CONSOLE_WORD_RE = /\bconsoles?\b|консол/i;
 /** Enough for the console only when no goods word is there: "PS5 Game Borderlands 3 Bundle" is a game. */
 const CONSOLE_SET_RE = /\bbundle\b|багц|\d\s?(?:gb|tb)\b/i;
 /** Enough when no goods word is there: "PS5 Slim DualSense Controller" is a controller. */
 const CONSOLE_EDITION_RE = /\b(?:slim|dis[ck]|digital(?!\s{1,3}deluxe)|blu-?\s?ray)\b/i;
-/** Next to an edition word these can mean a set: "PS5 Slim + 2 games", "Slim 2ш удирдлага", "Slim, Extra DualSense". */
+/** Next to an edition word these can mean a set: "PS5 Slim + 2 games", "Slim, Extra DualSense". */
 const EXTRA_RE = /[+&]|\bextra\b|нэмэлт|\b[2-4]x?\b/i;
 /** Parts for a console that a console's own title can name too: "PS5 Slim with Disc Drive". */
 const CONSOLE_PART_RE = /\b(?:drives?|fans?|cooler|cooling|nvme|m\.2|heat\s?sink)\b/i;
@@ -97,6 +97,7 @@ const WITH_GOODS_RE = new RegExp(
   [
     /(?:\b(?:with|incl|including|included|double|two)\b|[+&]|\b[2-4]\s?x?)[\s.]{0,3}(?:[a-z\d]{1,15}[\s-]{1,3}){0,3}(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?)\b/,
     /\b(?:with|incl|including|included)\b[\s.]{0,3}(?:[a-z\d]{1,15}[\s-]{1,3}){0,4}games?\b/,
+    /(?:[+&]|\b[2-4]\s?(?:ширхэг|ш)?)\s{0,3}(?:[2-4]\s?(?:ширхэг|ш)?\s{0,3})?удирдлага/,
     /удирдлагатай|чихэвчтэй|тоглоомтой|(?:controllers?|gamepads?|dual\s?sense|dual\s?shock|headsets?|games?)\s?-?\s?т[оаэ]й/,
   ].map((re) => re.source).join("|"),
   "i",
@@ -111,10 +112,12 @@ function consoleRole(text: string): "none" | "console" | "goods" | "unsure" {
   const goods = CONSOLE_GOODS_RE.exec(text);
   const set = CONSOLE_SET_RE.test(text);
   const edition = CONSOLE_EDITION_RE.test(text);
-  const others = text.replace(new RegExp(CONSOLE_RE, "gi"), " ");
+  // Without the names, a number left over can be a count: the 4 of "PlayStation 4" and "DualShock 4" is not.
+  const plain = (part: string) => part.replace(new RegExp(CONSOLE_RE, "gi"), " ").replace(/(dual\s?shock)\s?4\b/gi, "$1");
+  const others = plain(text);
   if (goods) {
     if (/\bfor\b/i.test(text.slice(goods.index))) return "goods";
-    const joined = goods.index > named.index && WITH_GOODS_RE.test(text.slice(named.index + named[0].length));
+    const joined = goods.index > named.index && WITH_GOODS_RE.test(plain(text.slice(named.index + named[0].length)));
     if (joined || CONSOLE_WORD_RE.test(text)) return "console";
     return set || (edition && EXTRA_RE.test(others)) ? "unsure" : "goods";
   }
